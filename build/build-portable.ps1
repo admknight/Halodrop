@@ -167,6 +167,14 @@ if ($Runtime.StartsWith('osx-')) {
     $files = Get-ChildItem -LiteralPath $publish -Recurse -File | Where-Object { $_.FullName -ne $mainExecutable } |
         Sort-Object { $_.FullName.Length } -Descending
     foreach ($file in $files) {
+        # Halodrop change: a library that comes signed by its maker with a secure timestamp (ONNX Runtime, for the face
+        # finder) can't be re-signed over that signature ("timestamps differ by 181 seconds"), so it goes first.
+        if ($file.Extension -eq '.dylib') {
+            codesign --display $file.FullName 2>$null | Out-Null
+            if ($LASTEXITCODE -eq 0) {
+                Invoke-Checked "Remove the signature of $($file.Name)" { codesign --remove-signature $file.FullName }
+            }
+        }
         Invoke-Checked "Sign $($file.Name)" { codesign @signOptions --entitlements $entitlements $file.FullName }
     }
     Invoke-Checked 'Sign main executable' { codesign @signOptions --entitlements $entitlements $mainExecutable }
