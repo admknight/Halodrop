@@ -12,7 +12,8 @@
     <key>CFBundleShortVersionString</key><string>__VERSION__</string>
     <key>CFBundleVersion</key><string>__BUNDLE_VERSION__</string>
     <key>CFBundleIconFile</key><string>halodrop.icns</string>
-    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <!-- Halodrop change: macOS 14, not Filee's 13. The face finder's ONNX Runtime library needs macOS 14. -->
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>NSHighResolutionCapable</key><true/>
     <!-- "Convert with Halodrop" in Finder's right-click menu, answered by the running Halodrop (MacOSServicesProvider).
          ServicesMenu.strings in each .lproj folder translates the title. An empty NSRequiredContext keeps

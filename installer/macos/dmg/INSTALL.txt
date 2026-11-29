@@ -15,4 +15,4 @@ add Halodrop.app again with + and switch it on.
 Allow Finder under Automation when using a selection shortcut.
 
 The halodrop command and portable mode come with the tar.gz package (install.sh),
-not with this disk image. Requires macOS 13 or later.
+not with this disk image. Requires macOS 14 or later.

@@ -12,7 +12,8 @@
 #   -UnhwpOverride <file>   libunhwp.so, put next to the app (dotnet publish -p:UnhwpNativeLibrary)
 # Without it a linux-arm64 package has no Unhwp (HWP/HWPX to text, Markdown and HTML).
 #
-# macOS packages must run on macOS 13 (LSMinimumSystemVersion). Magick.NET's own macOS ImageMagick library needs a
+# macOS packages must run on the LSMinimumSystemVersion in installer/macos/Info.plist (Halodrop change: macOS 14, since
+# the face finder's ONNX Runtime needs it; Filee's is 13). Magick.NET's own macOS ImageMagick library needs a
 # newer macOS, and Magick.NET 15 has none for Intel Macs, so the same Magick.Native release built for macOS 13
 # (.github/workflows/magick-native-macos.yml, pinned in build/fetch-magick-native.ps1) replaces it on Apple silicon and
 # is added on Intel. Every Mach-O file is then checked against LSMinimumSystemVersion (build/check-macho-minos.py)

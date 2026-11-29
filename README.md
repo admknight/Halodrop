@@ -110,7 +110,7 @@ and the look you pick.
 | **Windows Setup EXE** | Per-user install (no admin rights), Start menu, Explorer menu "Convert with Halodrop", the `halodrop` command | Released (unsigned) |
 | **Windows portable ZIP** | Unzip and run `Halodrop.exe`; data stays beside the app | Released (unsigned) |
 | **Linux x64 / ARM64** | Unpack and run `./install.sh` (no root) | Coming later; drag gestures need X11 |
-| **macOS 13+** | `./install.sh` or drag to Applications | Coming later; not notarized |
+| **macOS 14+** | `./install.sh` or drag to Applications | Coming later; not notarized |
 | **Source** | .NET 10 / Avalonia app, engines, tests and build scripts | MIT-licensed |
 
 **Download:** the latest release is on the [Releases page](https://github.com/admknight/Halodrop/releases): the
@@ -119,7 +119,7 @@ and the look you pick.
 
 ### Basic requirements
 
-- **Windows 10 or 11** (x64 or ARM64), **Ubuntu 22.04+** or a similar Linux (x64 or ARM64), or **macOS 13+**
+- **Windows 10 or 11** (x64 or ARM64), **Ubuntu 22.04+** or a similar Linux (x64 or ARM64), or **macOS 14+**
 - Nothing else to install: no .NET, Office or LibreOffice needed for the built-in formats
 - Video, audio, e-books and some rarer formats use optional engines, downloaded once in **Settings → Engines**
 

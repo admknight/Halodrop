@@ -1,4 +1,4 @@
-This package requires macOS 13 or later and contains a separate build for
+This package requires macOS 14 or later and contains a separate build for
 Apple Silicon or Intel Macs. The .NET runtime is included.
 The tar.gz includes morph.portable beside Halodrop.app: running there keeps settings,
 downloaded engines and logs in an adjacent data folder. Existing profile data is
