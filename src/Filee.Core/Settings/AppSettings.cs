@@ -225,7 +225,7 @@ public sealed class DonutSettings
 public sealed class AppSettings
 {
     /// <summary>Current schema version. Increase when the format changes and add a migration.</summary>
-    public const int CurrentSchemaVersion = 102;
+    public const int CurrentSchemaVersion = 106;
 
     public int SchemaVersion { get; set; } = CurrentSchemaVersion;
 
@@ -295,6 +295,15 @@ public sealed class AppSettings
 
     /// <summary>Newest version the user was already told about, so the update notice shows once per release.</summary>
     public string? NotifiedUpdateVersion { get; set; }
+
+    /// <summary>The version whose update card the user turned down with Skip this version; a newer one shows again.</summary>
+    public string? SkippedUpdateVersion { get; set; }
+
+    /// <summary>The version whose update card the user put off with Later, and when it comes back.</summary>
+    public string? SnoozedUpdateVersion { get; set; }
+
+    /// <inheritdoc cref="SnoozedUpdateVersion"/>
+    public DateTimeOffset? SnoozedUpdateUntil { get; set; }
 
     /// <summary>
     /// The version whose "What's new" slides were last shown (or that was installed fresh, which needs none). Null in

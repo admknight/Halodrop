@@ -91,6 +91,12 @@ public sealed class RadialController(
 
     public bool IsVisible => _visible;
 
+    /// <summary>
+    /// Raised when the donut opens for the user: for files dragged into it, for files in click mode, or for Connect.
+    /// A drag gesture that never brings files doesn't count.
+    /// </summary>
+    public event EventHandler? Opened;
+
     internal RadialWindow? Window => _window;
 
     /// <summary>
@@ -179,6 +185,7 @@ public sealed class RadialController(
         window.DonutControl.PlayOpenAnimation();
         PlaceAndShow(window, x, y, activate: true);
         WatchFlipKey();
+        Opened?.Invoke(this, EventArgs.Empty);
     }
 
     public void ShowForConnect(int x, int y)
@@ -196,6 +203,7 @@ public sealed class RadialController(
         window.DonutControl.AllowContextEdit = false;
         window.DonutControl.PlayOpenAnimation();
         PlaceAndShow(window, x, y, activate: true);
+        Opened?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>
@@ -337,6 +345,7 @@ public sealed class RadialController(
             donut.PlayOpenAnimation();
             TakeKeyboard(window);
             WatchFlipKey();
+            Opened?.Invoke(this, EventArgs.Empty);
         };
         window.DragMoved += offset => Ride(window, offset);
         window.Dropped += (hit, dropped) =>
@@ -893,6 +902,7 @@ public sealed class RadialController(
         _dropped = true;
         _progressJob = job;
         viewModel.ProgressJob = job;
+        viewModel.ProgressCaption = ProgressCaptions.For(job.Job.Sources, job.Job.PresetDisplayName);
         _lastRingJob = job;
         donut.BeginProgress();
         donut.SetProgress(job.Progress / 100);
