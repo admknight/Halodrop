@@ -15,7 +15,9 @@ internal static class Help
         "convert" => Convert,
         "watch" => Watch,
         "formats" => "Usage: halodrop formats [<format>] [--json]\n\nLists every format, or what one format converts to.\n" +
-                     "With --json, prints the same as JSON (for scripts and other programs).\n",
+                     "With --json, prints the same as JSON (for scripts and other programs). For one format, \"targets\" are\n" +
+                     "what it converts to now, \"withEngines\" what it converts to once an optional engine is installed, and\n" +
+                     "\"needsEngines\" the engines each of those needs, keyed by target (install them with 'halodrop engines').\n",
         "presets" => Presets,
         "engines" => Engines,
         _ => General,
@@ -48,6 +50,10 @@ internal static class Help
         Presets and engines are the ones in the Halodrop app. Exit codes: 0 nothing failed (skipped
         files included), 1 some failed or were cancelled, 2 wrong arguments or a missing input, 3 nothing to
         convert.
+
+        With --json, an error goes to stdout as one JSON document with "error" (the message) and "errorKey":
+        cli.usage, cli.not_found (with "paths", the inputs that don't exist), cli.no_files, cli.unknown_format,
+        cli.unknown_preset, cli.unknown_engine or cli.watch_failed. The exit code is the same as without --json.
 
         """;
 
@@ -125,6 +131,10 @@ internal static class Help
                                  By name, each folder's files stay together, sub folders first. Where a file has
                                  no creation date (some Linux file systems), created uses its change or modified date
           -q, --quality <1-100>  Image quality for JPG, WebP, AVIF, …
+              --merged-cells <smart|keep|fill>
+                                 PDF, DOCX or HTML tables to XLSX, ODS or CSV: smart keeps the header's merges and
+                                 numbers, fills text spanning the body's rows; keep merges as drawn; fill repeats
+                                 each value
               --pages <range>    The pages of PDFs, e.g. 13-55 or 1-3,8,12-15 (default: the preset's)
               --split-every <n>  PDF to PDF: a file for every n pages, named _p1-50, _p51-100, … (1: one per page).
                                  With a length (90s, 10m, 1h30m, 1:30:00), video to video: a part for every
@@ -164,7 +174,7 @@ internal static class Help
 
         With --json, stdout gets nothing but events: {"event":"started",…} with the folder, preset, target and output
         folder, {"event":"file",…} as each file is done (the fields of 'halodrop convert --json'), and
-        {"event":"stopped"} on Ctrl+C.
+        {"event":"stopped"} on Ctrl+C. An error is {"event":"error","error":…,"errorKey":…} instead, as in 'halodrop help'.
 
         """);
 }

@@ -15,6 +15,45 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.15.0
+
+<!-- update
+level: recommended
+en: New from Filee: DVD disc images (ISO) become videos with the title, audio and subtitles you pick; .3ds models, .ait templates and Word backups (.wbk) open
+en: Portable copies update themselves; Skip this version is on every update notice and test versions are never offered
+en: Fixes: Word files with pictures Halodrop can't read convert, and HTML with Turkish and similar text makes complete PDFs
+ur: Filee سے نیا: DVD ڈسک امیجز (ISO) آپ کے چنے ٹائٹل، آڈیو اور سب ٹائٹلز کے ساتھ ویڈیو بنتی ہیں؛ .3ds ماڈلز، .ait ٹیمپلیٹس اور Word بیک اپس (.wbk) کھلتے ہیں
+ur: پورٹیبل کاپیاں خود اپ ڈیٹ ہوتی ہیں؛ "یہ ورژن چھوڑ دیں" ہر اپ ڈیٹ نوٹس پر ہے اور ٹیسٹ ورژن کبھی پیش نہیں کیے جاتے
+ur: درستیاں: ایسی تصویروں والی Word فائلیں جو Halodrop نہیں پڑھ سکتا کنورٹ ہوتی ہیں، اور ترکی جیسی زبانوں والا HTML مکمل PDF بنتا ہے
+-->
+
+- **New from Filee** (its changes up to 2 December):
+  - **DVDs to video.** A DVD-Video disc image (ISO) converts to MKV, MP4 and the other video formats. A window asks
+    which title (the longest, the film, is picked), which audio tracks and which subtitles; chapters come along. DVD
+    subtitles are pictures, so only MKV keeps them. Copy-protected discs are refused.
+  - **More files open:** 3D Studio models (**.3ds**) on the 3D models halo, Adobe Illustrator templates (**.ait**) on
+    the vector halo like an .ai, and Word backup copies (**.wbk**) on the documents halo as the DOCX or DOC inside.
+  - **Spreadsheets from tables** (PDF, Word, web pages → Excel, ODS, CSV) have a **Merged cells** choice: **Smart**
+    (new presets) keeps header merges and fills categories into every row, ready for filters and pivot tables.
+  - **Colour previews of elevation rasters:** single-band GeoTIFF and SRTM .hgt files convert to an elevation- or
+    value-coloured PNG, no-data cells transparent.
+  - **Upscale** saves JPEG XL (.jxl), and has a **Tile size** choice so large pictures fit on graphics cards with less
+    memory.
+  - **Updates:** the portable copy now updates itself from **Settings → About** (checked against the signed checksum
+    list; the `data` folder stays). **Skip this version** is on every update notice, required ones too, and test
+    versions (Beta, release candidates) are never offered as updates.
+  - **Settings → General → Show Halodrop in the system tray** hides the tray icon while Halodrop keeps running.
+    *Network* and *Conversion history* sit side by side there.
+  - **Annotate** offers white, for marks on dark pictures and screenshots.
+  - When Windows (Smart App Control) blocks an engine's files, the Engines page and the error say so.
+  - The command line names the engines each optional target needs (`halodrop formats <format> --json`), and with
+    `--json` an error is one JSON document.
+- **Fixes from Filee:**
+  - A Word document with a picture Halodrop can't read converts, with a grey box in its place, instead of failing.
+  - HTML pages with Turkish and similar text convert to PDF without cut-off tables or hidden text showing.
+  - Merge PDF and the page editor keep each file's page labels (i, ii, 1, 2).
+  - A web download named like a Windows device (`NUL.tar.gz`) gets saved with a `_` in front.
+
 ## 0.14.0
 
 <!-- update
@@ -274,6 +313,8 @@ ko: Windows 앱 패키지(MSIX, AppX)의 압축을 풀거나 다른 압축 형�
 en: Windows app packages (MSIX, AppX) extract and convert to other archive formats
 ko: 동영상을 WebP로 바꾸면 정지 사진이 아니라 움직이는 WebP가 돼요
 en: Videos converted to WebP become animated WebPs, not a still picture
+ko: DVD 디스크 이미지(ISO)를 MKV, MP4 같은 동영상으로 바꿀 수 있어요. 타이틀과 음성·자막 트랙을 고를 수 있고 챕터도 남아요
+en: DVD disc images (ISO) convert to MKV, MP4 and other videos: pick the title and the audio and subtitle tracks, chapters included
 ko: 변환 형식의 '오디오와 같은 형식'으로 동영상의 소리를 다시 인코딩하지 않고 그대로 꺼내요
 en: Same format as the audio copies a video's sound track out without encoding it again
 ko: 클립 자르기의 '이 프레임에 주석'으로 지금 보이는 프레임을 주석에서 열어요
@@ -302,6 +343,36 @@ ko: 전체 화면 게임이나 동영상, 프레젠테이션 중에는 업데이
 en: The update notice doesn't appear over full-screen games, videos or presentations: it waits until you next use Filee
 ko: 업데이트 알림에 '나중에'(3일 뒤 다시 알림)와 '이 버전 건너뛰기'가 생겼고, 처음 실행할 때 알림을 끄는 방법도 알려 줘요
 en: The update notice has Later (reminds you in 3 days) and Skip this version, and first run says how to turn it off
+ko: '이 버전 건너뛰기'가 모든 업데이트 알림에 나오고, 베타 같은 테스트 버전은 업데이트로 알리지 않아요
+en: Skip this version is on every update notice, and test versions (Beta) are never offered as updates
+ko: 단일 밴드 GeoTIFF와 SRTM 고도 타일(.hgt)을 고도·값 색상표 PNG로 미리 볼 수 있어요
+en: Single-band GeoTIFF and SRTM .hgt rasters convert to colour-mapped PNG previews with transparent no-data cells
+ko: 이미지 고화질 확대 결과를 JPEG XL(.jxl)로 저장할 수 있어요
+en: Upscale can save its results as JPEG XL (.jxl)
+ko: 터키어 등 특수 문자가 든 HTML을 PDF로 바꿀 때 넓은 표가 잘리거나 숨겨진 글자가 찍히지 않아요
+en: HTML with Turkish and similar text converts to PDF without cut-off tables or hidden text showing
+ko: Windows 포터블 버전도 설정 → 정보의 업데이트 버튼으로 스스로 업데이트해요
+en: Portable copies on Windows update themselves from Settings → About
+ko: macOS에서도 업데이트 버튼을 누르면 Filee가 스스로 업데이트해요
+en: On macOS, Update installs the new version by itself
+ko: 주석에 흰색이 생겨서 어두운 사진이나 스크린샷에도 잘 보이게 표시할 수 있어요
+en: Annotate offers white, for marks that stand out on dark pictures and screenshots
+ko: Windows와 Linux에서도 설정 → 일반에서 시스템 트레이 아이콘을 숨길 수 있어요
+en: Windows and Linux can hide the system tray icon in Settings → General
+ko: 일반 설정에서 네트워크와 변환 기록 카드가 나란히 놓여요
+en: The Network and Conversion history cards on General sit side by side
+ko: Word 백업 파일(.wbk)을 문서 도넛에서 열어 DOCX나 DOC로 인식하고 변환할 수 있어요
+en: Word backup copies (.wbk) open on the documents donut and convert as the DOCX or DOC inside
+ko: Filee가 읽지 못하는 그림(macOS·Linux의 EMF 등)이 든 Word 문서도 실패하지 않고, 그 그림 자리에 회색 상자를 두고 변환돼요
+en: A Word file with a picture Filee can't read (such as EMF on macOS or Linux) now converts, with a grey box in its place
+ko: 이미지 고화질 확대에서 타일 크기(자동 또는 32–512 px)를 골라 그래픽 메모리가 적은 GPU에서도 큰 사진을 확대할 수 있어요
+en: Upscale lets you pick a tile size (Automatic or 32–512 px) so large pictures fit on GPUs with less memory
+ko: 3D Studio 모델(.3ds)을 OBJ, GLB, STL 같은 3D 형식이나 PNG 미리보기로 변환할 수 있어요
+en: 3D Studio models (.3ds) convert to OBJ, GLB, STL and the other 3D formats, and to a PNG preview
+ko: Adobe Illustrator 템플릿(.ait)을 벡터 도넛에서 열어 AI 파일처럼 PDF나 PNG 등으로 변환할 수 있어요
+en: Adobe Illustrator templates (.ait) open on the vector donut and convert like AI files, to PDF, PNG and more
+ko: PDF·Word·웹 페이지의 표를 Excel로 바꿀 때 머리글 병합은 남기고 여러 행에 걸친 분류는 행마다 채우도록 고를 수 있어서 필터와 피벗 테이블에 쓰기 좋아요 (새 프리셋의 기본값)
+en: Tables from PDF, Word and web pages can keep their header merges in Excel and fill categories into every row, ready for filters and pivot tables (new presets do this by default)
 -->
 
 - **No update notice over full-screen games** (#1897). The "new version" card in the bottom-right corner could appear
@@ -313,9 +384,87 @@ en: The update notice has Later (reminds you in 3 days) and Skip this version, a
 
   The card also gives clear choices now (#1903). **Later** (or its X) brings a recommended update back after 3 days, also while
   Filee keeps running in the tray, and a required one at the next start, as before. **Skip this version** keeps that
-  version's card away for good; a newer version shows as usual, and the sidebar and tray button stays. Required
-  updates (security or wrong results) have no Skip. The first-run window now says up front that Filee lets you know
-  when a new version is out, with a switch to turn that off (also in **Settings → About**).
+  version's card away for good; a newer version shows as usual, and the sidebar and tray button stays. The first-run
+  window now says up front that Filee lets you know when a new version is out, with a switch to turn that off (also in
+  **Settings → About**).
+
+- **Skip any update, and no Beta as an update** (#1970). **Skip this version** is now on every update card,
+  required updates (security or wrong results) included. Filee 2.x never offers a test version, such as the coming
+  3.0.0 Beta, as an update: a release marked as a pre-release on GitHub, or one whose version carries a suffix such as
+  `-beta.1` or `-rc.1`, is left out of the update check and of the list of changes on the card.
+
+- **Upscale saves JPEG XL** (#1956). **JPEG XL (.jxl)** is in the Upscale window's *Format* list, after AVIF, with
+  transparency kept. *Same format as the source* now keeps `.jxl` pictures as JPEG XL instead of writing PNG.
+
+- **HTML pages to PDF with Turkish and similar text** (#1957). When LibreOffice was installed, an HTML page whose text
+  Filee's own PDF engine can't draw (Turkish, Arabic, Indic scripts, …) went through LibreOffice's HTML import: it
+  ignored most of the page's stylesheet, printed text the page hides, and cut wide tables off at the page edge, so an
+  e-invoice lost its amounts column. Such a page now goes through Filee's HTML reader to a DOCX, with tables fitted
+  to the page, and LibreOffice makes the PDF from that. Merging several of them into one PDF gets the same pages.
+
+- **Portable copies on Windows update themselves** (by @PramudithaN, #1605). **Update** in Settings → About now
+  downloads the new portable zip, checks it against the signed checksum list like the Setup update, and replaces the
+  app files in place. The `data` folder and `filee.portable` stay as they are, and the old files are kept in
+  `.backup-<pid>` until the new version has started.
+
+- **macOS: updates install themselves** (by @ashishpavan1819). **Update** in Settings → About on a Mac now downloads
+  the `osx-arm64` or `osx-x64` package, checks it against the signed checksum list, and replaces Filee in
+  `~/Applications` or `/Applications` after it quits, instead of opening the release page.
+
+- **Annotate offers white** (by @YusufMntm, #1855). A seventh colour after black, for arrows, boxes, numbers and text
+  that stand out on dark pictures and screenshots; a white text gets dark letters, like yellow. The colour circles in
+  the bar have a thin outline in both themes, so the white one stays visible on the light bar.
+
+- **Hide the system tray icon on Windows and Linux** (by @YusufMntm, #1867). **Settings → General → Show Filee in the
+  system tray** hides Filee's tray icon while Filee keeps running in the background, like macOS's menu bar switch
+  already does. Open Filee again from the Start menu or your app launcher whenever you want its window back.
+
+- **Network and History side by side on General** (by @adnan-bhaldar, #1915). In **Settings → General**, *Network* and
+  *Conversion history* now sit in two equal columns, like *Filee information* and *Updates* in About, instead of one
+  above the other with the right half empty. The proxy box fills its card. In a narrow window (under about 760 px
+  wide) the cards stack as before and the proxy box keeps its old width.
+
+- **Read Word backup copies (.wbk)** (by @YusufMntm, #1840). Word backup files (`.wbk`, written when "Always create
+  backup copy" is on) now open on the documents donut. Filee checks the first bytes to tell a DOCX backup (ZIP
+  containing `word/document.xml`) from a Word 97–2003 DOC backup (OLE) and passes the unchanged copy on under that
+  format, so DOCX backups convert out of the box and DOC backups convert through LibreOffice. Files that don't hold a
+  Word document are refused with a clear reason.
+
+- **Upscale tile size** (by @YusufMntm, #1896). Both the Upscale window and the preset editor now offer a **Tile
+  size** choice under the scale slider (**Automatic**, or 512, 256, 128, 64, 32 px). Automatic leaves `upscayl-bin` to
+  pick its own tile size as before; smaller tiles pass `-t` so large images use less GPU memory at the cost of speed,
+  and the choice is saved with the Upscale preset.
+
+- **FFmpeg blocked by Smart App Control is named** (by @Marouane-elfadli, #1847). When Smart App Control or another
+  Windows security policy blocks the FFmpeg files Filee downloads, the Engines page shows *Blocked by Windows* and a
+  failed conversion says why, instead of a raw "Bad Image" error. FFmpeg still can't run while Windows blocks it.
+
+- **PDF page labels survive a merge** (by @SeoJCalive, #965). Merge PDF and the PDF page editor keep each file's page
+  labels (`i, ii, 1, 2` or `A-1, A-2`); pages from a file without labels keep their own numbers.
+
+- **Web downloads named after a Windows device** (by @lingyicute): a dropped web file called `NUL.tar.gz` or
+  `aux.backup.zip` gets a `_` in front, like `NUL.zip` already did, so Windows can save it.
+
+- **Command line: `needsEngines` and JSON errors** (by @yavuzmeteafsar, #1710, #1711). `filee formats <format> --json`
+  names the engines each optional target needs (`"needsEngines": { "pptx": ["pandoc"] }`), and with `--json` a command
+  line error is one JSON document with `error` and `errorKey` (`cli.usage`, `cli.not_found`, …); exit codes are
+  unchanged.
+
+- **3D Studio models** (by @YusufMntm, #1895). Legacy `.3ds` meshes now open on the 3D models donut and convert to
+  OBJ, GLB, glTF, STL, 3MF, PLY, SMD and preview pictures. Filee reads named objects, triangle meshes, UVs, smoothing
+  groups (for hard-edge normals), diffuse colours, transparency and diffuse texture files next to the model, turning
+  Z-up scenes upright; keyframer animations, cameras and lights are skipped, and non-3DS files (such as Nintendo 3DS
+  ROMs) or damaged chunks are refused. Filee reads `.3ds` only and does not write it.
+
+- **Adobe Illustrator templates (.ait)** (by @YusufMntm, #1726). An `.ait` template is an Illustrator file inside, so
+  it now opens on the vector donut and converts as an `.ai` does: PDF-compatible ones straight to PDF, PNG and the other
+  images, PostScript-based ones through Ghostscript. Filee reads `.ait` only and does not write it.
+
+- **Word files with pictures Filee can't read** (#1923). On macOS and Linux, a Word document with an EMF or WMF
+  picture failed as a whole with "no decode delegate for this image format", because those systems have no decoder
+  for these formats. Converting to HWPX, PDF or DOCX now goes on without such a picture: a light grey box of the same
+  size takes its place, the rest of the document comes out as before, and the log names the picture. A damaged
+  picture is handled the same way. On Windows, EMF and WMF pictures still come through.
 
 - **HEIC photos make small PDFs** (#1873). Converting HEIC (or HEIF) photos to PDF, or putting them into one with
   **Merge PDF**, stored each photo losslessly, so a 1.7 MB phone photo made a PDF of about 13 MB that looked no
@@ -328,6 +477,17 @@ en: The update notice has Later (reminds you in 3 days) and Skip this version, a
   instead. In **Settings → Shortcuts**, turn off **Also open when the keys are pressed during a drag** on that
   gesture: it then opens only when the keys are already held as you press the mouse button, and a key pressed during
   the drag goes to the file manager as usual. On by default, so nothing changes until you turn it off.
+
+- **Merged cells in spreadsheets made from tables (PDF, DOCX, HTML → XLSX, ODS, CSV)** (by @Frotart, #1016). A new
+  *Merged cells* choice in the preset: **Smart** keeps the merges that help reading (the header rows, including
+  two-level headings and an empty corner, cells across columns such as a title or a "Grand total" label, and numbers
+  merged down the rows, such as a group total, so a column adds up as before) and fills the ones that get in the way of
+  working: text spanning rows below the header, such as a category beside its items, is unmerged and written into every
+  row, so each row reads whole for filters and pivot tables. The header rows of a PDF table are frozen. **Keep all
+  merged** is the earlier behaviour; **Unmerge and fill** leaves no merged cell. New presets (and `--to` on the command
+  line) start as Smart; the presets you already have stay on Keep all merged, so they convert as before until you pick
+  another choice. A merge whose text would be repeated more than 33,554,432 characters in all on one sheet stays merged.
+  On the command line: `--merged-cells smart|keep|fill`.
 
 - **PDF/A with highlights and notes that carry no appearance** (#1566). Some editors save markup (highlights,
   rectangles, typed notes) without an appearance stream, which PDF/A requires, so the PDF/A preset's output was marked
@@ -390,6 +550,14 @@ en: The update notice has Later (reminds you in 3 days) and Skip this version, a
   (`令和8年11月23日`), Minguo years and 上午/下午. Their locale is the system's region format when it is Chinese,
   Japanese or Korean, else the workbook's (from its fonts), else Simplified Chinese. XLSX and XLS files get both,
   in every output (PDF, HWPX, CSV, ...).
+
+- **DVD-Video disc images (`.iso`) convert to video** (#1606). Drop a DVD's ISO on MKV, MP4 or any other video or
+  audio slot: a window lists the disc's titles (length and chapters; type a number to pick one) with the film, the
+  longest, chosen, and the title's audio and subtitle tracks by language, all ticked. Enter converts the film with
+  every track and the chapters; MKV keeps the DVD subtitles, which are pictures, and the window says so for the other
+  targets. The command line converts the longest title with every track and says when other titles are left out.
+  Copy-protected (CSS) discs are refused, as are ISOs without a `VIDEO_TS` folder, which still extract as before. It needs FFmpeg's `dvdvideo` demuxer: Filee's FFmpeg download for
+  Windows and Linux has it, Homebrew's FFmpeg on macOS does not.
 
 - **BIN/CUE disc images to ISO** (#1680). Drop a `.cue` sheet with its `.bin` beside it to copy a single data track
   (`MODE1/2048`, `MODE1/2352`, `MODE2/2352` or `MODE2/2336`) straight into an ISO 9660 image without re-mastering, or
@@ -527,8 +695,7 @@ en: The update notice has Later (reminds you in 3 days) and Skip this version, a
 - **Edit Donut Size shows the donut the first time** (by @lightscape-jm, #1630). The donut on screen was placed for
   the wrong size the first time it opened, and on macOS its window stayed empty.
 
-- **FFmpeg 9.1 on Windows** (by @adnan-bhaldar): the FFmpeg engine Filee downloads on Windows is now version 9.1.
-  Linux stays on 9.0.2 until its 9.1 builds are out.
+- **FFmpeg 9.1** (by @adnan-bhaldar): the FFmpeg engine Filee downloads on Windows and Linux is now version 9.1.
 
 - **Linux:** [Flea](https://github.com/thisisgm/flea) counts as a file manager for gestures, and *Add "Convert with
   Filee" to the file manager* puts a Filee script in Flea's scripts (by @manish0467). On GNOME, a copy installed with
@@ -595,6 +762,12 @@ en: The update notice has Later (reminds you in 3 days) and Skip this version, a
   another option instead of its value, such as `-o --json`, now says it needs a value instead of saving into a folder
   named `--json`. Everything after `--` is a file to convert, even if it starts with `-`. The examples in
   `filee help` use Windows paths on Windows and `~/` paths on macOS and Linux.
+
+- **Colour previews of elevation and index rasters** (#155). Drop a single-band GeoTIFF (including 8-bit classified or
+  index rasters) or an SRTM `.hgt` elevation tile onto **Elevation colours** or **Value colours** to get a colour-mapped
+  PNG stretched across its valid data range, with `GDAL_NODATA`, NaN and SRTM void cells left transparent. Both presets
+  belong to the Maps field (off by default in Settings → Fields), and any PNG preset can pick the colour ramp in its
+  editor while Maps is on.
 
 ## 2.5.0
 
