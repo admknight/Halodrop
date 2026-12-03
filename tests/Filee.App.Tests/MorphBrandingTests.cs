@@ -18,6 +18,9 @@ public sealed partial class MorphBrandingTests
     private static readonly HashSet<string> AllowedKeys = new(StringComparer.Ordinal)
     {
         "preset.filee_connect", "{DynamicResource engines.install_filee_copy}",
+        // The PNG text key a marked frame's copy carries (FrameTags.Key): a stored id, so copies made by Filee and by
+        // Halodrop read the same.
+        "Filee:Frame",
     };
 
     [GeneratedRegex("\"((?:[^\"\\\\\\n]|\\\\.)*)\"")]
