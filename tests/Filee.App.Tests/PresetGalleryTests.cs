@@ -1,4 +1,4 @@
-// The "Preset gallery" window (#1530) against a stand-in for filee.sh: an HTTP handler that serves an index.json, the
+// The preset gallery window (#1530) against a stand-in for filee.sh: an HTTP handler that serves an index.json, the
 // pictures (drawn with SkiaSharp here) and each preset.json, all made in the test. It checks the sorting and filters,
 // that presets for a newer Filee are left out, that installing adds new presets through the counted download link and
 // refuses a file that isn't the listed one, the fallback to the repository, the size limits and the picture cache, and
@@ -716,7 +716,7 @@ public sealed class PresetGalleryTests : IDisposable
         Assert.Equal(AppHost.Get<ILocalizer>()["gallery.title"], AutomationProperties.GetName(button));
         Assert.True(button.Command!.CanExecute(null));
         var export = page.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "GalleryExportButton");
-        Assert.Equal(AppHost.Get<ILocalizer>()["gallery.export"], AutomationProperties.GetName(export));
+        Assert.Equal(AppHost.Get<ILocalizer>()["gallery.export_title"], AutomationProperties.GetName(export));
         window.Close();
     }
 

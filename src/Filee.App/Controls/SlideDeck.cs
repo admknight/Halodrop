@@ -4,10 +4,10 @@
 //
 // {
 //   "app": "halodrop",
-//   "version": "2.0.0",
+//   "version": "2.5.0",
 //   "slides": [
-//     { "id": "formats", "media": "formats.webp", "title": "whats_new.2_0_0.formats.title", "text": "whats_new.2_0_0.formats.text" },
-//     { "id": "flip", "media": "flip.webp", "poster": 75, "title": "...", "text": "..." }
+//     { "id": "gallery", "media": "gallery.webp", "title": "whats_new.latest.gallery.title", "text": "whats_new.latest.gallery.text" },
+//     { "id": "share", "media": "share.webp", "poster": 75, "title": "...", "text": "..." }
 //   ]
 // }
 

@@ -31,6 +31,9 @@ public class WhatsNewTests
     /// <summary>Halodrop change: the version of Halodrop's feature tour, its only deck that LoadAll returns.</summary>
     private static readonly Version Tour = new(0, 10, 0);
 
+    /// <summary>Filee's newest deck (its folder is "latest"), loaded only with everyApp: the window tests use it.</summary>
+    private static SlideDeck Newest() => SlideDeck.LoadAll("Halodrop", everyApp: true).Where(d => d.App is null).MaxBy(d => d.Version)!;
+
     private static SlideDeck Deck(string version) =>
         new(SlideDeck.TryParseVersion(version)!, [new Slide("a", new Uri("avares://Halodrop/a.webp"), "t", "x")]);
 
@@ -38,8 +41,6 @@ public class WhatsNewTests
 
     [AvaloniaTheory]
     [InlineData("0.10.0")]
-    [InlineData("2.0.0")]
-    [InlineData("2.3.0")]
     [InlineData("2.5.0")]
     public void A_deck_ships_with_its_media_and_texts(string version)
     {
@@ -52,7 +53,7 @@ public class WhatsNewTests
         foreach (var slide in deck.Slides)
         {
             Assert.True(AssetLoader.Exists(slide.Media), $"{slide.Media} is missing");
-            Assert.StartsWith($"avares://Halodrop/Assets/WhatsNew/{version}/", slide.Media.ToString(), StringComparison.Ordinal);
+            Assert.StartsWith($"avares://Halodrop/Assets/WhatsNew/{(version == "0.10.0" ? version : "latest")}/", slide.Media.ToString(), StringComparison.Ordinal);
             Assert.Contains(slide.TitleKey, english.Keys);
             Assert.Contains(slide.TextKey, english.Keys);
         }
@@ -97,24 +98,6 @@ public class WhatsNewTests
         var slide = Assert.Single(deck.Slides);
         Assert.Equal(2, slide.LocalizedMedia.Count);
         Assert.Equal(new SlideMedia(new Uri(folder, path), poster), slide.MediaFor(language));
-    }
-
-    [AvaloniaTheory]
-    [InlineData("pt-PT")]
-    [InlineData("pt-BR")]
-    public void Portuguese_recordings_preserve_the_desktop_context_and_localize_the_other_slides(string language)
-    {
-        TestServices.EnsureInitialized(language);
-        var deck = Assert.Single(SlideDeck.LoadAll("Halodrop", everyApp: true), d => d.Version == V2);
-        foreach (var slide in deck.Slides)
-        {
-            var media = slide.MediaFor(language);
-            Assert.True(AssetLoader.Exists(media.Source), $"{media.Source} is missing");
-            if (slide.Id is "languages" or "browser" or "flip")
-                Assert.Equal(slide.Media, media.Source);
-            else
-                Assert.Contains($"/{language}/", media.Source.AbsolutePath);
-        }
     }
 
     [AvaloniaFact]
@@ -370,7 +353,7 @@ public class WhatsNewTests
     {
         TestServices.EnsureInitialized(language);
         beforeOpening?.Invoke();
-        var deck = SlideDeck.LoadAll("Halodrop", everyApp: true).Single(d => d.Version == (version ?? V2));
+        var deck = SlideDeck.LoadAll("Halodrop", everyApp: true).Single(d => d.Version == (version ?? Newest().Version));
         var window = new WhatsNewWindow(deck, AppHost.Get<ILocalizer>());
         window.Show();
         window.Activate();
@@ -408,7 +391,7 @@ public class WhatsNewTests
             Assert.False(previous.IsEnabled);
             Assert.Equal(0, previous.Opacity);
             Assert.Equal(loc["whats_new.next"], primary.Content);
-            Assert.Equal(loc.Format("whats_new.title", "2.0"), window.Title);
+            Assert.Equal(loc.Format("whats_new.title", Newest().DisplayVersion), window.Title);
 
             Click(primary);
             Assert.Equal(1, slides.Index);
@@ -754,7 +737,7 @@ public class WhatsNewTests
     }
 
     /// <summary>
-    /// The 2.3.0 and 2.5.0 slides in a few languages: every slide's text fits and, with reduced motion, shows its
+    /// The 0.10.0 and 2.5.0 slides in a few languages: every slide's text fits and, with reduced motion, shows its
     /// poster frame (what the installer shows too). A screenshot of each slide.
     /// </summary>
     [AvaloniaTheory]
@@ -762,14 +745,6 @@ public class WhatsNewTests
     [InlineData("0.10.0", "en", true)]
     [InlineData("0.10.0", "ur", false)]
     [InlineData("0.10.0", "ar", true)]
-    [InlineData("2.3.0", "en", false)]
-    [InlineData("2.3.0", "en", true)]
-    [InlineData("2.3.0", "ko", false)]
-    [InlineData("2.3.0", "ar", false)]
-    [InlineData("2.3.0", "de", false)]
-    [InlineData("2.3.0", "ja", false)]
-    [InlineData("2.3.0", "it", false)]
-    [InlineData("2.3.0", "id", false)]
     [InlineData("2.5.0", "en", false)]
     [InlineData("2.5.0", "en", true)]
     [InlineData("2.5.0", "ko", false)]

@@ -46,6 +46,9 @@ public class WhatsNewMedia
     /// <summary>The light theme's PageBrush: the canvas behind every clip.</summary>
     private const string Page = "#F6F5F1";
 
+    /// <summary>Where the slides of Filee's newest deck live in the repository (its version is in slides.json).</summary>
+    private const string LatestFolder = "latest";
+
     /// <summary>Where the slides of <paramref name="version"/> live in the repository.</summary>
     internal static string Folder(string version) =>
         Path.Combine(RepositoryRoot, "src", "Filee.App", "Assets", "WhatsNew", version);
@@ -259,10 +262,10 @@ public class WhatsNewMedia
     }
 
     [AvaloniaFact(Explicit = true)]
-    public void Generate_2_5_0()
+    public void Generate_latest()
     {
         TestServices.EnsureInitialized("en");
-        var folder = Folder("2.5.0");
+        var folder = Folder(LatestFolder);
         var theme = AppHost.Get<ThemeService>();
         Motion.Set(true);
         var culture = System.Globalization.CultureInfo.CurrentCulture;
@@ -1587,7 +1590,7 @@ public class WhatsNewMedia
     // ───────────────────────── Scenes of 2.5.0 ─────────────────────────
 
     /// <summary>
-    /// The preset gallery (#1530): "Preset gallery" on the Presets page, then the gallery window with the presets
+    /// The preset gallery (#1530): "Gallery" on the Presets page, then the gallery window with the presets
     /// published on filee.sh (<see cref="LocalGallery"/>): "Only in my language" ticked, the cards scrolled, one chosen,
     /// its second picture, the warning it comes with, and Install. The gallery's own window opened by the button would
     /// go to filee.sh, so the press is only shown and this window is opened on the local copy instead.
@@ -1604,7 +1607,7 @@ public class WhatsNewMedia
         PresetGalleryWindow? window = null;
         try
         {
-            // Frame 0: the Presets page, the pointer on its way to "Preset gallery".
+            // Frame 0: the Presets page, the pointer on its way to "Gallery".
             main.Navigate("presets");
             page = new MainWindow { DataContext = main, Width = 1120, Height = 630 };
             page.Show();
@@ -1677,7 +1680,7 @@ public class WhatsNewMedia
     }
 
     /// <summary>
-    /// "Export for the gallery…" (#1530): a preset of one's own ticked and found ready to share with the warning the
+    /// "Share…" (#1530): a preset of one's own ticked and found ready to share with the warning the
     /// gallery will show, a second one that saves into a folder of its own ticked and listed as what can't be shared,
     /// left out again, and preset.json saved.
     /// </summary>

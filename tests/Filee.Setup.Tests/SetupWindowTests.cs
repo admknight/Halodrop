@@ -69,6 +69,13 @@ public class SetupWindowTests
         new("calibre", ["calibre"], 226_000_000, 663_000_000, false),
     ];
 
+    /// <summary>
+    /// The version Setup installs in these tests: the newest "What's new" deck's, so Setup shows a real deck without a
+    /// test naming a version that the next release removes. Read when asked for: the resources need Avalonia.
+    /// </summary>
+    private static string InstallVersion =>
+        SlideDeck.LoadAll("Halodrop.Setup").Select(d => d.Version).DefaultIfEmpty(new Version(1, 0, 0)).Max()!.ToString(3);
+
     private static (SetupViewModel Model, SetupTexts Texts, FakeRunner Runner) Model(string language, bool update = false, bool uninstall = false)
     {
         var texts = new SetupTexts(language);
@@ -79,7 +86,7 @@ public class SetupWindowTests
             : null;
         var choices = new InstallChoices(@"C:\Program Files\Morph", InstallScope.Machine, SetupTasks.Defaults, ["pandoc"], texts.Language);
         var engines = update || uninstall ? [] : Offers.Select(o => (o, o.Id == "ffmpeg")).ToList();
-        var model = new SetupViewModel(texts, runner, "2.0.0", choices, previous, engines, modernMenuSupported: true,
+        var model = new SetupViewModel(texts, runner, InstallVersion, choices, previous, engines, modernMenuSupported: true,
             neededSpace: 420_000_000, uninstall: uninstall)
         {
             LogFile = @"C:\Users\me\AppData\Local\Temp\Halodrop-Setup-20261020-101500.log",
@@ -344,7 +351,7 @@ public class SetupWindowTests
         // Picking Arabic mirrors the card at once.
         Assert.Equal(SoftPalette.IsRightToLeft(language) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight, window.FlowDirection);
         Assert.Equal(texts["installer.install"], model.PrimaryText);
-        Assert.Contains("2.0.0", model.WelcomeText);
+        Assert.Contains(InstallVersion, model.WelcomeText);
         var choices = model.Choices();
         Assert.Equal(language, choices.Language);
         Assert.True(choices.LanguagePicked);
