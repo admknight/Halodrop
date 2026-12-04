@@ -1918,7 +1918,7 @@
   "engines.ai_server.openai": "OpenAI جیسا سرور (/v1): llama.cpp، LM Studio، vLLM وغیرہ",
   "engines.ai_server.url": "سرور کا پتہ",
   "engines.ai_server.url_hint": "مثلاً http://localhost:8080/v1۔ صرف اسی کمپیوٹر کا پتہ: localhost، 127.0.0.1، ::1۔",
-  "engines.ai_server.api_key_hint": "اگر سرور کو کلید چاہیے تو Halodrop اسے FILEE_AI_API_KEY ماحولیاتی متغیر سے پڑھتا ہے۔ اسے سیٹ کرنے کے بعد Halodrop دوبارہ شروع کریں۔",
+  "engines.ai_server.api_key_hint": "اگر سرور کو کلید چاہیے تو Halodrop اسے HALODROP_AI_API_KEY ماحولیاتی متغیر سے پڑھتا ہے۔ اسے سیٹ کرنے کے بعد Halodrop دوبارہ شروع کریں۔",
   "engines.ai_server.not_local": "استعمال نہیں ہوتا: یہ پتہ اس کمپیوٹر کا نہیں۔",
   "engine.reason.download_translator": "مقامی Ollama درکار ہے (سیٹنگز → انجن دیکھیں)",
   "error.translation_needs_engine": "آف لائن ترجمے کے لیے مقامی Ollama درکار ہے۔ سیٹ اپ کی ہدایات کے لیے سیٹنگز → انجن دیکھیں۔",

@@ -12,7 +12,8 @@ public static class AiServer
     public static AiServerKind Kind { get; set; }
 
     /// <summary>The environment variable a /v1 server's key is read from, once per run.</summary>
-    public const string ApiKeyVariable = "FILEE_AI_API_KEY";
+    /// <remarks>Halodrop change: named after Halodrop, as its interface texts say.</remarks>
+    public const string ApiKeyVariable = "HALODROP_AI_API_KEY";
 
     private static int _keyRead;
 

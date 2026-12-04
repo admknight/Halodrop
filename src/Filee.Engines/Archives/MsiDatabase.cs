@@ -263,7 +263,7 @@ internal sealed class MsiDatabase
             var rowCount = bytes.Length / rowWidth;
             if (rowCount > ArchiveSafety.MaxEntries)
                 throw new ConversionRefusedException("error.conversion_failed",
-                    $"{fileName} has more than {ArchiveSafety.MaxEntries:N0} entries; Filee does not unpack it.");
+                    $"{fileName} has more than {ArchiveSafety.MaxEntries:N0} entries; Halodrop does not unpack it.");
 
             var map = new Dictionary<string, (int Offset, int Width, bool IsString)>(StringComparer.Ordinal);
             var offset = 0;

@@ -77,7 +77,7 @@ public class OpenAiServerTests
         Assert.Contains("Spanish", messages[0].GetProperty("content").GetString());
         Assert.Equal("user", messages[1].GetProperty("role").GetString());
         Assert.Equal("Hello", messages[1].GetProperty("content").GetString());
-        // No key is sent when FILEE_AI_API_KEY wasn't set.
+        // No key is sent when HALODROP_AI_API_KEY wasn't set.
         Assert.Null(body.Authorization);
     }
 

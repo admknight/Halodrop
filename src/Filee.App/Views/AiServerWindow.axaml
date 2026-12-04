@@ -6,7 +6,7 @@
         x:Class="Filee.App.Views.AiServerWindow"
         x:DataType="vm:EnginesPageViewModel"
         Title="{DynamicResource engines.ai_server.title}"
-        Icon="avares://Filee/Assets/Icons/filee.ico"
+        Icon="avares://Halodrop/Assets/Icons/morph.ico"
         Width="520"
         SizeToContent="Height"
         CanResize="False"
