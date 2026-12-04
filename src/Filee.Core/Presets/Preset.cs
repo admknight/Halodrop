@@ -1698,6 +1698,18 @@ public sealed class MediaOptions
     public bool HardwareEncoding { get; set; }
 
     /// <summary>
+    /// Encode the video at this many kbit/s instead of at <see cref="Quality"/> (#1616); 0 = off. The video is always
+    /// encoded then (never copied as it is), in software. A size limit that needs less wins.
+    /// </summary>
+    public int VideoBitrateKbps { get; set; }
+
+    /// <summary>
+    /// With <see cref="VideoBitrateKbps"/>: a constant bitrate (CBR) instead of an average one, for H.264 and HEVC.
+    /// Other codecs keep the average.
+    /// </summary>
+    public bool ConstantBitrate { get; set; }
+
+    /// <summary>
     /// Encode a video saved with a rotation note (phones record portrait video this way) again so its picture itself
     /// stands upright and plays upright on TVs and players that ignore the note (#1586), at High quality and, with the
     /// default codec, in HEVC for an HEVC video (MediaEncoding.UprightOptions). Videos without a rotation note are
@@ -1746,6 +1758,16 @@ public sealed class MediaOptions
     /// Passed to whisper.cpp (-l). Defaults to "auto".
     /// </summary>
     public string SpokenLanguage { get; set; } = "auto";
+
+    /// <summary>
+    /// With <see cref="Caption"/>: the subtitles (or text) are then translated into <see cref="Preset.Translate"/>'s
+    /// target language by the local AI, cue text only, so the times stay (#1743). A field of its own, not
+    /// <see cref="TranslateOptions.Enabled"/>: a Filee without this option makes the plain subtitles instead of failing.
+    /// </summary>
+    public bool TranslateCaptions { get; set; }
+
+    /// <summary>With <see cref="TranslateCaptions"/>: the subtitles in the spoken language are saved too.</summary>
+    public bool KeepOriginalCaptions { get; set; }
 
     /// <summary>
     /// Video → JPG (or HEIC for an iPhone): a Live / Motion Photo of a short clip instead of one still frame. Only for
