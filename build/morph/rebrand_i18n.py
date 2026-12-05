@@ -25,6 +25,7 @@ def main(root="src/Filee.App/Assets/i18n"):
                     for a, b in TURKISH.items():
                         value = value.replace(a, b).replace(a.replace("'", "’"), b.replace("'", "’"))
                 value = re.sub(r"Filee(?!\.sh)", "Halodrop", value)
+                value = value.replace("FILEE_", "HALODROP_")   # environment variables (FILEE_AI_API_KEY)
                 value = re.sub(r"(?<![\w/.])filee(?![\w.-]*\.sh)(?=\b)", "halodrop", value)
                 changed += value != before
                 line = key + value + nl

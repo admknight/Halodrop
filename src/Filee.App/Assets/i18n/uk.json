@@ -1956,7 +1956,7 @@
   "engines.ai_server.openai": "Сервер, сумісний з OpenAI (/v1): llama.cpp, LM Studio, vLLM та інші",
   "engines.ai_server.url": "Адреса сервера",
   "engines.ai_server.url_hint": "Наприклад, http://localhost:8080/v1. Лише адреса на цьому комп’ютері: localhost, 127.0.0.1, ::1.",
-  "engines.ai_server.api_key_hint": "Якщо серверу потрібен ключ, Halodrop читає його зі змінної середовища FILEE_AI_API_KEY. Після її встановлення перезапустіть Halodrop.",
+  "engines.ai_server.api_key_hint": "Якщо серверу потрібен ключ, Halodrop читає його зі змінної середовища HALODROP_AI_API_KEY. Після її встановлення перезапустіть Halodrop.",
   "engines.ai_server.not_local": "Не використовується: ця адреса не на цьому комп’ютері.",
   "engine.reason.download_translator": "Потрібен локальний Ollama (див. «Налаштування → Рушії»)",
   "error.translation_needs_engine": "Для офлайн-перекладу потрібен локальний Ollama. Інструкції з налаштування — у розділі «Налаштування → Рушії».",
