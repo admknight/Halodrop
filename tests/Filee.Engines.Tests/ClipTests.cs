@@ -495,7 +495,7 @@ public class ClipTests(EngineFixture fx) : IClassFixture<EngineFixture>
     {
         // #2031: about 390 characters a part, and Windows refuses a command line over 32,767. Linux and macOS keep it
         // on the command line, where an FFmpeg before 7.0 can read it (#2054).
-        var work = Path.Combine(Path.GetTempPath(), "filee-tests", Guid.NewGuid().ToString("N")[..8]);
+        var work = Path.Combine(Path.GetTempPath(), "halodrop-tests", Guid.NewGuid().ToString("N")[..8]);
         try
         {
             var edit = ManyParts(100);

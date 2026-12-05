@@ -15,6 +15,48 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.18.0
+
+<!-- update
+level: recommended
+en: New from Filee: a Clean scan preset turns phone photos of paper pages into a straight, evenly lit PDF, and Frames to video makes a video from numbered pictures
+en: Also new: Excel binary workbooks (.xlsb) convert, GeoTIFF bands split and stack, JPEG XL gets a quality slider, and Halodrop speaks Ukrainian
+en: Fixes: album art keeps the front cover, dots before the extension stay in the name, and Cut a clip works past the end of a video's sound
+ur: Filee سے نیا: "صاف اسکین" پری سیٹ کاغذ کے صفحات کی فون تصاویر کو سیدھی، یکساں روشن PDF بناتا ہے، اور "فریموں سے ویڈیو" نمبر والی تصاویر سے ویڈیو بناتا ہے
+ur: مزید نیا: Excel کی بائنری ورک بکس (.xlsb) تبدیل ہوتی ہیں، GeoTIFF بینڈ الگ اور یکجا ہوتے ہیں، JPEG XL کو معیار کا سلائیڈر ملا، اور Halodrop یوکرینی بولتا ہے
+ur: درستیاں: البم آرٹ میں سامنے والا کور رہتا ہے، ایکسٹینشن سے پہلے کے نقطے نام میں رہتے ہیں، اور "کلپ کاٹیں" ویڈیو کی آواز ختم ہونے کے بعد بھی کام کرتا ہے
+-->
+
+- **New from Filee** (its changes up to 5 December):
+  - **Clean scan.** A new built-in **Clean scan** preset, in the library and the command palette (on no halo), turns
+    phone photos of paper pages into a PDF that looks scanned: each page is straightened, the dark border around it
+    is trimmed, and shadows and uneven light are evened out so the paper is white. Several photos become one PDF, in
+    the order you pick. Every picture preset also has **Clean up as a scan**: **Colour**, **Grey** or **Black & white**
+    (smallest; coloured stamps turn black). Page corners (perspective) and two-page spreads aren't handled yet.
+  - **Frames to video.** A new built-in **Frames to video** tool (library and command palette): numbered pictures
+    dropped together (`render_0000.png`, `render_0001.png`, …) become one video per sequence, at 25 fps (1–120). MP4
+    by default; MOV, MKV and WebM in the preset editor. Missing frame numbers are reported at the end.
+  - **Excel binary workbooks (`.xlsb`)** convert to XLSX, ODS, CSV and TSV and on to PDF and everything else a
+    spreadsheet reaches, without Office or LibreOffice. Values, number formats, merged cells and alignment are kept;
+    fonts, fills, borders and column widths are not.
+  - **Split and stack GeoTIFF bands.** Two presets in the Maps field: **Split bands** writes one GeoTIFF per band, and
+    **Stack bands** puts two or more matching GeoTIFFs into one multi-band GeoTIFF, georeferencing kept.
+  - **A quality slider for JPEG XL**, as for JPG (100 is lossless), in JPEG XL presets, Edit pictures, Compress image
+    and Ask every time.
+  - **The Metadata window opens big files**, with up to 100,000 fields (it used to refuse more than 3,000).
+  - **ISO volume labels with Ask every time:** Halodrop asks for each disc's label before making it.
+  - **`.skill` packages** (AI agent skills) extract and convert like ZIP files.
+  - **Arke counts as a file manager** on Windows: dragging out of it opens the halo, as in Explorer.
+  - **Ukrainian:** Halodrop and Setup are now in Українська too (25 languages).
+- **Fixes from Filee:**
+  - **Album art keeps the front cover** when a song has several pictures (it took the first, often a small icon),
+    and WebP, BMP, GIF and TIFF covers are kept as JPEG.
+  - **Dots before the extension stay in the name:** `test.....m4a` to WAV is `test.....wav`, not `test.wav`.
+  - **Cut a clip past the end of a video's sound** makes the clip, silent where there's no sound, instead of failing.
+  - **Cut a clip saves clips of many parts on Windows** (about 85 or more failed), and long clips and merges work with
+    FFmpeg older than 7.0.
+  - **Fonts installed while Halodrop runs are found** before the missing-fonts warning, without a restart.
+
 ## 0.17.0
 
 <!-- update

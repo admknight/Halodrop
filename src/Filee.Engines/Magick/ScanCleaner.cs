@@ -27,7 +27,7 @@ internal static class ScanCleaner
     /// The colour of the border <see cref="TrimBorder"/> trimmed around the page, kept on the picture until
     /// <see cref="Clean"/> straightens it: the corners the turn uncovers get the border's colour and are trimmed again.
     /// </summary>
-    private const string BorderArtifact = "filee:scan-border";
+    private const string BorderArtifact = "halodrop:scan-border";
 
     /// <summary>Trims the border around the page (a table, the scanner lid), before the picture is resized.</summary>
     public static void TrimBorder(IMagickImage<byte> image, CleanScanMode mode)

@@ -53,7 +53,7 @@ public class PresetEditorTargetTests
     {
         TestServices.EnsureInitialized("en");
         var loc = AppHost.Get<ILocalizer>();
-        var folder = Directory.CreateTempSubdirectory("filee-jxl-quality-").FullName;
+        var folder = Directory.CreateTempSubdirectory("halodrop-jxl-quality-").FullName;
         try
         {
             var store = new UserDataStore(folder);

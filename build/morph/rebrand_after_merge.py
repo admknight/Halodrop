@@ -77,7 +77,7 @@ def main():
         merged = added_lines(since, path, old)
         result = []
         for number, (a, b) in enumerate(zip(old_lines, new_lines), start=1):
-            if a != b and (merged is None or number not in merged):
+            if a != b and merged is not None and number not in merged:
                 result.append(a); reverted += 1          # Halodrop's own line: leave it as it was
             else:
                 result.append(b); renamed += a != b

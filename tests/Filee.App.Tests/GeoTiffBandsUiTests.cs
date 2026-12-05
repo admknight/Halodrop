@@ -189,7 +189,7 @@ public class GeoTiffBandsUiTests
     public async Task Multi_drop_stack_opens_merge_order_window_and_stacks_in_chosen_order_or_cancels(bool cancel)
     {
         TestServices.EnsureInitialized("en");
-        var folder = Directory.CreateTempSubdirectory("filee-stack-order-").FullName;
+        var folder = Directory.CreateTempSubdirectory("halodrop-stack-order-").FullName;
         var store = AppHost.Get<UserDataStore>();
         var profile = store.Profiles.Single(p => p.Id == "images");
         var previousFront = profile.PresetIds;
