@@ -11,7 +11,7 @@
 [![Platform: Windows](https://img.shields.io/badge/Windows-10%2F11%20x64%20%7C%20ARM64-2376d1.svg)](#editions)
 [![Platform: Linux](https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-2376d1.svg)](#editions)
 [![Platform: macOS](https://img.shields.io/badge/macOS-13%2B-2376d1.svg)](#editions)
-[![Languages](https://img.shields.io/badge/languages-24%20incl.%20Urdu-43A7FF)](#make-it-yours)
+[![Languages](https://img.shields.io/badge/languages-25%20incl.%20Urdu-43A7FF)](#make-it-yours)
 [![Status: 0.8.0](https://img.shields.io/badge/status-0.8.0-43A7FF)](#editions)
 
 [**Windows builds**](https://github.com/admknight/Halodrop/actions/workflows/ci.yml) · [**Features**](#features-at-a-glance) · [**Real screenshots**](#real-app-screenshots) · [**Documentation**](docs/ARCHITECTURE.md) · [**Security**](SECURITY.md) · [**Issues**](https://github.com/admknight/Halodrop/issues)
@@ -140,7 +140,7 @@ No dragging? Select files and press the shortcut, right-click and choose **Conve
   halos as a template, so no layout is ever lost.
 - **Presets:** size, quality, pages, output folder and file names; **watch folders** convert whatever lands in them.
 - **Three looks:** Halodrop Soft, Material You and **Futuristic** (neon accent on deep navy), each light or dark.
-- **24 languages**, including right-to-left Arabic, Persian and **Urdu** in a Nastaliq font.
+- **25 languages** (Ukrainian is the newest), including right-to-left Arabic, Persian and **Urdu** in a Nastaliq font.
 
 ## How Halodrop works
 
