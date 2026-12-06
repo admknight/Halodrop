@@ -15,6 +15,29 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.19.0
+
+<!-- update
+level: recommended
+en: Fixes from Filee: long batches of camera RAW photos no longer run out of memory, and picture captions in HWP and HWPX documents are kept
+en: Also fixed: table captions and tables inside table cells stay in TXT and Markdown, and the font list refresh is safe with two conversions at once
+ur: Filee سے درستیاں: کیمرا RAW تصاویر کے لمبے بیچ اب میموری ختم نہیں کرتے، اور HWP اور HWPX دستاویزات میں تصویروں کے کیپشن برقرار رہتے ہیں
+ur: مزید درستیاں: جدولوں کے کیپشن اور جدول کے خانوں کے اندر جدول TXT اور Markdown میں رہتے ہیں، اور فونٹ کی فہرست دو تبدیلیاں ایک ساتھ چلنے پر بھی محفوظ طریقے سے تازہ ہوتی ہے
+-->
+
+- **Fixes from Filee** (its changes up to 6 December):
+  - **Long batches of camera RAW photos no longer run out of memory.** Each RAW photo left a full picture behind in
+    memory, so after a few hundred files every conversion failed ("cache resources exhausted") until Halodrop was
+    restarted. The memory is now given back after each picture.
+  - **Picture captions kept from HWP and HWPX.** A caption under a picture that floats beside the text was dropped
+    when converting to DOCX and the other formats; it now follows the paragraph the picture sits in.
+  - **Table captions kept in TXT and Markdown.** HTML to TXT, and e-books to TXT or Markdown, now write a table's
+    caption right before the table.
+  - **Tables inside table cells kept in TXT and Markdown.** A table nested in a cell used to be dropped with all its
+    text; its text now stays in that cell, on one line.
+  - **Fonts list refresh with two conversions at once.** Re-reading the installed fonts before the missing-fonts
+    warning is now safe when two documents convert at the same time.
+
 ## 0.18.0
 
 <!-- update
