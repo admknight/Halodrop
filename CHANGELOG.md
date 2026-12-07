@@ -15,6 +15,29 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.20.0
+
+<!-- update
+level: recommended
+en: Fixes from Filee: Korean files, mails and XML labelled EUC-KR keep every syllable, and Korean cue sheets work on any PC
+en: Also fixed: background music plays to the end of merged videos, HWPX text box and shape captions are kept, and tables inside text boxes stay in TXT and Markdown
+ur: Filee سے درستیاں: EUC-KR والی کوریائی فائلیں، ای میلز اور XML اب ہر حرف برقرار رکھتی ہیں، اور کوریائی cue شیٹس ہر PC پر چلتی ہیں
+ur: مزید درستیاں: جوڑی گئی ویڈیوز میں پس منظر کی موسیقی آخر تک چلتی ہے، HWPX میں ٹیکسٹ باکس اور اشکال کے کیپشن برقرار رہتے ہیں، اور ٹیکسٹ باکس کے اندر جدول TXT اور Markdown میں رہتے ہیں
+-->
+
+- **Fixes from Filee** (its changes up to 7 December):
+  - **Korean text labelled EUC-KR keeps every syllable.** HTML, MHTML web archives, SAMI subtitles, vCards, e-mails
+    (body, subject, senders and attachment names), XML data, FB2 e-books, GPX, KML and OpenStreetMap files and XML
+    plists that declare EUC-KR lost rarer Hangul syllables such as "똠" or "뷁". They are read as CP949 now, the way
+    browsers read them, and attached mails saved to a ZIP keep their own labels.
+  - **Korean cue sheets work on any PC.** BIN/CUE → ISO stopped with "the BIN file is missing" when a cue sheet saved
+    by a Korean ripping tool was opened on a PC set to another language. Such a sheet is read correctly now.
+  - **Music plays to the end of merged videos.** Merge videos with background music stopped the music where the last
+    video's own sound ended, even when its picture went on. The music now runs to the end.
+  - **Captions of text boxes, shapes and grouped objects kept from HWPX.** Converting HWPX to DOCX, HTML, EPUB and the
+    other formats dropped them; they now follow the paragraph the object sits in.
+  - **Tables inside text boxes kept in TXT and Markdown.** Their text now follows the box's paragraphs, on one line.
+
 ## 0.19.0
 
 <!-- update
