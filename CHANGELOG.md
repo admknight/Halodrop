@@ -15,6 +15,19 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.21.0
+
+<!-- update
+level: recommended
+en: Fix from Filee: Setup draws Chinese, Japanese and Korean characters in the shapes of the language you picked
+ur: Filee سے درستی: Setup اب چینی، جاپانی اور کوریائی حروف آپ کی منتخب کردہ زبان کی شکل میں دکھاتا ہے
+-->
+
+- **Fixes from Filee** (its changes up to 8 December):
+  - **Han characters in Setup take the interface language's shapes.** The installer drew every Han character in one
+    font, whatever its language: on a Korean Windows, Japanese and Chinese Setup showed Korean shapes, and on other
+    Windows, Korean and Chinese showed Japanese ones. Setup now uses the interface language's font, as the app does.
+
 ## 0.20.0
 
 <!-- update
