@@ -180,7 +180,7 @@ internal sealed class PstFile : IDisposable
         if (planned.Count == 0)
             throw new ConversionRefusedException("error.pst_no_messages");
 
-        var temp = $"{zipPath}.filee-{Guid.NewGuid():N}.tmp";
+        var temp = $"{zipPath}.halodrop-{Guid.NewGuid():N}.tmp";
         try
         {
             var tracker = new OutputByteTracker(pst._ndb.Limits.MaxTotalOutputBytes);
@@ -245,7 +245,7 @@ internal sealed class PstFile : IDisposable
 
         var parentDir = Path.GetDirectoryName(Path.GetFullPath(folderPath))!;
         Directory.CreateDirectory(parentDir);
-        var staging = Path.Combine(parentDir, $".{Path.GetFileName(folderPath)}.filee-{Guid.NewGuid().ToString("N")[..8]}");
+        var staging = Path.Combine(parentDir, $".{Path.GetFileName(folderPath)}.halodrop-{Guid.NewGuid().ToString("N")[..8]}");
         Directory.CreateDirectory(staging).Attributes |= FileAttributes.Hidden;
         try
         {

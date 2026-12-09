@@ -20,9 +20,9 @@ public class UpdateXdgDataHomeTests
             Environment.SetEnvironmentVariable("XDG_DATA_HOME", relative);
             var share = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share");
 
-            Assert.Equal(Path.Combine(share, "filee"), UpdateService.GetDefaultWorkspaceBaseDirectory());
+            Assert.Equal(Path.Combine(share, "halodrop"), UpdateService.GetDefaultWorkspaceBaseDirectory());
             if (!UpdateService.IsLinuxInstalled(AppContext.BaseDirectory))
-                Assert.Equal(Path.Combine(share, "filee", "application"), UpdateService.GetLinuxInstallDirectory());
+                Assert.Equal(Path.Combine(share, "halodrop", "application"), UpdateService.GetLinuxInstallDirectory());
         }
         finally
         {
@@ -38,12 +38,12 @@ public class UpdateXdgDataHomeTests
         try
         {
             // A folder that isn't there yet (a new account): still the folder, not "" (GetFolderPath's check).
-            var data = Path.Combine(Path.GetTempPath(), $"filee-xdg-{Guid.NewGuid():N}");
+            var data = Path.Combine(Path.GetTempPath(), $"halodrop-xdg-{Guid.NewGuid():N}");
             Environment.SetEnvironmentVariable("XDG_DATA_HOME", data);
 
-            Assert.Equal(Path.Combine(data, "filee"), UpdateService.GetDefaultWorkspaceBaseDirectory());
+            Assert.Equal(Path.Combine(data, "halodrop"), UpdateService.GetDefaultWorkspaceBaseDirectory());
             if (!UpdateService.IsLinuxInstalled(AppContext.BaseDirectory))
-                Assert.Equal(Path.Combine(data, "filee", "application"), UpdateService.GetLinuxInstallDirectory());
+                Assert.Equal(Path.Combine(data, "halodrop", "application"), UpdateService.GetLinuxInstallDirectory());
         }
         finally
         {

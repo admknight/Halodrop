@@ -24,7 +24,7 @@ public class MetadataWindowPlacementTests
     [Fact]
     public void Settings_json_round_trips_and_missing_reads_as_null()
     {
-        var directory = Directory.CreateTempSubdirectory("filee-meta-place-").FullName;
+        var directory = Directory.CreateTempSubdirectory("halodrop-meta-place-").FullName;
         try
         {
             // Settings written before #2139 omit metadataWindow: it reads as null (default size, centred).
@@ -114,7 +114,7 @@ public class MetadataWindowPlacementTests
         TestServices.EnsureInitialized("en");
         var store = AppHost.Get<UserDataStore>();
         var before = store.Settings.MetadataWindow;
-        var folder = Directory.CreateTempSubdirectory("filee-meta-restart-").FullName;
+        var folder = Directory.CreateTempSubdirectory("halodrop-meta-restart-").FullName;
         var file = Path.Combine(folder, "photo.jpg");
         File.WriteAllText(file, "x");
         var tool = store.FindPreset(BuiltInData.MetadataId) ?? BuiltInData.MetadataPresets().Single();
@@ -165,7 +165,7 @@ public class MetadataWindowPlacementTests
         TestServices.EnsureInitialized("en");
         var store = AppHost.Get<UserDataStore>();
         var before = store.Settings.MetadataWindow;
-        var folder = Directory.CreateTempSubdirectory("filee-meta-state-").FullName;
+        var folder = Directory.CreateTempSubdirectory("halodrop-meta-state-").FullName;
         var file = Path.Combine(folder, "photo.jpg");
         File.WriteAllText(file, "x");
         var tool = store.FindPreset(BuiltInData.MetadataId) ?? BuiltInData.MetadataPresets().Single();
@@ -201,7 +201,7 @@ public class MetadataWindowPlacementTests
         TestServices.EnsureInitialized("en");
         var store = AppHost.Get<UserDataStore>();
         var before = store.Settings.MetadataWindow;
-        var folder = Directory.CreateTempSubdirectory("filee-meta-hidden-").FullName;
+        var folder = Directory.CreateTempSubdirectory("halodrop-meta-hidden-").FullName;
         var file = Path.Combine(folder, "photo.jpg");
         File.WriteAllText(file, "x");
         var tool = store.FindPreset(BuiltInData.MetadataId) ?? BuiltInData.MetadataPresets().Single();

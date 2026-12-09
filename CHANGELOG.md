@@ -15,6 +15,38 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.22.0
+
+<!-- update
+level: recommended
+en: New from Filee: Outlook mailbox files (.pst) open as one e-mail (EML) per message, in a ZIP or a folder
+en: The Metadata window opens where it was last time, at the same size
+en: Fixes from Filee: merged PDFs keep their attachments, Add background takes JPEG XL pictures, and Markdown tables keep a row per line in TXT
+en: Also fixed: Korean HTML pages and Shapefiles read right on any PC, and on Linux the Meta key is called Super
+ur: Filee سے نیا: Outlook میل باکس فائلیں (.pst) اب ہر پیغام کی ایک ای میل (EML) کے طور پر، ZIP یا فولڈر میں، کھلتی ہیں
+ur: Metadata ونڈو اب وہیں اور اسی سائز میں کھلتی ہے جہاں پچھلی بار تھی
+ur: Filee سے درستیاں: جوڑی گئی PDFs اپنی منسلک فائلیں رکھتی ہیں، Add background اب JPEG XL تصاویر لیتا ہے، اور TXT میں Markdown جدول کی ہر قطار الگ سطر پر آتی ہے
+ur: مزید درستیاں: کوریائی HTML صفحات اور Shapefiles ہر PC پر درست پڑھے جاتے ہیں، اور Linux پر Meta کلید کو Super کہا جاتا ہے
+-->
+
+- **New from Filee** (its changes up to 9 December):
+  - **Outlook mailbox files (.pst).** Drop a `.pst` on the halo to save every message in it as an `.eml` file, in a
+    ZIP or a folder that keeps the mailbox's folders. Offline cache files (`.ost`) and password-protected mailboxes
+    aren't supported.
+  - **The Metadata window opens where it was last time**, at the same size (and maximized if it was), also after a
+    restart. If that screen is gone it opens centred on the main window.
+- **Fixes from Filee:**
+  - **Attachments kept when merging PDFs and in the page editor.** Merge PDFs and the page editor's Save dropped the
+    files attached to a PDF; they are now kept, with their names and descriptions.
+  - **JPEG XL pictures in Add background.** The picture picker didn't list `.jxl` and refused a JPEG XL picture; it now
+    goes behind like a PNG or JPG.
+  - **Markdown tables a row per line in TXT.** Markdown → TXT ran a whole table into one line; each row is now a line,
+    its cells separated by tabs. Numbered list items keep their numbers, and HTML tags of definition lists, figures
+    and alerts no longer end up in the text.
+  - **Korean HTML pages with no charset, and Shapefiles whose `.cpg` says EUC-KR,** are read correctly on any PC.
+  - **Linux:** the Meta key is called Super in gestures and **Settings → Triggers**; a relative `XDG_DATA_HOME` is
+    ignored as the XDG rules ask; and letters in other scripts find a font instead of showing as empty boxes.
+
 ## 0.21.0
 
 <!-- update
