@@ -45,6 +45,8 @@ done
 
 source_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
 data_dir=${XDG_DATA_HOME:-"$HOME/.local/share"}
+# A relative XDG_DATA_HOME is invalid (XDG spec); Halodrop ignores it too (#2125).
+case $data_dir in /*) ;; *) data_dir="$HOME/.local/share" ;; esac
 install_dir="$data_dir/halodrop/application"
 bin_dir="$HOME/.local/bin"
 desktop_file="$data_dir/applications/app.morph.desktop"

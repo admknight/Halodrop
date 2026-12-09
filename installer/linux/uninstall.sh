@@ -2,6 +2,8 @@
 set -eu
 
 data_dir=${XDG_DATA_HOME:-"$HOME/.local/share"}
+# A relative XDG_DATA_HOME is invalid (XDG spec); Halodrop ignores it too (#2125).
+case $data_dir in /*) ;; *) data_dir="$HOME/.local/share" ;; esac
 install_dir="$data_dir/halodrop/application"
 desktop_file="$data_dir/applications/app.morph.desktop"
 gnome_extension_id="morph-donut@admknight.github.io"
