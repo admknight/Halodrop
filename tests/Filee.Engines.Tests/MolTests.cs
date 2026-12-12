@@ -41,7 +41,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
     private static string MakeEthanolV2000() =>
         """
         Ethanol
-          FileeTest 01012612002D
+          HalodropTest 01012612002D
 
           3  2  0  0  0  0  0  0  0  0999 V2000
            -1.2990   -0.2500    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -56,7 +56,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
     private static string MakeChargedIsotopeV2000() =>
         """
         Methylammonium
-          FileeTest 01012612002D
+          HalodropTest 01012612002D
 
           2  1  0  0  0  0  0  0  0  0999 V2000
             0.0000    0.0000    0.0000 C   0  5  0  0  0  0  0  0  0  0  0  0
@@ -71,7 +71,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
     private static string MakeAmineAndDianionV2000() =>
         """
         AmineAndSulfide
-          FileeTest 01012612002D
+          HalodropTest 01012612002D
 
           3  1  0  0  0  0  0  0  0  0999 V2000
             0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -85,7 +85,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
     private static string MakeStereoAndTripleV2000() =>
         """
         StereoTriple
-          FileeTest 01012612002D
+          HalodropTest 01012612002D
 
           6  5  0  0  0  0  0  0  0  0999 V2000
             0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -106,7 +106,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
     private static string MakeAromaticBenzeneV2000() =>
         """
         AromaticBenzene
-          FileeTest 01012612002D
+          HalodropTest 01012612002D
 
           6  6  0  0  0  0  0  0  0  0999 V2000
             1.4000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -127,7 +127,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
     private static string MakeV3000() =>
         """
         BenzeneV3000
-          FileeTest 01012612002D
+          HalodropTest 01012612002D
 
           0  0  0     0  0            999 V3000
         M  V30 BEGIN CTAB
@@ -227,7 +227,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
     {
         var bad = """
             BadBond
-              FileeTest 01012612002D
+              HalodropTest 01012612002D
 
               2  1  0  0  0  0  0  0  0  0999 V2000
                 0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -244,7 +244,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
     {
         var tooManyAtoms = """
             Huge
-              FileeTest 01012612002D
+              HalodropTest 01012612002D
 
             10001 0  0  0  0  0  0  0  0  0999 V2000
             M  END
@@ -254,7 +254,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
 
         var tooManyBonds = """
             HugeBonds
-              FileeTest 01012612002D
+              HalodropTest 01012612002D
 
             2 10001  0  0  0  0  0  0  0  0999 V2000
             M  END
@@ -272,7 +272,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
     {
         var hugeX = """
             HugeX
-              FileeTest 01012612002D
+              HalodropTest 01012612002D
 
               2  1  0  0  0  0  0  0  0  0999 V2000
                 0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -287,7 +287,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
 
         var hugeY = """
             HugeY
-              FileeTest 01012612002D
+              HalodropTest 01012612002D
 
               1  0  0  0  0  0  0  0  0  0999 V2000
                 0.0000 -100001.0    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -298,7 +298,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
 
         var hugeZ = """
             HugeZ
-              FileeTest 01012612002D
+              HalodropTest 01012612002D
 
               1  0  0  0  0  0  0  0  0  0999 V2000
                 0.0000    0.0000  100001.0 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -309,7 +309,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
 
         var boundary = """
             Boundary
-              FileeTest 01012612002D
+              HalodropTest 01012612002D
 
               1  0  0  0  0  0  0  0  0  0999 V2000
             99999.9999-9999.9999    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -357,7 +357,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
         // M  RAD alone must clear both atom-block charges and radicals on every atom before applying its entries.
         var radOnly = """
             RadOnly
-              FileeTest 01012612002D
+              HalodropTest 01012612002D
 
               3  1  0  0  0  0  0  0  0  0999 V2000
                 0.0000    0.0000    0.0000 C   0  5  0  0  0  0  0  0  0  0  0  0
@@ -378,7 +378,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
         // When M  RAD precedes M  CHG, M  CHG must preserve the radical set by M  RAD while applying its own charge.
         var radThenChg = """
             RadThenChg
-              FileeTest 01012612002D
+              HalodropTest 01012612002D
 
               3  1  0  0  0  0  0  0  0  0999 V2000
                 0.0000    0.0000    0.0000 C   0  5  0  0  0  0  0  0  0  0  0  0
@@ -403,7 +403,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
     {
         var sb = new StringBuilder();
         sb.AppendLine("DuplicateBonds");
-        sb.AppendLine("  FileeTest 01012612002D");
+        sb.AppendLine("  HalodropTest 01012612002D");
         sb.AppendLine();
         sb.AppendLine($"2 {MolFile.MaxBonds}  0  0  0  0  0  0  0  0999 V2000");
         sb.AppendLine("    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0");
@@ -436,7 +436,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
         {
             "single_atom" => """
                 SingleAtom
-                  FileeTest 01012612002D
+                  HalodropTest 01012612002D
 
                   1  0  0  0  0  0  0  0  0  0999 V2000
                     0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -444,7 +444,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
                 """,
             "coincident_hetero" => """
                 CoincidentHetero
-                  FileeTest 01012612002D
+                  HalodropTest 01012612002D
 
                   2  1  0  0  0  0  0  0  0  0999 V2000
                     0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -454,7 +454,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
                 """,
             _ => """
                 CoincidentCarbon
-                  FileeTest 01012612002D
+                  HalodropTest 01012612002D
 
                   2  1  0  0  0  0  0  0  0  0999 V2000
                     0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -490,7 +490,7 @@ public class MolTests(EngineFixture fx) : IClassFixture<EngineFixture>
     {
         var empty = """
             Empty
-              FileeTest 01012612002D
+              HalodropTest 01012612002D
 
               0  0  0  0  0  0  0  0  0  0999 V2000
             M  END

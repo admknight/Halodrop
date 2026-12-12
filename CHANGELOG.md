@@ -15,6 +15,20 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.23.0
+
+<!-- update
+level: optional
+en: New from Filee: chemical structure files (.mol, V2000) are drawn as PNG or SVG pictures, and from there PDF, JPG and more
+ur: Filee سے نیا: کیمیائی ساخت کی فائلیں (.mol، V2000) اب PNG یا SVG تصویر کے طور پر بنتی ہیں، اور وہاں سے PDF، JPG وغیرہ
+-->
+
+- **New from Filee** (its changes up to 9 December):
+  - **Chemical structure files (.mol).** Drop an MDL MOL file (V2000) on the vector halo to draw the molecule as a
+    PNG or SVG picture, with single, double, triple, aromatic and wedge/hash bonds, atom labels, charges and isotopes;
+    PDF, JPG and the other picture formats follow from there. MOL V3000 files aren't supported yet: save the
+    structure as V2000.
+
 ## 0.22.0
 
 <!-- update
