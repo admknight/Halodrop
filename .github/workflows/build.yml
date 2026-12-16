@@ -198,7 +198,14 @@ jobs:
         shell: pwsh
         run: |
           $filter = ./build/ui-test-part.ps1 -Part ${{ matrix.part }} -Parts 4
+          $filter = "($filter)&FullyQualifiedName!~DonutCenterReadabilityTests"
           dotnet test tests/Filee.App.Tests --no-build -c Release --filter $filter --blame-crash --blame-hang-timeout 5m --logger "console;verbosity=normal" --results-directory TestResults/app
+
+      # On their own, as in Filee: these switch the language for each of their 400 cases, and in one process with the
+      # rest every switch also reaches what the tests before them left open (over 45 minutes instead of one).
+      - name: Test UI, the halo's center text
+        if: matrix.part == 4
+        run: dotnet test tests/Filee.App.Tests --no-build -c Release --filter "FullyQualifiedName~DonutCenterReadabilityTests" --blame-crash --blame-hang-timeout 5m --logger "console;verbosity=normal" --results-directory TestResults/app-center
 
       - name: Upload test results
         if: failure()
