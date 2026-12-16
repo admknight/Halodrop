@@ -175,7 +175,7 @@ public static class PdfSignatureStamper
             xObjects = new PdfDictionary(document);
             resources.Elements["/XObject"] = xObjects;
         }
-        var name = $"/FileeSignature{Guid.NewGuid():N}";
+        var name = $"/HalodropSignature{Guid.NewGuid():N}";
         xObjects.Elements[name] = image.Reference!;
 
         // The unit square of a PDF image has its origin at the bottom left of the picture.

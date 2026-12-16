@@ -136,12 +136,12 @@ internal static class PortableUpdateHelper
             if (processStarter is not null)
             {
                 if (!processStarter(launchPsi))
-                    throw new IOException("Could not start the updated Filee.");
+                    throw new IOException("Could not start the updated Halodrop.");
             }
             else
             {
                 if (StartProcess(launchPsi) is null)
-                    throw new IOException("Could not start the updated Filee.");
+                    throw new IOException("Could not start the updated Halodrop.");
             }
             return 0;
         }
@@ -237,7 +237,7 @@ internal static class PortableUpdateHelper
     }
 
     private static bool IsProtected(string name) =>
-        name is "data" or "filee.portable" or ".filee-package"
+        name is "data" or "morph.portable" or ".morph-package"
         || name.StartsWith(".backup-", StringComparison.Ordinal)
         || name.StartsWith(".update-", StringComparison.Ordinal);
 

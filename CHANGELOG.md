@@ -15,6 +15,108 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.24.0
+
+<!-- update
+level: recommended
+en: New from Filee 2.7.0: Sign PDF puts a drawn, typed or photographed signature on a copy of a PDF
+en: Develop camera RAW files with a live preview: white balance, exposure, shadows and more
+en: Clean finds e-mail addresses, phone numbers and card numbers on a picture and covers them
+en: PDF to PPTX makes slides you can edit in PowerPoint, and Flatten PDF fixes notes and form fields into the page
+en: DVDs convert straight from the drive, and picture subtitles of DVDs and videos become SRT or TXT with OCR
+en: New formats: XMind, draw.io, Access (.mdb), GeoPackage, XPS, Final Cut Pro (.fcpxml), MIDI to sheet music, ship routes (.rtz), embroidery (.pes) and more
+en: ExifTool and H2Orestart have security fixes: update them under Settings → Engines
+en: Fixes: music keeps its lyrics, cover and tags, and Hangul files keep tables inside tables
+ur: Filee 2.7.0 سے نیا: “PDF پر دستخط کریں” ہاتھ سے بنایا، لکھا یا تصویر سے لیا گیا دستخط PDF کی کاپی پر لگاتا ہے
+ur: کیمرہ RAW فائلیں زندہ پیش منظر کے ساتھ ڈیولپ کریں: وائٹ بیلنس، ایکسپوژر، سائے وغیرہ
+ur: “صفائی” تصویر پر موجود ای میل پتے، فون نمبر اور کارڈ نمبر ڈھونڈ کر ڈھانپتی ہے
+ur: PDF سے PPTX اب ایسی سلائیڈز بناتا ہے جن میں PowerPoint میں ترمیم ہو سکتی ہے، اور “PDF ہموار کریں” نوٹس اور فارم کے خانے صفحے میں ضم کرتا ہے
+ur: DVD سیدھی ڈرائیو سے تبدیل ہوتی ہیں، اور DVD اور ویڈیوز کے تصویری سب ٹائٹلز OCR سے SRT یا TXT بنتے ہیں
+ur: نئے فارمیٹ: XMind، draw.io، Access (.mdb)، GeoPackage، XPS، Final Cut Pro (.fcpxml)، MIDI سے شیٹ میوزک، بحری روٹ (.rtz)، کڑھائی (.pes) اور مزید
+ur: ExifTool اور H2Orestart میں سیکیورٹی کی درستیاں ہیں: انہیں سیٹنگز → انجن میں اپ ڈیٹ کریں
+ur: درستیاں: موسیقی کے بول، سرورق اور ٹیگ برقرار رہتے ہیں، اور Hangul فائلوں میں جدول کے اندر کے جدول بھی
+-->
+
+**New from Filee** (its version 2.7.0, changes up to 16 December).
+
+### New tools
+
+- **Sign PDF.** Draw your signature, type your name in a handwriting font from your computer, or take it from a photo of
+  your signature on paper, then place it on any page. The signed copy is a new file (`_signed`); the original is never
+  changed and the signature isn't kept anywhere. It's a picture of a signature, not a digital signature with a
+  certificate. Find it in the preset library and add it to a halo. A PDF that needs a password can't be signed.
+- **Develop camera RAW with a live preview.** Image presets have a **Camera RAW** card: white balance, exposure,
+  contrast, highlights, shadows, whites, blacks, saturation, sharpening and noise reduction, or the JPEG the camera
+  stored in the file. **Adjust with a preview…** opens the **Develop RAW** window with the photo before, after or split.
+- **Clean: hide personal info before you share a picture.** It reads the text on a picture and boxes e-mail addresses,
+  phone numbers, IP addresses, the user name in a folder path, API keys and card numbers; turn any box off or draw your
+  own. Metadata such as the GPS location always goes, and **Shrink to** fits the copy under a size. It saves a copy. Add
+  it to a halo from the palette, use **Clean with Halodrop** in Explorer, or give it a shortcut. The text is read on
+  this computer. PDFs only lose their metadata.
+- **Flatten PDF** draws stamps, signatures, notes and filled-in form fields into the pages, so they can't be moved or
+  edited any more. It's also an option in every PDF preset.
+- **Double size** makes a picture twice as wide and high (plain resizing, without AI).
+- **Your own upscaling models.** **Add model…** in the Upscale window takes an NCNN model (`.param` and `.bin`).
+  **RealESRGAN Anime Video v3** is new in the built-in list.
+
+### New formats
+
+- **XMind mind maps** (`.xmind`) and **draw.io diagrams** (`.drawio`, `.dio`) to PDF, SVG, PNG and other pictures.
+- **XPS and OpenXPS documents** (`.xps`, `.oxps`) to PDF and pictures. Parts that can't be drawn yet are named in a notice.
+- **Access databases** (`.mdb`, Access 2000–2003) to JSON, YAML, TOML and XML. `.accdb` isn't supported.
+- **GeoPackage** (`.gpkg`) vector layers to GeoJSON, Shapefile, KML, KMZ, GPX and CSV, and **ship routes** (`.rtz`) to
+  and from them.
+- **MIDI to sheet music** (MusicXML, which MuseScore opens).
+- **Final Cut Pro X timelines** (`.fcpxml`) to the XML Premiere Pro imports. Titles, generators and multicam clips are
+  left out.
+- **Brother embroidery** (`.pes`), **CALS drawings** (`.cal`, `.cals`), **satellite recordings** (`.trp`), **local HLS
+  playlists** (`.m3u8`), **backup files** (`.bak`, converted as what they contain), **Sogou dictionaries** (`.scel`) and
+  **React components** (`.jsx`, as text).
+
+### Video, audio and subtitles
+
+- **A DVD straight from the drive.** Drag the DVD drive (or a VIDEO_TS folder) onto the halo and choose the title.
+  Copy-protected discs are refused.
+- **Picture subtitles to SRT or TXT.** The subtitles of a DVD, or of a Blu-ray or DVD rip, are read with Tesseract.
+- **Crop position** for Crop video, a **custom maximum height** for videos, and **several songs** in Cut a clip.
+- HEVC videos are decoded on NVIDIA cards too when **Hardware acceleration** is on, and PCs with 16 or more logical
+  processors convert three videos at once.
+- **Settings → Engines → Whisper** takes extra arguments, and the AI server window sets how long to wait for an answer.
+
+### Documents and PDF
+
+- **Editable slides from a PDF.** PDF → PPTX puts the text in text boxes and the pictures on their own. PPTX presets you
+  made or changed keep their picture slides until you turn on **Editable slides**.
+- **Page ranges take `odd`, `even` and `reverse`**, **Split PDF** can make one file per range, and merged PDFs can have a
+  blank page between files.
+- **PDF to EPUB keeps the bookmarks** as the table of contents.
+- **One PDF page per sheet frame** for DWG and DXF drawings that keep several frames in model space.
+- Traced SVGs can limit their path commands for laser software.
+
+### Look and settings
+
+- **Fold the progress cards** into one line, shorter cards on the Shortcuts page, and two columns on the General page and
+  in the preset editor.
+- **Pictures converted at once** under Settings → General; large batches now wait while free memory is low.
+- **For IT admins:** a Group Policy can turn the AI features off (`DisableAiFeatures` under
+  `SOFTWARE\Policies\Halodrop`).
+
+### Fixes
+
+- **Newer engines:** Pandoc 3.14, 7-Zip 26.06, ExifTool 13.68, H2Orestart 0.8.1 and calibre 9.20.0. ExifTool and
+  H2Orestart include security fixes: update them under **Settings → Engines**.
+- **Music** keeps its lyrics, album art from more files, and the tags of Opus and Ogg files. A wrongly labelled cover no
+  longer stops the conversion.
+- **Hangul files (HWPX)** to TXT, Markdown and HTML keep tables inside tables and the text after a picture.
+- **Subtitles** keep `<` and `>` that aren't tags. **Markdown** lists and footnotes keep their numbers in TXT, and tables
+  their column alignment in Word and Hangul files.
+- **Watch folders** don't move a file that changed while it was converting, and an overwritten file's name is free again
+  afterwards.
+- **The Metadata window** lists a file's groups in the file's own order.
+- More conversions are found (such as `.azw` to HEIC), a dimmed slice says "Already JSON" when the file has that format,
+  archives leave out `.DS_Store`, and data with control characters converts to XML.
+- **The Halo toolbar page scrolls while you drag** a preset near its top or bottom edge.
+
 ## 0.23.0
 
 <!-- update

@@ -2,14 +2,14 @@
 <policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                            revision="1.0" schemaVersion="1.0"
                            xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
-  <displayName>Filee</displayName>
-  <description>Group Policy settings for Filee.</description>
+  <displayName>Halodrop</displayName>
+  <description>Group Policy settings for Halodrop.</description>
   <resources>
     <stringTable>
-      <string id="Filee">Filee</string>
-      <string id="SUPPORTED_Filee_2_7">Filee 2.7 or later on Windows</string>
-      <string id="DisableAiFeatures">Turn off Filee's AI features</string>
-      <string id="DisableAiFeatures_Explain">Turns off Filee's AI features: Whisper (subtitles from speech), the upscaler (Upscayl) and Translate.
+      <string id="Halodrop">Halodrop</string>
+      <string id="SUPPORTED_Halodrop_0_24">Halodrop 0.24 or later on Windows</string>
+      <string id="DisableAiFeatures">Turn off Halodrop's AI features</string>
+      <string id="DisableAiFeatures_Explain">Turns off Halodrop's AI features: Whisper (subtitles from speech), the upscaler (Upscayl) and Translate.
 
 If you enable this setting:
 - Whisper and the upscaler can't be downloaded, and a copy that is already installed doesn't run.
@@ -22,7 +22,7 @@ If you disable this setting, the AI features stay available. A machine setting (
 
 If you don't configure it, nothing changes.
 
-Filee reads the setting when it starts, so restart Filee after a change.</string>
+Halodrop reads the setting when it starts, so restart Halodrop after a change.</string>
     </stringTable>
   </resources>
 </policyDefinitionResources>

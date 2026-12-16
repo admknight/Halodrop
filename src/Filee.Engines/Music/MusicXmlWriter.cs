@@ -80,7 +80,7 @@ internal static class MusicXmlWriter
 
         writer.WriteStartElement("identification");
         writer.WriteStartElement("encoding");
-        writer.WriteElementString("software", "Filee");
+        writer.WriteElementString("software", "Halodrop");
         writer.WriteEndElement();
         writer.WriteEndElement();
 

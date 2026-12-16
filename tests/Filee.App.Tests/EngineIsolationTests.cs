@@ -185,6 +185,52 @@ public sealed class EngineIsolationTests : IDisposable
     }
 
     [Fact]
+    public async Task The_worker_knows_which_engine_comes_next()
+    {
+        // PDF → TXT → EPUB: the text step leaves the PDF's bookmarks beside its text only when the e-book engine follows.
+        var pdf = Path.Combine(_dir, "bookmarks.pdf");
+        File.WriteAllText(pdf, PdfWithBookmark(), System.Text.Encoding.ASCII);
+        var engine = EngineRegistry.CreateAll(new EngineEnvironment(Path.Combine(_dir, "data"))).Single(c => c.Id == "pdf-text");
+        using var runner = Runner();
+        ConversionStep TextStep() => new(pdf, "pdf", "txt", new Preset { Name = "Test", TargetFormat = "epub" },
+            new FolderAllocator(Path.Combine(_dir, Guid.NewGuid().ToString("N"))), _dir);
+
+        var alone = Assert.Single(await runner.RunAsync(engine, TextStep(), null, CancellationToken.None));
+        var carried = Assert.Single(await runner.RunAsync(engine, TextStep() with { NextConverterId = "ebook" }, null, CancellationToken.None));
+
+        Assert.Equal(1, runner.Started);
+        Assert.False(File.Exists(alone + ".pages.json"));
+        Assert.Contains("Chapter one", File.ReadAllText(carried + ".pages.json"));
+    }
+
+    private static string PdfWithBookmark()
+    {
+        const string text = "BT /F1 24 Tf 72 700 Td (Hello bookmark) Tj ET";
+        string[] objects =
+        [
+            "<< /Type /Catalog /Pages 2 0 R /Outlines 6 0 R >>",
+            "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+            $"<< /Length {text.Length} >>\nstream\n{text}\nendstream",
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+            "<< /Type /Outlines /First 7 0 R /Last 7 0 R /Count 1 >>",
+            "<< /Title (Chapter one) /Parent 6 0 R /Dest [3 0 R /Fit] >>",
+        ];
+        var pdf = new System.Text.StringBuilder("%PDF-1.4\n");
+        var offsets = new List<int>();
+        for (var i = 0; i < objects.Length; i++)
+        {
+            offsets.Add(pdf.Length);
+            pdf.Append($"{i + 1} 0 obj\n{objects[i]}\nendobj\n");
+        }
+        var xref = pdf.Length;
+        pdf.Append($"xref\n0 {objects.Length + 1}\n0000000000 65535 f \n");
+        foreach (var offset in offsets)
+            pdf.Append($"{offset:D10} 00000 n \n");
+        return pdf.Append($"trailer\n<< /Size {objects.Length + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n").ToString();
+    }
+
+    [Fact]
     public async Task Without_a_worker_the_step_runs_here_as_before()
     {
         using var runner = Runner(program: Path.Combine(_dir, "no-such-morph"));

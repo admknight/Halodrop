@@ -46,7 +46,7 @@ public static class AiServer
     public static HttpRequestMessage Request(HttpMethod method, Uri uri)
     {
         if (AiPolicy.DisablesAi)
-            throw new InvalidOperationException("An administrator turned Filee's AI features off.");
+            throw new InvalidOperationException("An administrator turned Halodrop's AI features off.");
         var request = new HttpRequestMessage(method, uri);
         if (ApiKey is { } key && IsOpenAi && OpenAiBase is { } openAi && openAi.IsBaseOf(uri))
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", key);

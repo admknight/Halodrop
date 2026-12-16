@@ -311,8 +311,8 @@ public class PdfSlidesTests(EngineFixture fx) : IClassFixture<EngineFixture>
         const string body = "This paragraph wraps over several lines in the PDF and must come back as one text box that can be edited and flows again.";
         pdf.Paragraph(body, 11, pdf.Font(), 40, 120, 300, 14);
         pdf.Line("Red words", 12, pdf.Font(italic: true), 40, 250, (200, 0, 0));
-        pdf.Line("filee link", 11, pdf.Font(), 40, 280);
-        pdf.Link("https://example.com/filee", 38, 268, 60, 16);
+        pdf.Line("halodrop link", 11, pdf.Font(), 40, 280);
+        pdf.Link("https://example.com/halodrop", 38, 268, 60, 16);
         pdf.Bar(40, 320, 200, 20, (0, 68, 170));
         pdf.Picture(PdfBuilder.Photo(folder, "photo.jpg", MagickFormat.Jpeg), 300, 400, 200, 120);
         var pptx = await ConvertAsync(pdf.Save(Path.Combine(folder, "editable.pdf")), Editable);
@@ -348,9 +348,9 @@ public class PdfSlidesTests(EngineFixture fx) : IClassFixture<EngineFixture>
         Assert.Contains("C80000", red.Xml);
         Assert.Contains("i=\"1\"", red.Xml);
 
-        var link = Assert.Single(texts, t => t.Text == "filee link");
+        var link = Assert.Single(texts, t => t.Text == "halodrop link");
         Assert.Contains("hlinkClick", link.Xml);
-        Assert.Equal(new Uri("https://example.com/filee"), Assert.Single(part.HyperlinkRelationships).Uri);
+        Assert.Equal(new Uri("https://example.com/halodrop"), Assert.Single(part.HyperlinkRelationships).Uri);
         Assert.Null(part.NotesSlidePart); // the text is on the slide
 
         // The background: white where the title was, the blue bar still there.

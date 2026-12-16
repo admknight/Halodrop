@@ -143,7 +143,7 @@ public class HideWindowTests
             Assert.True(vm.CanFindFaces);
             Assert.True(vm.FindFacesCommand.CanExecute(null));
             vm.FindFacesCommand.Execute(null);
-            WaitFor(() => !vm.IsFinding && vm.HasStatusNotice);
+            WaitFor(() => !vm.IsSearching && vm.HasStatusNotice);
             Assert.InRange(vm.Areas.Count, 4, 7);
             Assert.Contains($"{vm.Areas.Count} face(s) found", vm.StatusNotice);
             Assert.True(vm.CanSave);

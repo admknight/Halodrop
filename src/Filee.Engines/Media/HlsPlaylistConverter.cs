@@ -107,7 +107,7 @@ public sealed class HlsPlaylistConverter : IConverter, IEnvelopeOpener
                 $"{FrameSequenceWriter.Gigabytes(resolved.TotalBytes)} > {FrameSequenceWriter.Gigabytes(free)}");
 
         var outputDir = Path.GetDirectoryName(Path.GetFullPath(output))!;
-        var temp = Path.Combine(outputDir, $".{Path.GetFileName(output)}.{Guid.NewGuid().ToString("N")[..8]}.filee-tmp");
+        var temp = Path.Combine(outputDir, $".{Path.GetFileName(output)}.{Guid.NewGuid().ToString("N")[..8]}.morph-tmp");
         var succeeded = false;
         try
         {

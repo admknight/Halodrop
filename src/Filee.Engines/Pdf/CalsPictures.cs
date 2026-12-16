@@ -115,7 +115,7 @@ internal static class CalsPictures
             xobjects = new PdfDictionary(document);
             resources.Elements["/XObject"] = xobjects;
         }
-        var name = $"/FileeCals{xobjects.Elements.Count + 1}";
+        var name = $"/HalodropCals{xobjects.Elements.Count + 1}";
         xobjects.Elements[name] = image.Reference;
 
         // PDF coordinates measure from the bottom-left; turn the unit square [0,1]×[0,1] into the target box. The image's

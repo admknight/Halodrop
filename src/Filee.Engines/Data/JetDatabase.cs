@@ -169,7 +169,7 @@ internal sealed class JetDatabase : IDisposable
         using var db = Open(mdbPath, limits, cancellationToken);
         var tables = db.ReadUserTables(cancellationToken);
 
-        var temp = $"{jsonPath}.filee-{Guid.NewGuid():N}.tmp";
+        var temp = $"{jsonPath}.halodrop-{Guid.NewGuid():N}.tmp";
         try
         {
             var tracker = new OutputByteTracker(db._limits.MaxTotalOutputBytes);

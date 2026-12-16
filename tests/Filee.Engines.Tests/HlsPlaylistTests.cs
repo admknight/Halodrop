@@ -415,7 +415,7 @@ public sealed class HlsPlaylistTests(EngineFixture fx) : IClassFixture<EngineFix
         var ex = await Assert.ThrowsAsync<ConversionRefusedException>(() => converter.ConvertAsync(step, null, Ct));
         Assert.Equal("error.m3u8_bad_segment", ex.ErrorKey);
         Assert.Equal("keep-existing-output", await File.ReadAllTextAsync(existing, Ct));
-        Assert.Empty(Directory.GetFiles(folder, "*.filee-tmp", new EnumerationOptions { AttributesToSkip = 0 }));
+        Assert.Empty(Directory.GetFiles(folder, "*.morph-tmp", new EnumerationOptions { AttributesToSkip = 0 }));
     }
 
     [Fact]

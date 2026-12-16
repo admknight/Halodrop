@@ -52,7 +52,7 @@ internal sealed class XpsPackage : IDisposable
         if (_zip.Entries.Count > MaxEntries)
         {
             _zip.Dispose();
-            throw new InvalidDataException($"The XPS package has more than {MaxEntries:N0} parts; Filee does not read it.");
+            throw new InvalidDataException($"The XPS package has more than {MaxEntries:N0} parts; Halodrop does not read it.");
         }
         var pieces = new Dictionary<string, SortedList<int, ZipArchiveEntry>>(StringComparer.OrdinalIgnoreCase);
         foreach (var entry in _zip.Entries)
@@ -154,7 +154,7 @@ internal sealed class XpsPackage : IDisposable
         if (!Has(name))
             return null;
         var bytes = Read(name!, MaxXmlBytes)
-                    ?? throw new InvalidDataException($"The XPS part {name} is larger than {MaxXmlBytes / (1024 * 1024)} MB; Filee does not read it.");
+                    ?? throw new InvalidDataException($"The XPS part {name} is larger than {MaxXmlBytes / (1024 * 1024)} MB; Halodrop does not read it.");
         try
         {
             using var reader = XmlReader.Create(new MemoryStream(bytes), XmlSettings);
@@ -186,7 +186,7 @@ internal sealed class XpsPackage : IDisposable
                     return null;
                 _read += count;
                 if (_read > MaxTotalBytes)
-                    throw new InvalidDataException($"The XPS package unpacks to more than {MaxTotalBytes / (1024 * 1024)} MB; Filee does not read it.");
+                    throw new InvalidDataException($"The XPS package unpacks to more than {MaxTotalBytes / (1024 * 1024)} MB; Halodrop does not read it.");
                 copy.Write(buffer, 0, count);
             }
         }

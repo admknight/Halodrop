@@ -294,7 +294,7 @@ public sealed class ToastServiceLifetimeTests
     /// <summary>Two real jobs held by a gate, in a toast window folded while they run, with fake dismissal timers.</summary>
     private sealed class FoldedBatch : IAsyncDisposable
     {
-        private readonly string _root = Directory.CreateTempSubdirectory("filee-toast-fold-").FullName;
+        private readonly string _root = Directory.CreateTempSubdirectory("halodrop-toast-fold-").FullName;
         private readonly TaskCompletionSource _gate = new(TaskCreationOptions.RunContinuationsAsynchronously);
         private readonly TaskCompletionSource _finished = new(TaskCreationOptions.RunContinuationsAsynchronously);
         private int _started;

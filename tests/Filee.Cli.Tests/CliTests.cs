@@ -1153,8 +1153,8 @@ public sealed class CliTests : IDisposable
 
         Assert.Equal(Cli.UsageError, code);
         Assert.Empty(output);
-        Assert.Contains("filee: --settle must be a number of seconds.", errors);
-        Assert.Contains("Run 'filee help' for usage.", errors);
+        Assert.Contains("halodrop: --settle must be a number of seconds.", errors);
+        Assert.Contains("Run 'halodrop help' for usage.", errors);
     }
 
     /// <summary>With --json the same error is one JSON event line, as every other watch error is.</summary>
@@ -1188,7 +1188,7 @@ public sealed class CliTests : IDisposable
 
         Assert.Equal(Cli.UsageError, code);
         Assert.False(opened);
-        Assert.Contains("filee: --settle must be a number of seconds.", errors.ToString());
+        Assert.Contains("halodrop: --settle must be a number of seconds.", errors.ToString());
     }
 
     [Fact]

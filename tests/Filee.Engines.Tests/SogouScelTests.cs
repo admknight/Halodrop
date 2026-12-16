@@ -278,7 +278,7 @@ public class SogouScelTests(EngineFixture fx) : IClassFixture<EngineFixture>
         var bytes = await File.ReadAllBytesAsync(output, TestContext.Current.CancellationToken);
         Assert.False(bytes.AsSpan().StartsWith(Encoding.UTF8.GetPreamble()));
         Assert.Equal(
-            "# Rime dictionary\n# encoding: utf-8\n# converted from sample.scel by Filee\n---\nname: sample\nversion: \"1.0\"\nsort: by_weight\n...\n# no comment\n"
+            "# Rime dictionary\n# encoding: utf-8\n# converted from sample.scel by Halodrop\n---\nname: sample\nversion: \"1.0\"\nsort: by_weight\n...\n# no comment\n"
             + "你好\tni hao\t5000\n您好\tni hao\t200\n世界\tshi jie\t3000\n中\tzhong\t65000\n",
             Encoding.UTF8.GetString(bytes));
         Assert.EndsWith(".yaml", output);
@@ -314,7 +314,7 @@ public class SogouScelTests(EngineFixture fx) : IClassFixture<EngineFixture>
         SogouScel.WriteRime([], "a", "x\n---\nname: evil.scel", path, TestContext.Current.CancellationToken);
 
         var lines = (await File.ReadAllTextAsync(path, TestContext.Current.CancellationToken)).Split('\n');
-        Assert.Equal("# converted from x --- name: evil.scel by Filee", lines[2]);
+        Assert.Equal("# converted from x --- name: evil.scel by Halodrop", lines[2]);
         Assert.Equal("---", lines[3]);
     }
 

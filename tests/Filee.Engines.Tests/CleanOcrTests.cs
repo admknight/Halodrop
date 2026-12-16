@@ -27,7 +27,7 @@ public class CleanOcrTests
 
     private static string NewFolder()
     {
-        var dir = Path.Combine(Path.GetTempPath(), "filee-clean-tests", Guid.NewGuid().ToString("N")[..8]);
+        var dir = Path.Combine(Path.GetTempPath(), "halodrop-clean-tests", Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(dir);
         return dir;
     }

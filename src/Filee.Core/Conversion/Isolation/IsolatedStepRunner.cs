@@ -282,6 +282,8 @@ public sealed class IsolatedStepRunner : IStepRunner, IDisposable
                     Original = step.OriginalSourcePath,
                     Caption = step.Caption,
                     Translate = step.Translate,
+                    Next = step.NextConverterId,
+                    Joining = step.ForJoining,
                 });
                 using var cancel = cancellationToken.Register(() =>
                 {

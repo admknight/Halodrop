@@ -87,7 +87,7 @@ public class PdfSignTests
     [Fact]
     public void The_copy_never_replaces_the_original_whatever_the_output_rule_says()
     {
-        var folder = Directory.CreateTempSubdirectory("filee-pdf-sign-out-").FullName;
+        var folder = Directory.CreateTempSubdirectory("halodrop-pdf-sign-out-").FullName;
         try
         {
             var source = Path.Combine(folder, "contract.pdf");
@@ -129,7 +129,7 @@ public class PdfSignTests
     public async Task Saving_writes_a_signed_copy_and_leaves_the_original_alone()
     {
         TestServices.EnsureInitialized("en");
-        var folder = Directory.CreateTempSubdirectory("filee-pdf-sign-").FullName;
+        var folder = Directory.CreateTempSubdirectory("halodrop-pdf-sign-").FullName;
         try
         {
             var source = MakePdf(folder, "contract.pdf");
@@ -180,7 +180,7 @@ public class PdfSignTests
     public async Task Window_draws_types_and_reads_a_photo_and_places_the_signature(string language)
     {
         TestServices.EnsureInitialized(language);
-        var folder = Directory.CreateTempSubdirectory("filee-pdf-sign-window-").FullName;
+        var folder = Directory.CreateTempSubdirectory("halodrop-pdf-sign-window-").FullName;
         try
         {
             var source = MakePdf(folder, "Rental agreement.pdf", 3);

@@ -55,8 +55,8 @@ internal sealed partial class XpsRenderer : IDisposable
     {
         var metadata = SKDocumentPdfMetadata.Default;
         metadata.Title = title;
-        metadata.Creator = "Filee";
-        metadata.Producer = "Filee (Skia PDF)";
+        metadata.Creator = "Halodrop";
+        metadata.Producer = "Halodrop (Skia PDF)";
         metadata.Creation = DateTime.Now;
         metadata.Modified = DateTime.Now;
         metadata.PdfA = pdfA;
@@ -103,7 +103,7 @@ internal sealed partial class XpsRenderer : IDisposable
                 if (XpsPackage.Resolve(XpsPackage.DirName(name), (string?)content.Attribute("Source")) is not { } part || !_package.Has(part))
                     continue;
                 if (pages.Count == MaxPages)
-                    throw new InvalidDataException($"The XPS document has more than {MaxPages:N0} pages; Filee does not read it.");
+                    throw new InvalidDataException($"The XPS document has more than {MaxPages:N0} pages; Halodrop does not read it.");
                 pages.Add(new Page(part, Number(content.Attribute("Width"), 0), Number(content.Attribute("Height"), 0)));
             }
         }

@@ -4,14 +4,14 @@ namespace Filee.App.Tests;
 
 public sealed class UnixPortableUpdatePathsTests : IDisposable
 {
-    private readonly string _root = Directory.CreateTempSubdirectory("filee-portable-paths-").FullName;
+    private readonly string _root = Directory.CreateTempSubdirectory("halodrop-portable-paths-").FullName;
 
     [Theory]
     [InlineData("ancestor", true)]
     [InlineData("nested", true)]
     [InlineData("root", false)]
-    [InlineData("filee.portable", false)]
-    [InlineData("Filee", false)]
+    [InlineData("morph.portable", false)]
+    [InlineData("Halodrop", false)]
     public void Only_ancestor_links_are_allowed(string linkedEntry, bool allowed)
     {
         if (OperatingSystem.IsWindows())
@@ -19,8 +19,8 @@ public sealed class UnixPortableUpdatePathsTests : IDisposable
 
         var parent = Directory.CreateDirectory(Path.Combine(_root, "parent")).FullName;
         var root = Directory.CreateDirectory(Path.Combine(parent, "package")).FullName;
-        var exe = Path.Combine(root, "Filee");
-        var marker = Path.Combine(root, "filee.portable");
+        var exe = Path.Combine(root, "Halodrop");
+        var marker = Path.Combine(root, "morph.portable");
         File.WriteAllText(exe, "test");
         File.WriteAllText(marker, "");
 
@@ -28,19 +28,19 @@ public sealed class UnixPortableUpdatePathsTests : IDisposable
         if (linkedEntry == "ancestor")
         {
             Directory.CreateSymbolicLink(alias, parent);
-            exe = Path.Combine(alias, "package", "Filee");
+            exe = Path.Combine(alias, "package", "Halodrop");
         }
         else if (linkedEntry == "nested")
         {
             var linkedParent = Path.Combine(_root, "linked-parent");
             Directory.CreateSymbolicLink(linkedParent, _root);
             Directory.CreateSymbolicLink(alias, Path.Combine(linkedParent, "parent"));
-            exe = Path.Combine(alias, "package", "Filee");
+            exe = Path.Combine(alias, "package", "Halodrop");
         }
         else if (linkedEntry == "root")
         {
             Directory.CreateSymbolicLink(alias, root);
-            exe = Path.Combine(alias, "Filee");
+            exe = Path.Combine(alias, "Halodrop");
         }
         else
         {
@@ -50,7 +50,7 @@ public sealed class UnixPortableUpdatePathsTests : IDisposable
         }
 
         if (allowed)
-            Assert.Equal(UnixPortableUpdatePaths.ResolveRoot(Path.Combine(root, "Filee")), UnixPortableUpdatePaths.ResolveRoot(exe));
+            Assert.Equal(UnixPortableUpdatePaths.ResolveRoot(Path.Combine(root, "Halodrop")), UnixPortableUpdatePaths.ResolveRoot(exe));
         else
             Assert.Throws<InvalidDataException>(() => UnixPortableUpdatePaths.ResolveRoot(exe));
     }
@@ -66,17 +66,17 @@ public sealed class UnixPortableUpdatePathsTests : IDisposable
         var target = Directory.CreateDirectory(Path.Combine(_root, "target")).FullName;
         var staging = Directory.CreateDirectory(Path.Combine(_root, "staging")).FullName;
         var data = Directory.CreateDirectory(Path.Combine(target, "data")).FullName;
-        var executable = Path.Combine(target, "Filee");
-        var stagedExecutable = Path.Combine(staging, "Filee");
-        var marker = Path.Combine(target, "filee.portable");
+        var executable = Path.Combine(target, "Halodrop");
+        var stagedExecutable = Path.Combine(staging, "Halodrop");
+        var marker = Path.Combine(target, "morph.portable");
         var failureMarker = Path.Combine(data, ".update-failed");
         File.WriteAllText(executable, "old");
         File.WriteAllText(stagedExecutable, "new");
         File.SetUnixFileMode(stagedExecutable, UnixFileMode.UserRead | UnixFileMode.UserExecute);
         File.WriteAllText(marker, "marker");
-        File.WriteAllText(Path.Combine(staging, "filee.portable"), "replacement");
+        File.WriteAllText(Path.Combine(staging, "morph.portable"), "replacement");
         File.WriteAllText(Path.Combine(data, "settings.json"), "settings");
-        File.CreateSymbolicLink(Path.Combine(staging, "filee-cli"), "Filee");
+        File.CreateSymbolicLink(Path.Combine(staging, "halodrop-cli"), "Halodrop");
 
         var launches = new List<string[]>();
         var result = PortableUpdateHelper.Run(new(int.MaxValue, target, Path.Combine(data, "update.log"), failureMarker, staging),
@@ -96,9 +96,9 @@ public sealed class UnixPortableUpdatePathsTests : IDisposable
         if (restartSucceeds)
         {
             Assert.True(File.GetUnixFileMode(executable).HasFlag(UnixFileMode.UserExecute));
-            Assert.Equal("Filee", new FileInfo(Path.Combine(target, "filee-cli")).LinkTarget);
+            Assert.Equal("Halodrop", new FileInfo(Path.Combine(target, "halodrop-cli")).LinkTarget);
             var backup = Path.Combine(target, $".backup-{int.MaxValue}");
-            Assert.Equal("old", File.ReadAllText(Path.Combine(backup, "Filee")));
+            Assert.Equal("old", File.ReadAllText(Path.Combine(backup, "Halodrop")));
             UpdateService.CleanupPortableUpdateArtifacts(target, _root);
             Assert.False(Directory.Exists(backup));
             Assert.Equal("new", File.ReadAllText(executable));
@@ -107,7 +107,7 @@ public sealed class UnixPortableUpdatePathsTests : IDisposable
         else
         {
             Assert.Equal(["--background"], launches[1]);
-            Assert.False(Path.Exists(Path.Combine(target, "filee-cli")));
+            Assert.False(Path.Exists(Path.Combine(target, "halodrop-cli")));
         }
     }
 

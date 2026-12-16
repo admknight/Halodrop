@@ -34,6 +34,8 @@ public sealed class WorkerMessage
     public string? Original { get; set; }
     public bool Caption { get; set; }
     public bool Translate { get; set; }
+    public string? Next { get; set; }
+    public bool Joining { get; set; }
 
     // alloc (both ways)
     public string? Ext { get; set; }

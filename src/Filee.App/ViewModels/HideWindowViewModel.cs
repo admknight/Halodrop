@@ -465,23 +465,24 @@ public sealed partial class HideWindowViewModel : ObservableObject, IDisposable
     }
 
     /// <summary>Removes every frame (R); Ctrl+Z brings them back.</summary>
-    // ---- Morph change: automatic face and text finding (the frames are added to check before saving) ----
+    // ---- Morph change: automatic face and text finding (the frames are added to check before saving;
+    // "searching" here, as Clean's own search is "finding") ----
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(FindFacesCommand), nameof(FindTextCommand))]
-    private bool _isFinding;
+    private bool _isSearching;
 
     public bool CanFindFaces => Filee.Engines.Privacy.FaceFinder.IsAvailable;
 
-    private bool CanFind() => IsEditing && !IsBusy && !IsFinding && _preview is not null;
+    private bool CanSearch() => IsEditing && !IsBusy && !IsSearching && _preview is not null;
 
     /// <summary>Frames every face in the picture (UltraFace, on this computer).</summary>
-    [RelayCommand(CanExecute = nameof(CanFind))]
+    [RelayCommand(CanExecute = nameof(CanSearch))]
     public async Task FindFacesAsync()
     {
         if (CopyOfPreview() is not { } copy)
             return;
-        await FindAsync(async () =>
+        await SearchAsync(async () =>
         {
             using (copy)
                 return await Task.Run(() => Filee.Engines.Privacy.FaceFinder.Find(copy));
@@ -489,7 +490,7 @@ public sealed partial class HideWindowViewModel : ObservableObject, IDisposable
     }
 
     /// <summary>Frames every line of text in the picture (Tesseract, in the "Searchable PDF" languages).</summary>
-    [RelayCommand(CanExecute = nameof(CanFind))]
+    [RelayCommand(CanExecute = nameof(CanSearch))]
     public async Task FindTextAsync()
     {
         if (_preview is null)
@@ -502,7 +503,7 @@ public sealed partial class HideWindowViewModel : ObservableObject, IDisposable
         var language = _store.FindPreset("searchable-pdf")?.Pdf.OcrLanguage;
         if (CopyOfPreview() is not { } copy)
             return;
-        await FindAsync(async () =>
+        await SearchAsync(async () =>
         {
             using (copy)
                 return await Filee.Engines.Privacy.TextFinder.FindAsync(copy, language, Path.GetTempPath());
@@ -518,9 +519,9 @@ public sealed partial class HideWindowViewModel : ObservableObject, IDisposable
             return (MagickImage)preview.Clone();
     }
 
-    private async Task FindAsync(Func<Task<IReadOnlyList<Filee.Engines.Privacy.FoundArea>>> find, string foundKey, string noneKey)
+    private async Task SearchAsync(Func<Task<IReadOnlyList<Filee.Engines.Privacy.FoundArea>>> find, string foundKey, string noneKey)
     {
-        IsFinding = true;
+        IsSearching = true;
         try
         {
             var found = await find();
@@ -536,7 +537,7 @@ public sealed partial class HideWindowViewModel : ObservableObject, IDisposable
         }
         finally
         {
-            IsFinding = false;
+            IsSearching = false;
         }
     }
 

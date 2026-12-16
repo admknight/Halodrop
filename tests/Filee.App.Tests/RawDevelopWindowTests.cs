@@ -28,7 +28,7 @@ namespace Filee.App.Tests;
 [Collection("MainWindow")]
 public sealed class RawDevelopWindowTests : IDisposable
 {
-    private readonly string _folder = Directory.CreateTempSubdirectory("filee-raw-develop-").FullName;
+    private readonly string _folder = Directory.CreateTempSubdirectory("halodrop-raw-develop-").FullName;
 
     public void Dispose()
     {
@@ -647,7 +647,7 @@ public sealed class RawDevelopWindowTests : IDisposable
     {
         TestServices.EnsureInitialized();
         var loc = AppHost.Get<ILocalizer>();
-        var folder = Directory.CreateTempSubdirectory("filee-raw-library-").FullName;
+        var folder = Directory.CreateTempSubdirectory("halodrop-raw-library-").FullName;
         var store = new UserDataStore(folder);
         var preset = Preset();
         store.Presets.Add(preset);

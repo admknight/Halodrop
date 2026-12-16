@@ -7,16 +7,16 @@ internal static class UnixPortableUpdatePaths
     internal static string ResolveRoot(string executable)
     {
         var path = Path.GetFullPath(executable);
-        if (Path.GetFileName(path) != "Filee" || !File.Exists(path))
-            throw new InvalidDataException("The target is missing the Filee executable.");
+        if (Path.GetFileName(path) != "Halodrop" || !File.Exists(path))
+            throw new InvalidDataException("The target is missing the Halodrop executable.");
 
         var root = ResolveDirectory(Path.GetDirectoryName(path)!);
         var marker = new FileInfo(Path.Combine(root, PortableMode.MarkerName));
         if (!marker.Exists)
-            throw new InvalidDataException("The target is not a marked Filee portable package.");
+            throw new InvalidDataException("The target is not a marked Halodrop portable package.");
 
         RejectLink(marker);
-        RejectLink(new FileInfo(Path.Combine(root, "Filee")));
+        RejectLink(new FileInfo(Path.Combine(root, "Halodrop")));
         return root;
     }
 

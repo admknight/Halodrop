@@ -77,7 +77,7 @@ public class CleanWindowTests
         var tool = BuiltInData.CleanPresets().Single();
         tool.Clean!.Mode = mode;
         tool.Clean!.TargetSize = targetSize;
-        var folder = Directory.CreateTempSubdirectory("filee-clean-").FullName;
+        var folder = Directory.CreateTempSubdirectory("halodrop-clean-").FullName;
         var ocr = new FakeOcr();
         setUp?.Invoke(ocr);
         var exported = new List<(string, Preset)>();

@@ -374,7 +374,7 @@ public class RadialControllerTests
         TestServices.EnsureInitialized("en");
         var radial = AppHost.Get<RadialController>();
         var model = AppHost.Get<RadialViewModel>();
-        var folder = Directory.CreateTempSubdirectory("filee-dvd-");
+        var folder = Directory.CreateTempSubdirectory("halodrop-dvd-");
         string[] dvd = [.. new[] { "VIDEO_TS.IFO", "VIDEO_TS.BUP", "VTS_01_1.VOB" }.Select(name => Path.Combine(folder.FullName, name))];
         var (ifo, bup, vob) = (dvd[0], dvd[1], dvd[2]);
         try
@@ -461,7 +461,7 @@ public class RadialControllerTests
         // The drive itself dropped (#1606): its root, with VIDEO_TS and the files a disc carries beside it.
         TestServices.EnsureInitialized("en");
         var model = AppHost.Get<RadialViewModel>();
-        var root = Directory.CreateTempSubdirectory("filee-drive-").FullName;
+        var root = Directory.CreateTempSubdirectory("halodrop-drive-").FullName;
         try
         {
             var videoTs = Directory.CreateDirectory(Path.Combine(root, "VIDEO_TS")).FullName;

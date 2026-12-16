@@ -51,7 +51,7 @@ public sealed class Id3LyricsTests
     [Fact]
     public void A_file_of_the_users_beside_the_output_is_left_alone()
     {
-        var folder = Directory.CreateTempSubdirectory("filee-lyrics-");
+        var folder = Directory.CreateTempSubdirectory("halodrop-lyrics-");
         try
         {
             var path = Path.Combine(folder.FullName, "song.mp3");

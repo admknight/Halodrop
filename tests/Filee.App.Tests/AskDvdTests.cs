@@ -45,7 +45,7 @@ public class AskDvdTests
     public void A_dvd_in_the_drive_goes_by_its_volume_label()
     {
         TestServices.EnsureInitialized("en");
-        var root = Directory.CreateTempSubdirectory("filee-drive-").FullName;
+        var root = Directory.CreateTempSubdirectory("halodrop-drive-").FullName;
         try
         {
             var ifo = Path.Combine(Directory.CreateDirectory(Path.Combine(root, "VIDEO_TS")).FullName, "VIDEO_TS.IFO");

@@ -34,6 +34,7 @@ A merge may bring these back (as a "deleted by us" conflict); keep them deleted:
 - `docs/readme/` – Filee's translated READMEs. Halodrop has one README, in English.
 - `tests/Filee.App.Tests/UpdateServiceMirrorTests.cs` – Filee's download mirror, which Halodrop never uses
   (`MorphUpdateMirrorTests` checks that instead).
+- `.github/dependabot.yml` – weekly dependency pull requests. Halodrop gets newer packages with Filee's merges.
 
 ### Text Halodrop adds
 

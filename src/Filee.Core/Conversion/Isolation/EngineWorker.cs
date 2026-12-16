@@ -114,7 +114,12 @@ public sealed class EngineWorker
                 key => Send(new WorkerMessage { T = "notice", Id = id, Key = key }),
                 run.Motion, run.Live,
                 fonts => Send(new WorkerMessage { T = "fonts", Id = id, Names = [.. fonts] }),
-                run.Original, run.Caption, run.Translate);
+                run.Original, run.Caption, run.Translate)
+            {
+                // Engines look at these: a PDF's text step leaves the bookmarks for the EPUB step that follows (#622).
+                NextConverterId = run.Next,
+                ForJoining = run.Joining,
+            };
             var outputs = await engine.ConvertAsync(step, new ThrottledProgress(this, id), cancel.Token);
             Send(new WorkerMessage { T = "done", Id = id, Outputs = [.. outputs] });
         }

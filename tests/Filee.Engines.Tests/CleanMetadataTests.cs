@@ -11,7 +11,7 @@ namespace Filee.Engines.Tests;
 
 public class CleanMetadataTests(EngineFixture fx) : IClassFixture<EngineFixture>
 {
-    private const string Camera = "FileeTestCam";
+    private const string Camera = "HalodropTestCam";
     private const string Person = "Jane Q. Leaky";
 
     private RoutePlanner Planner() => new(fx.Converters);

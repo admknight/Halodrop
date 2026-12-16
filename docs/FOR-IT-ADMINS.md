@@ -1,10 +1,10 @@
 # For IT admins
 
-Filee is free for everyone, companies included. This page is for the people who roll it out on many Windows PCs.
+Halodrop is free for everyone, companies included. This page is for the people who roll it out on many Windows PCs.
 
 ## Turn off the AI features (Group Policy)
 
-Filee has three optional AI features. None is installed by default, and all of them run on the PC itself:
+Halodrop has three optional AI features. None is installed by default, and all of them run on the PC itself:
 
 - **Whisper**: subtitles from speech.
 - **The upscaler (Upscayl)**: enlarging pictures.
@@ -17,28 +17,28 @@ and Linux nothing changes.
 
 With the policy on:
 
-- **No downloads:** Whisper and the upscaler can't be downloaded: not in Filee, not in Setup, not with
-  `filee engines install`.
+- **No downloads:** Whisper and the upscaler can't be downloaded: not in Halodrop, not in Setup, not with
+  `halodrop engines install`.
 - **No running:** a copy that is already installed doesn't run. Translate doesn't contact any AI server.
-- **No presets:** the presets that need these features don't appear: not in the library, the palette, the donuts,
-  the watch folder list or `filee presets`. A shared preset that needs them can't be installed from the preset gallery.
+- **No presets:** the presets that need these features don't appear: not in the library, the palette, the halos,
+  the watch folder list or `halodrop presets`. A shared preset that needs them can't be installed from the preset gallery.
 - **No Settings → Engines:** the page is hidden, so users can't download, update or remove engines there. Deploy the
-  other engines (LibreOffice, Pandoc, …) yourself if your users need them. Filee's first-run window can still offer
+  other engines (LibreOffice, Pandoc, …) yourself if your users need them. Halodrop's first-run window can still offer
   them.
-- **Already installed engines stay on disk:** Whisper or the upscaler from before the policy doesn't run, but Filee
-  can't remove it any more either. Delete its folder under `%LocalAppData%\Filee\engines` if you want it gone.
+- **Already installed engines stay on disk:** Whisper or the upscaler from before the policy doesn't run, but Halodrop
+  can't remove it any more either. Delete its folder under `%LocalAppData%\Halodrop\engines` if you want it gone.
 
 **Text recognition (Tesseract OCR) stays on.** It isn't one of the AI features, and scanned documents are a main reason
-offices use Filee.
+offices use Halodrop.
 
-Filee reads the policy when it starts, so restart Filee after a change.
+Halodrop reads the policy when it starts, so restart Halodrop after a change.
 
 ### The registry value
 
 | Key | Value | Type | Data |
 | --- | --- | --- | --- |
-| `HKLM\SOFTWARE\Policies\Filee` | `DisableAiFeatures` | DWORD | `1` = AI off, `0` = AI allowed |
-| `HKCU\SOFTWARE\Policies\Filee` | `DisableAiFeatures` | DWORD | the same, for one user |
+| `HKLM\SOFTWARE\Policies\Halodrop` | `DisableAiFeatures` | DWORD | `1` = AI off, `0` = AI allowed |
+| `HKCU\SOFTWARE\Policies\Halodrop` | `DisableAiFeatures` | DWORD | the same, for one user |
 
 - **Machine wins:** when both are set, the machine value (HKLM) wins, even if it is `0`.
 - **Not set:** nothing changes.
@@ -47,25 +47,25 @@ Filee reads the policy when it starts, so restart Filee after a change.
 To set it on one PC without Group Policy, run this in PowerShell as administrator:
 
 ```powershell
-New-Item -Path "HKLM:\SOFTWARE\Policies\Filee" -Force | Out-Null
-Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Filee" -Name DisableAiFeatures -Type DWord -Value 1
+New-Item -Path "HKLM:\SOFTWARE\Policies\Halodrop" -Force | Out-Null
+Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Halodrop" -Name DisableAiFeatures -Type DWord -Value 1
 ```
 
 ### With Group Policy
 
 The template is in the repository: [`installer/windows/policy`](../installer/windows/policy).
 
-1. **Copy the template.** Put `Filee.admx` in `C:\Windows\PolicyDefinitions`, and `en-US\Filee.adml` in
+1. **Copy the template.** Put `Halodrop.admx` in `C:\Windows\PolicyDefinitions`, and `en-US\Halodrop.adml` in
    `C:\Windows\PolicyDefinitions\en-US`. For a domain, use the Central Store instead:
    `\\<domain>\SYSVOL\<domain>\Policies\PolicyDefinitions`.
 2. **Open the editor.** Open the Group Policy Management Editor (or `gpedit.msc` on one PC).
-3. **Find the setting.** Go to **Computer Configuration → Administrative Templates → Filee → Turn off Filee's AI
+3. **Find the setting.** Go to **Computer Configuration → Administrative Templates → Halodrop → Turn off Halodrop's AI
    features**. The same setting is under **User Configuration**, for one group of users.
 4. **Turn it on.** Choose **Enabled**, then OK.
 
-The PCs get it at the next Group Policy refresh (or run `gpupdate /force`). Users then restart Filee.
+The PCs get it at the next Group Policy refresh (or run `gpupdate /force`). Users then restart Halodrop.
 
 ## Support Filee
 
-If your organisation relies on Filee, please consider
+Halodrop is built on Filee. If your organisation relies on it, please consider
 [sponsoring it on GitHub](https://github.com/sponsors/KnifeLemon). Sponsoring helps keep Filee free for everyone.

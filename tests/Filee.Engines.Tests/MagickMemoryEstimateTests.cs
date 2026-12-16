@@ -11,7 +11,7 @@ public sealed class MagickMemoryEstimateTests
     [Fact]
     public void Estimates_working_memory_from_png_header()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"filee-magick-est-{Guid.NewGuid():N}.png");
+        var path = Path.Combine(Path.GetTempPath(), $"halodrop-magick-est-{Guid.NewGuid():N}.png");
         try
         {
             using (var image = new MagickImage(MagickColors.CornflowerBlue, 200, 100))

@@ -208,7 +208,7 @@ internal static class SogouScel
         WriteAtomically(outputPath, writer =>
         {
             writer.Write("# Rime dictionary\n# encoding: utf-8\n");
-            writer.Write($"# converted from {string.Concat(sourceName.Select(c => char.IsControl(c) ? ' ' : c))} by Filee\n");
+            writer.Write($"# converted from {string.Concat(sourceName.Select(c => char.IsControl(c) ? ' ' : c))} by Halodrop\n");
             writer.Write($"---\nname: {name}\nversion: \"1.0\"\nsort: by_weight\n...\n");
             // From this line on Rime no longer takes a line that starts with # for a comment, so such a word isn't lost.
             writer.Write("# no comment\n");

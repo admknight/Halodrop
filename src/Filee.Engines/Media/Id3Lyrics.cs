@@ -26,7 +26,7 @@ internal static class Id3Lyrics
             return;
 
         // A name of its own: the output folder is the user's, and song.mp3.lyrics could be a file of theirs.
-        var temp = Path.Combine(Path.GetDirectoryName(path)!, $".{Path.GetFileName(path)}.{Guid.NewGuid().ToString("N")[..8]}.filee-tmp");
+        var temp = Path.Combine(Path.GetDirectoryName(path)!, $".{Path.GetFileName(path)}.{Guid.NewGuid().ToString("N")[..8]}.morph-tmp");
         try
         {
             using (var source = File.OpenRead(path))

@@ -337,7 +337,7 @@ public static partial class ExifTool
     public static async Task<bool> IsAdobeRgbAsync(string exifTool, string path, CancellationToken cancellationToken = default)
     {
         var (_, output) = await RunAsync(exifTool, ["-j", "-G1", "-a", "-ColorSpace", "-InteropIndex", "-PreviewColorSpace"],
-            [], path, "filee-exiftool-", "colour space", cancellationToken).ConfigureAwait(false);
+            [], path, "halodrop-exiftool-", "colour space", cancellationToken).ConfigureAwait(false);
         if (output.Count == 0)
             return false;
         using var document = JsonDocument.Parse(output.AsMemory());

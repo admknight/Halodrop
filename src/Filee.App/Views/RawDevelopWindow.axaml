@@ -11,7 +11,7 @@
         x:Class="Filee.App.Views.RawDevelopWindow"
         x:DataType="vm:RawDevelopViewModel"
         Title="{DynamicResource raw.title}"
-        Icon="avares://Filee/Assets/Icons/filee.ico"
+        Icon="avares://Halodrop/Assets/Icons/morph.ico"
         Width="1180" Height="780" MinWidth="820" MinHeight="560">
   <Window.Styles>
     <!-- The picture can be dragged only while it is split. -->

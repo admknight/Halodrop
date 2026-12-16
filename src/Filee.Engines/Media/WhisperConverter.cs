@@ -257,7 +257,7 @@ public sealed partial class WhisperConverter : IConverter
                 kept.Add(argument);
                 continue;
             }
-            logger?.LogWarning("Ignoring the extra Whisper argument {Flag}: Filee sets it itself.", argument);
+            logger?.LogWarning("Ignoring the extra Whisper argument {Flag}: Halodrop sets it itself.", argument);
             valueMayFollow = false;
             if (takesValue)
                 i++;

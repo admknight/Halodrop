@@ -269,7 +269,7 @@ public sealed class DvdVideoIsoTests : IDisposable
         var root = Path.GetDirectoryName(videoTs)!;
         File.WriteAllText(Path.Combine(root, "autorun.inf"), "[autorun]");
 
-        using var discs = DvdVideoFolders.UseDiscs(new DvdVideoFolders.Disc(root, "FILEE_TEST"));
+        using var discs = DvdVideoFolders.UseDiscs(new DvdVideoFolders.Disc(root, "MORPH_TEST"));
         Assert.Equal(vmg, DvdVideoFolders.DiscIfo(root));
         Assert.Equal([1, 2], DvdVideoIso.TitlesOf(vmg).Select(t => t.Number));
         Assert.Equal($"dvdvideo:2:{videoTs}", MediaInput.For(vmg));

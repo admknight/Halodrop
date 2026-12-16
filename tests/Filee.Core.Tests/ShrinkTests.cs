@@ -58,7 +58,7 @@ public class ShrinkTests
     [Fact]
     public void The_users_own_presets_join_and_can_change_a_built_in_one()
     {
-        var dir = Path.Combine(Path.GetTempPath(), "filee-shrink-tests", Guid.NewGuid().ToString("N")[..8]);
+        var dir = Path.Combine(Path.GetTempPath(), "halodrop-shrink-tests", Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(dir);
         File.WriteAllText(Path.Combine(dir, SizePresets.FileName), """
             // my portals
@@ -83,7 +83,7 @@ public class ShrinkTests
     [Fact]
     public void A_broken_presets_file_leaves_the_built_in_ones()
     {
-        var dir = Path.Combine(Path.GetTempPath(), "filee-shrink-tests", Guid.NewGuid().ToString("N")[..8]);
+        var dir = Path.Combine(Path.GetTempPath(), "halodrop-shrink-tests", Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(dir);
         File.WriteAllText(Path.Combine(dir, SizePresets.FileName), "{ not json");
         Assert.Equal(SizePresets.BuiltIn.Count, SizePresets.Load(dir).Count);

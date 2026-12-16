@@ -61,9 +61,9 @@ public sealed class PortableIntegrationTests
         try
         {
             using var root = Registry.CurrentUser.CreateSubKey(path);
-            var executable = @"C:\Portable Filee\Filee.exe";
+            var executable = @"C:\Portable Halodrop\Halodrop.exe";
             using (var command = root.CreateSubKey(PortableIntegration.CleanVerbKey + @"\command"))
-                command.SetValue(null, $"\"{(owned ? executable : @"C:\Installed\Filee.exe")}\" --clean \"%1\"");
+                command.SetValue(null, $"\"{(owned ? executable : @"C:\Installed\Halodrop.exe")}\" --clean \"%1\"");
             Assert.Equal(owned, PortableIntegration.HasRegistryEntries(root, executable));
             PortableIntegration.RemoveRegistryEntries(root, executable);
             using var remaining = root.OpenSubKey(PortableIntegration.CleanVerbKey);

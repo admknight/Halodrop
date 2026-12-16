@@ -10,7 +10,7 @@ namespace Filee.Engines.Tests;
 
 public sealed class CustomUpscaleModelTests : IDisposable
 {
-    private readonly string _dir = Directory.CreateTempSubdirectory("filee-upscale-model-").FullName;
+    private readonly string _dir = Directory.CreateTempSubdirectory("halodrop-upscale-model-").FullName;
     private readonly string _id = "MyAnime_x2-" + Guid.NewGuid().ToString("N")[..8];
 
     public void Dispose()

@@ -41,7 +41,7 @@ public class WhatsNewTests
 
     [AvaloniaTheory]
     [InlineData("0.10.0")]
-    [InlineData("2.6.0")]
+    [InlineData("2.7.0")]
     public void A_deck_ships_with_its_media_and_texts(string version)
     {
         TestServices.EnsureInitialized("en");
@@ -737,7 +737,7 @@ public class WhatsNewTests
     }
 
     /// <summary>
-    /// The 0.10.0 and 2.6.0 slides in a few languages: every slide's text fits and, with reduced motion, shows its
+    /// The 0.10.0 and 2.7.0 slides in a few languages: every slide's text fits and, with reduced motion, shows its
     /// poster frame (what the installer shows too). A screenshot of each slide.
     /// </summary>
     [AvaloniaTheory]
@@ -745,15 +745,15 @@ public class WhatsNewTests
     [InlineData("0.10.0", "en", true)]
     [InlineData("0.10.0", "ur", false)]
     [InlineData("0.10.0", "ar", true)]
-    [InlineData("2.6.0", "en", false)]
-    [InlineData("2.6.0", "en", true)]
-    [InlineData("2.6.0", "ko", false)]
-    [InlineData("2.6.0", "ar", false)]
-    [InlineData("2.6.0", "de", false)]
-    [InlineData("2.6.0", "ja", false)]
-    [InlineData("2.6.0", "ru", false)]
-    [InlineData("2.6.0", "mn", false)]
-    [InlineData("2.6.0", "ne", true)]
+    [InlineData("2.7.0", "en", false)]
+    [InlineData("2.7.0", "en", true)]
+    [InlineData("2.7.0", "ko", false)]
+    [InlineData("2.7.0", "ar", false)]
+    [InlineData("2.7.0", "de", false)]
+    [InlineData("2.7.0", "ja", false)]
+    [InlineData("2.7.0", "ru", false)]
+    [InlineData("2.7.0", "mn", false)]
+    [InlineData("2.7.0", "ne", true)]
     public void Slides_render_on_their_posters(string version, string language, bool dark)
     {
         TestServices.EnsureInitialized(language);
@@ -767,7 +767,7 @@ public class WhatsNewTests
         try
         {
             var slides = window.SlideShow;
-            Assert.Equal(version == "0.10.0" ? 7 : 6, slides.Slides.Count); // Halodrop change: its tour has 7
+            Assert.Equal(version == "0.10.0" ? 7 : 5, slides.Slides.Count); // Halodrop change: its tour has 7
             var heights = new HashSet<double>();
             for (var i = 0; i < slides.Slides.Count; i++)
             {

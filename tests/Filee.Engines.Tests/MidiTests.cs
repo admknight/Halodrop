@@ -69,7 +69,7 @@ public class MidiTests(EngineFixture fx) : IClassFixture<EngineFixture>
         var doc = LoadMusicXml(xmlPath);
 
         Assert.Equal("c_major_scale", doc.Root!.Element("work")?.Element("work-title")?.Value);
-        Assert.Equal("Filee", doc.Root.Element("identification")?.Element("encoding")?.Element("software")?.Value);
+        Assert.Equal("Halodrop", doc.Root.Element("identification")?.Element("encoding")?.Element("software")?.Value);
 
         var part = Assert.Single(doc.Root.Elements("part"));
         var measures = part.Elements("measure").ToList();

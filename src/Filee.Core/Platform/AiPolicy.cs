@@ -1,5 +1,5 @@
 // The administrator policy that turns Filee's AI features off (#1592), for workplaces whose security rules don't allow
-// AI tools. A DWORD DisableAiFeatures under SOFTWARE\Policies\Filee, set by Group Policy (installer/windows/policy):
+// AI tools. A DWORD DisableAiFeatures under SOFTWARE\Policies\Halodrop, set by Group Policy (installer/windows/policy):
 // machine-wide in HKLM, or per user in HKCU; when both are set, the machine's wins. Windows only, read once at start.
 // With it on, Whisper, the upscaler and the translator aren't loaded (an installed copy doesn't run), their downloads
 // aren't offered, the presets that need them aren't shown and Settings → Engines is hidden. docs/FOR-IT-ADMINS.md.
@@ -11,7 +11,7 @@ namespace Filee.Core.Platform;
 /// <summary>Whether an administrator turned the AI features off.</summary>
 public static class AiPolicy
 {
-    public const string KeyPath = @"SOFTWARE\Policies\Filee";
+    public const string KeyPath = @"SOFTWARE\Policies\Halodrop";
     public const string ValueName = "DisableAiFeatures";
 
     /// <summary>The converters that are AI: speech to captions, picture upscaling, translation.</summary>
