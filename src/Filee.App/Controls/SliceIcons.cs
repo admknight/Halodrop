@@ -33,6 +33,7 @@ internal static partial class SliceIcons
         [Preset.ClipTool] = "content-cut",
         [Preset.ImageEditTool] = "image-edit-outline",
         [Preset.HideTool] = "blur",
+        [Preset.CleanTool] = "shield-outline",
         // Morph change: the file actions.
         [Preset.CopyPathTool] = "content-copy",
         [Preset.CopyNameTool] = "format-text",

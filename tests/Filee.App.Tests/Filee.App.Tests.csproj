@@ -23,4 +23,8 @@
   <ItemGroup>
     <None Include="..\Filee.Engines.Tests\Privacy\faces-3.jpg" Link="Privacy\faces-3.jpg" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Filee.Engines.Tests\GraphicsBuilders.cs" Link="GraphicsBuilders.cs" />
+  </ItemGroup>
 </Project>

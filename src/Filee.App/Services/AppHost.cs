@@ -51,6 +51,7 @@ public static class AppHost
         services.AddSingleton(_ => new EngineEnvironment(dataDir));
         services.AddSingleton(sp => EngineRegistry.CreateAll(sp.GetRequiredService<EngineEnvironment>(), sp.GetRequiredService<ILoggerFactory>()));
         services.AddSingleton(sp => new ConverterCatalog(sp.GetRequiredService<IReadOnlyList<IConverter>>()));
+        services.AddSingleton(sp => new ImageMemoryGate(sp.GetRequiredService<IPlatformServices>().ReadPhysicalMemory));
         services.AddSingleton(sp => new JobQueue(
             sp.GetRequiredService<ConverterCatalog>(),
             EngineRegistry.FindPdfMerger(sp.GetRequiredService<IReadOnlyList<IConverter>>()),
@@ -58,7 +59,8 @@ public static class AppHost
             EngineRegistry.FindFileCombiner(sp.GetRequiredService<IReadOnlyList<IConverter>>()),
             EngineRegistry.FindTiffMerger(sp.GetRequiredService<IReadOnlyList<IConverter>>()),
             EngineRegistry.FindMediaJoiner(sp.GetRequiredService<IReadOnlyList<IConverter>>()),
-            sp.GetRequiredService<IPlatformServices>().MoveToTrash)
+            sp.GetRequiredService<IPlatformServices>().MoveToTrash,
+            sp.GetRequiredService<ImageMemoryGate>())
         {
             // Morph change: engines inside Morph's process run in worker processes, so one that crashes can't close Morph.
             StepRunner = sp.GetRequiredService<EngineIsolation>().Runner,

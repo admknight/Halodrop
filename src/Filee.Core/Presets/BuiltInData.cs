@@ -23,8 +23,14 @@ public static class BuiltInData
     /// <summary>The "PDF/A" preset (#1367): any PDF Filee writes, PDF → PDF too, made PDF/A-2b for archiving.</summary>
     public const string PdfAId = "pdf-a";
 
+    /// <summary>The "Flatten PDF" preset (#2140): annotations and form fields drawn into the pages.</summary>
+    public const string FlattenPdfId = "flatten-pdf";
+
     /// <summary>The "Frames to video" preset (#2033): numbered image sequences into one video per sequence.</summary>
     public const string FramesToVideoId = "frames-to-video";
+
+    /// <summary>The "Sign PDF" tool (#2290): drawn, typed or photographed signatures put on a copy of a PDF.</summary>
+    public const string PdfSignId = "tool-pdf-sign";
 
     /// <summary>Whether a conversion target accepts a folder directly.</summary>
     public static bool SupportsFolderTarget(string target) => target is "iso" or "zip" or "7z" or "tar" or "tgz" or "tbz2" or "txz";
@@ -37,6 +43,9 @@ public static class BuiltInData
 
     /// <summary>The preset that makes Valve textures (.vtf).</summary>
     public const string VtfId = "to-vtf";
+
+    /// <summary>The preset that writes an IEC 61174 ECDIS route (.rtz).</summary>
+    public const string RtzId = "to-rtz";
 
     /// <summary>Creates the default preset list.</summary>
     public static List<Preset> CreatePresets() =>
@@ -62,6 +71,12 @@ public static class BuiltInData
         {
             Id = "half-size", NameKey = "preset.half_size", TargetFormat = SameAsSource,
             Image = { Resize = ResizeMode.Percent, ResizePercent = 50 }, Output = { FileNamePattern = "{name}_50" },
+        },
+        // Mirror of "Half size" (#2143, added to existing libraries in settings schema 123): on no donut, in the palette only.
+        new()
+        {
+            Id = "double-size", NameKey = "preset.double_size", TargetFormat = SameAsSource,
+            Image = { Resize = ResizeMode.Percent, ResizePercent = 200 }, Output = { FileNamePattern = "{name}_200" },
         },
         new()
         {
@@ -89,6 +104,7 @@ public static class BuiltInData
         },
         .. ImageEditPresets(),
         .. HidePresets(),
+        .. CleanPresets(),
         .. AnnotatePresets(),
         .. BackgroundPresets(),
         .. MetadataPresets(),
@@ -112,6 +128,12 @@ public static class BuiltInData
         {
             Id = "tool-pdf-add", NameKey = "preset.pdf_add", TargetFormat = SameAsSource,
             Kind = PresetKind.Tool, Output = { FileNamePattern = "{name}_merged" },
+        },
+        // "Sign PDF" (#2290): in the library, on no donut. Its output never replaces the original.
+        new()
+        {
+            Id = PdfSignId, NameKey = "preset.pdf_sign", TargetFormat = SameAsSource,
+            Kind = PresetKind.Tool, Output = { FileNamePattern = "{name}_signed" },
         },
         new()
         {
@@ -157,6 +179,7 @@ public static class BuiltInData
         .. OcrPresets(),
         .. PdfAPresets(),
         .. CleanScanPresets(),
+        .. FlattenPdfPresets(),
         .. PdfSlidesPresets(),
         .. FramePresets(),
         .. MotionPhotoPresets(),
@@ -178,11 +201,15 @@ public static class BuiltInData
         .. CatalogPresets(),
         .. DataPresets(),
         .. SequenceAlignmentPresets(),
+        .. TimelinePresets(),
         .. CodecAndSubtitlePresets(),
         .. ModelPresets(),
         .. SourceModelPresets(),
         .. GeoPresets(),
         .. GeoRasterPresets(),
+        // ECDIS route exchange XML (IEC 61174, #1998, added to the library in settings schema 131): in the palette
+        // only, in the Maps field (off in a new install).
+        new() { Id = RtzId, Name = "RTZ", TargetFormat = "rtz" },
         .. TracePresets(),
         // "Save as it is" (#1617): keeps a file as it is in the browser downloads folder. In the library only, on no donut, and
         // only for new installs: no settings step adds it to an existing library.
@@ -345,6 +372,23 @@ public static class BuiltInData
         {
             Id = "tool-hide", NameKey = "preset.hide", TargetFormat = SameAsSource,
             Kind = PresetKind.Tool, Tool = Preset.HideTool, Output = { FileNamePattern = "{name}_hidden" },
+        },
+    ];
+
+    /// <summary>Id of the built-in "Clean" tool (settings schema 139).</summary>
+    public const string CleanId = "tool-clean";
+
+    /// <summary>
+    /// "Clean" (settings schema 139): personal and secret information covered, metadata removed and the file shrunk to
+    /// a size, before a picture or a PDF is shared. In the palette, on no donut (the faces of #806 are full); it opens
+    /// from its own keyboard shortcut and the file manager's "Clean with Filee" as well.
+    /// </summary>
+    public static List<Preset> CleanPresets() =>
+    [
+        new()
+        {
+            Id = CleanId, NameKey = "preset.clean", TargetFormat = SameAsSource,
+            Kind = PresetKind.Tool, Tool = Preset.CleanTool, Output = { FileNamePattern = CleanTool.FileNamePattern }, Clean = new(),
         },
     ];
 
@@ -635,6 +679,19 @@ public static class BuiltInData
     ];
 
     /// <summary>
+    /// "Flatten PDF" (#2140, added in settings schema 138): the annotations and form fields a PDF shows drawn into its
+    /// pages. On no donut, after "Clean scan".
+    /// </summary>
+    public static List<Preset> FlattenPdfPresets() =>
+    [
+        new()
+        {
+            Id = FlattenPdfId, NameKey = "preset.flatten_pdf", TargetFormat = "pdf",
+            Pdf = { Flatten = true }, Output = { FileNamePattern = "{name}_flat" },
+        },
+    ];
+
+    /// <summary>
     /// "PDF/A": a PDF, or a document converted to PDF, as PDF/A-2b (added in settings schema 80). LibreOffice writes it
     /// itself; any other PDF is rewritten by Ghostscript. On no donut, like "Compress PDF".
     /// </summary>
@@ -850,6 +907,9 @@ public static class BuiltInData
             Id = RingtoneId, NameKey = "preset.iphone_ringtone", TargetFormat = "m4r",
             Media = { RingtoneStart = 0, RingtoneLength = MediaOptions.DefaultRingtoneLength, AskRingtonePart = true },
         },
+        // Sheet music notation from MIDI (#382, added to the library in settings schema 136): in the palette only, in
+        // the Pro audio field (off in a new install).
+        new() { Id = "to-musicxml", Name = "MusicXML", TargetFormat = "musicxml" },
 
         // Archives
         new() { Id = "to-iso", NameKey = "preset.iso_image", TargetFormat = "iso" },
@@ -942,6 +1002,15 @@ public static class BuiltInData
         new() { Id = "to-fasta", Name = "FASTA", TargetFormat = "fasta" },
         new() { Id = "to-phy", Name = "PHYLIP", TargetFormat = "phy" },
         new() { Id = "to-nex", Name = "NEXUS", TargetFormat = "nex" },
+    ];
+
+    /// <summary>
+    /// Final Cut Pro 7 XML target (#588, added in settings schema 135): in the palette only, in the Video production &amp;
+    /// broadcast field (off in a new install). Turns FCPXML timelines into the .xml Premiere Pro and DaVinci Resolve import.
+    /// </summary>
+    public static List<Preset> TimelinePresets() =>
+    [
+        new() { Id = "to-fcp7xml", Name = "FCP7 XML", TargetFormat = "fcp7xml" },
     ];
 
     /// <summary>
@@ -1206,9 +1275,9 @@ public static class BuiltInData
         BackPresetIds = ["zip-all"],
     };
 
-    /// <summary>Every file extension of the formats in <paramref name="category"/>.</summary>
+    /// <summary>Every file extension of the readable formats in <paramref name="category"/>.</summary>
     public static List<string> ExtensionsOf(FormatCategory category) =>
-        FormatRegistry.Known.Where(f => f.Category == category)
+        FormatRegistry.Known.Where(f => f.Category == category && f.Readable)
             .SelectMany(f => f.Extensions)
             .Where(e => e.Length > 0)
             .ToList();
