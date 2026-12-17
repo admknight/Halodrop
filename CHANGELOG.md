@@ -15,6 +15,41 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.25.0
+
+<!-- update
+level: recommended
+en: Security fixes from Filee for Setup, PDF and RTF files
+en: MOV videos can be written as HAP, HAP Alpha or HAP Q for live-visuals software such as Resolume and TouchDesigner
+ur: Filee سے سیٹ اپ، PDF اور RTF فائلوں کی سیکیورٹی کی درستیاں
+ur: MOV ویڈیوز اب HAP، HAP Alpha یا HAP Q میں بن سکتی ہیں، Resolume اور TouchDesigner جیسے لائیو ویژولز کے سافٹ ویئر کے لیے
+-->
+
+**New from Filee** (changes up to 17 December).
+
+### Security
+
+Please update.
+
+- **RTF files can't pull in a picture from your computer.** Links to local pictures are removed from an RTF file before
+  LibreOffice opens it, but a field written in an unusual way got past that. Fields are now read the way an RTF reader
+  reads them
+  ([GHSA-q3g2-h838-2fgj](https://github.com/KnifeLemon/Filee/security/advisories/GHSA-q3g2-h838-2fgj)).
+- **Setup with admin rights.** When Setup asks for admin rights to install for all users, it now continues from a folder
+  only administrators can change, so it doesn't load a library that another program left in Downloads or in the update
+  folder. Start Setup normally and let it ask, not with *Run as administrator*
+  ([GHSA-7h9x-pc2w-r3ww](https://github.com/KnifeLemon/Filee/security/advisories/GHSA-7h9x-pc2w-r3ww)).
+- **PDFs built to use up memory or end a conversion.** Halodrop checks a PDF's structure before opening it and refuses
+  one that is nested too deeply or unpacks to far too much, with a clear message
+  ([GHSA-56ww-5426-m46r](https://github.com/KnifeLemon/Filee/security/advisories/GHSA-56ww-5426-m46r)).
+
+### Video
+
+- **HAP video for live visuals.** MOV presets offer **HAP**, **HAP Alpha** (with transparency) and **HAP Q** (higher
+  quality) under *Video codec*, for software such as Resolume and TouchDesigner. The width and height are rounded to
+  multiples of 4 and the sound is 16-bit PCM. The files are large: quality, bitrate, size limit and hardware
+  acceleration don't apply. Halodrop's FFmpeg download can write HAP.
+
 ## 0.24.0
 
 <!-- update
