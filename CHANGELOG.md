@@ -15,6 +15,54 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.26.0
+
+<!-- update
+level: recommended
+en: Export and import your app settings too: theme, halo look, shortcuts, language, engine priority and more
+en: New formats: SnapGene (.dna) to FASTA or GenBank, Deluxe Paint pictures (.lbm, .ilbm, .iff) and TypeScript React code (.tsx)
+en: Fixes for searchable PDFs, preset page ranges, raw video streams, bold Chinese text and PDF to Word
+ur: اب ایپ کی سیٹنگز بھی ایکسپورٹ اور امپورٹ کریں: تھیم، ہالے کی شکل، شارٹ کٹس، زبان، انجن کی ترجیح اور مزید
+ur: نئے فارمیٹ: SnapGene (.dna) سے FASTA یا GenBank، Deluxe Paint تصویریں (.lbm، .ilbm، .iff) اور TypeScript React کوڈ (.tsx)
+ur: سرچ ایبل PDF، پری سیٹ کے صفحات کی رینج، را ویڈیو اسٹریمز، بولڈ چینی متن اور PDF سے Word کی درستیاں
+-->
+
+**New from Filee** (changes up to 18 December).
+
+### New features
+
+- **Export and import your app settings.** **Export…** and **Import…** on the General page now ask what to take:
+  presets and toolbars, app settings, or both. The settings are the theme, halo look, shortcuts, language, engine
+  priority, turned-off fields and excluded apps. Importing replaces yours, and adds the excluded apps to the ones you
+  have. Folders, the proxy, window places and anything else tied to one PC stay out of the file. As before, "Run a
+  program" actions in an imported file are left out.
+
+### New formats
+
+- **SnapGene `.dna` to FASTA and GenBank.** FASTA holds the sequence; GenBank (`.gb`) also holds its features with
+  their names, direction and notes, and whether the sequence is circular. Add **FASTA** or **GenBank** to the data halo
+  to use them.
+- **Deluxe Paint pictures (`.lbm`, `.ilbm`, `.iff`).** Amiga ILBM pictures (with Extra Half-Brite, HAM6 and HAM8) and
+  MS-DOS PBM ones convert to PNG, JPG and the other image formats, with their transparency and exact pixels. Other IFF
+  files, such as `8SVX` sounds and `ANIM` animations, are refused with a message.
+- **TypeScript React components (`.tsx`) convert like text**, like `.jsx`: TXT, PDF, DOCX and the other text formats.
+  Nothing in them runs.
+
+### Fixes
+
+- **Searchable PDFs keep their bookmarks**, with their levels, and they open the right page. With a page range,
+  bookmarks to pages that aren't in the new PDF are left out.
+- **Page ranges typed with other digits work in presets.** A PDF preset whose **Pages** was typed as `١-٣` or `1，3`
+  converted every page; it now converts the pages you typed.
+- **Raw video streams are cut on the frame chosen.** Live Photos and clips of raw `.h264`, `.m2v` and `.m4v` streams
+  start on the frame you picked (a raw `.h264` Live Photo failed before). Raw streams converted to MP4, MOV, MKV or WebM
+  keep each frame's own timing.
+- **Bold Chinese text looks bold in PDFs.** Fonts without a bold style of their own (SimSun, SimHei, KaiTi, FangSong)
+  get a clearly heavier imitated bold in documents converted to PDF or pictures. Spreadsheets aren't covered yet.
+- **PDF to Word: Chinese forms keep their rows and notes**, the text stays upright, and Microsoft YaHei keeps its name.
+- **The halo's animation stops when the halo closes**, instead of keeping a processor core busy behind the hidden
+  window.
+
 ## 0.25.0
 
 <!-- update
