@@ -31,7 +31,7 @@ internal static class AacTags
         var frames = Shorten(tag, MaxSize - HeaderSize);
 
         // A name of its own: the output folder is the user's.
-        var temp = Path.Combine(Path.GetDirectoryName(path)!, $".{Path.GetFileName(path)}.{Guid.NewGuid().ToString("N")[..8]}.filee-tmp");
+        var temp = Path.Combine(Path.GetDirectoryName(path)!, $".{Path.GetFileName(path)}.{Guid.NewGuid().ToString("N")[..8]}.morph-tmp"); // Halodrop change: Halodrop's temporary suffix
         try
         {
             using (var source = File.OpenRead(path))
