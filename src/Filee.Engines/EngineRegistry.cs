@@ -63,6 +63,7 @@ public static class EngineRegistry
         new ArchiveConverter(loggers?.CreateLogger<ArchiveConverter>()),
         new VectorConverter(),
         new CorelDrawConverter(), // Morph change
+        new EmbroideryConverter(),
         new Palettes.PaletteConverter(),
         new IcnsConverter(),
         new FontConverter(),

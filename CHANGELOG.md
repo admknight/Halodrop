@@ -15,6 +15,65 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.27.0
+
+<!-- update
+level: recommended
+en: New formats: embroidery designs (DST, JEF, PES) to each other, Aseprite sprites, font collections (.ttc, .otc) and DWFx drawings to PDF
+en: Blu-ray and DVD picture subtitles go into MP4, MOV and WebM as text, and the Sign PDF window can zoom in on the page
+en: Fixes for mirrored signatures in Arabic and Persian, PDFs that failed to merge or split, PDF to Word, AAC tags, slow clips and calendar years
+ur: نئے فارمیٹ: کڑھائی کے ڈیزائن (DST، JEF، PES) ایک دوسرے میں، Aseprite اسپرائٹس، فونٹ کلیکشنز (.ttc، .otc) اور DWFx ڈرائنگز سے PDF
+ur: Blu-ray اور DVD کے تصویری سب ٹائٹلز اب MP4، MOV اور WebM میں متن کے طور پر جاتے ہیں، اور PDF پر دستخط کی ونڈو میں صفحہ زوم ہو سکتا ہے
+ur: عربی اور فارسی میں الٹے دستخط، مرج یا اسپلٹ نہ ہونے والی PDF، PDF سے Word، AAC ٹیگز، سست کلپس اور کیلنڈر کے سال کی درستیاں
+-->
+
+**New from Filee** (changes up to 22 December).
+
+### New features
+
+- **Picture subtitles kept in MP4, MOV and WebM.** These formats can't hold Blu-ray or DVD subtitles, which are
+  pictures, so they were left out. With Tesseract they are now read as text after the video is converted and added as
+  subtitle tracks with their languages. A language the video already has as a text track isn't read again. For a DVD,
+  **Choose the DVD title** lets you tick the tracks to read. **Read Blu-ray and DVD subtitles as text** in the video
+  options turns it off. MKV still keeps them as they are, and is faster.
+- **Zoom in the Sign PDF window.** To put a signature exactly on a line or in a small box: Ctrl + mouse wheel or a
+  touchpad pinch, Ctrl + plus / minus / 0, or the buttons above the page. Then scroll, or drag an empty part of the page.
+- **Translate subtitles and documents into Estonian.** **Eesti** is the last of the target languages in a Translate
+  preset.
+
+### New formats
+
+- **Embroidery designs convert between DST, JEF and PES**, on their own Embroidery halo, and render with shaded threads.
+  Threads get the nearest colour of Janome's or Brother's chart; DST stores no colours, and the result says so.
+  Pictures, PDF and SVG of designs up to about 5,000 stitches have glossy threads and sequins.
+- **Aseprite sprites (`.aseprite`)** convert to PNG, JPG and the other image formats, with their layers, blend modes and
+  palettes. Animations become GIF, WebP or APNG. Sprites with tilemap layers are refused with a message.
+- **Font collections (`.ttc`, `.otc`)**, such as Microsoft YaHei's `msyh.ttc`, become one TTF, OTF, WOFF, WOFF2 or EOT
+  file for each font in them, named after the font.
+- **DWFx drawings to PDF.** Each 2D sheet of a `.dwfx` from AutoCAD or Design Review becomes a PDF page, and pictures
+  come from that PDF. It opens from the office halo. 3D models and old binary `.dwf` files aren't read.
+
+### Fixes
+
+- **PDF signatures drawn in Arabic or Persian aren't mirrored.** With Halodrop in one of these languages, a signature
+  drawn in the **Sign PDF** window was saved the wrong way round. Please check PDFs you signed that way.
+- **Merging and splitting more PDFs.** Some PDFs, such as e-invoices, failed with "The given key '47 0' was not present
+  in the dictionary". They now merge, split and convert like the others.
+- **PDF to Word: light text stays visible.** White text on a dark band became white text on white paper; it is now
+  written in Word's automatic colour.
+- **AAC files keep their tags**: title, artist, album and track number stay, also when you cut a clip. Album art isn't
+  kept in `.aac`; M4A keeps it.
+- **A clip starts at once when the video's sound ends early**, instead of decoding the whole rest of the video first.
+- **DWG to DXF keeps pictures and says what it left out**, such as OLE objects, and how many.
+- **HWP to TXT keeps the blank lines.**
+- **Calendar files and EPUBs have the right year** with a Thai, Saudi or Iranian regional format (2026, not 2569).
+- **GIFs with broken colour numbers open.**
+- **Presets for Discord aim for 20 MB**, Discord's free limit since August 2026. Presets you added before keep 10 MB
+  until you change them.
+- **Home: long file names in Recent conversions end in "…"** instead of running under the buttons.
+- **The sidebar update button has more room for the version number**, and a clearer halo icon in the sidebar.
+- **Turkish: corrected translations.**
+
 ## 0.26.0
 
 <!-- update

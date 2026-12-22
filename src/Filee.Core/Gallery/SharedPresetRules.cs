@@ -299,6 +299,7 @@ internal static class SharedPresetRules
             ("videoBitrateKbps", new IntRule(0, 200_000)),
             ("constantBitrate", Flag),
             ("turnUpright", Flag),
+            ("readPictureSubtitles", Flag),
             ("saveEveryFrame", Flag),
             ("extractMotionPhoto", Flag),
             ("caption", Flag),

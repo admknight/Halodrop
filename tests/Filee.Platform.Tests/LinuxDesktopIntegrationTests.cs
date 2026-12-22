@@ -30,6 +30,9 @@ public sealed class LinuxDesktopIntegrationTests : IDisposable
             .Single(action => (string?)action.Element("unique-id") == LinuxDesktopIntegration.ThunarActionId).Element("command")!.Value);
         Assert.Contains("exec '/opt/new/Morph.App' --convert \"$@\"", File.ReadAllText(Path.Combine(data, "nautilus", "scripts", "Halodrop")));
         Assert.Contains("exec '/opt/new/Morph.App' --convert \"$@\"", File.ReadAllText(Path.Combine(configuration, "flea", "scripts", "Halodrop")));
+        var favnyr = Path.Combine(data, "favnyr", "openers.toml");
+        Assert.Contains("program = \"/opt/new/Morph.App\"", File.ReadAllText(favnyr));
+        Assert.DoesNotContain("/opt/Morph's app/Morph.App", File.ReadAllText(favnyr));
 
         integration.SetContextMenu(false, "", "");
 
@@ -38,6 +41,7 @@ public sealed class LinuxDesktopIntegrationTests : IDisposable
         Assert.Equal("other", document.Root.Element("action")!.Element("unique-id")!.Value);
         Assert.False(File.Exists(Path.Combine(data, "kio", "servicemenus", "morph.desktop")));
         Assert.False(File.Exists(Path.Combine(configuration, "flea", "scripts", "Halodrop")));
+        Assert.Equal("", File.ReadAllText(favnyr));
     }
 
     [Fact]
@@ -53,6 +57,20 @@ public sealed class LinuxDesktopIntegrationTests : IDisposable
                 .SetContextMenu(true, "/opt/Morph.App", "Convert"));
         Assert.Equal("<actions><action>", File.ReadAllText(path));
         Assert.False(Directory.Exists(Path.Combine(_root, "data")));
+    }
+
+    [Fact]
+    public void FavnyrOpenersItCantReadAreNotOverwritten()
+    {
+        var data = Path.Combine(_root, "data");
+        var path = Path.Combine(data, "favnyr", "openers.toml");
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, "openers = [\n");
+
+        Assert.Throws<InvalidDataException>(() =>
+            new LinuxDesktopIntegration(Path.Combine(_root, "config"), data).SetContextMenu(true, "/opt/Halodrop.App", "Convert"));
+        Assert.Equal("openers = [\n", File.ReadAllText(path));
+        Assert.False(File.Exists(Path.Combine(data, "nautilus", "scripts", "Halodrop")));
     }
 
     [Fact]

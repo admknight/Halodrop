@@ -453,7 +453,11 @@ public sealed class TranslationService : ITranslationService
         // Morph change: Urdu
         ["ur"] = "ur",
         ["urdu"] = "ur",
-        ["اردو"] = "ur"
+        ["اردو"] = "ur",
+        ["et"] = "et",
+        ["et-ee"] = "et",
+        ["estonian"] = "et",
+        ["eesti"] = "et"
     };
 
     private static readonly Dictionary<string, string> CodeToNameMap = new(StringComparer.OrdinalIgnoreCase)
@@ -480,6 +484,7 @@ public sealed class TranslationService : ITranslationService
         ["vi"] = "Vietnamese",
         ["bn"] = "Bengali",
         ["fa"] = "Persian",
-        ["ur"] = "Urdu" // Morph change
+        ["ur"] = "Urdu", // Morph change
+        ["et"] = "Estonian"
     };
 }
