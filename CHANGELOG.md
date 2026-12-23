@@ -15,6 +15,21 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.28.0
+
+<!-- update
+level: recommended
+en: Fix: Home and Watch folders no longer fail when a conversion finishes while they list the history
+ur: درستی: ہوم اور واچ فولڈرز اب ناکام نہیں ہوتے جب ہسٹری کی فہرست بنتے وقت کوئی کنورژن مکمل ہو جائے
+-->
+
+**New from Filee** (changes up to 23 December).
+
+### Fixes
+
+- **Recent conversions on Home, and Watch folders' results, list reliably while files convert.** A conversion that
+  finished just as the list reloaded could stop it with "Collection was modified".
+
 ## 0.27.0
 
 <!-- update
