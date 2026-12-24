@@ -15,6 +15,53 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.29.0
+
+<!-- update
+level: recommended
+en: Shift dates, a new tool, fixes the dates of photos from a camera set to the wrong time
+en: New PDF presets: Clean up PDF removes the author, comments, attachments and scripts, Rasterize PDF turns pages into pictures
+en: Crop pictures to a circle, and keep the colours of a photographed signature in Sign PDF
+en: Fixes: pictures on a spreadsheet come along to PDF and Word, no stray "1." from hidden Word paragraphs, locked PDFs to Word
+ur: نیا ٹول “تاریخیں کھسکائیں” غلط وقت پر سیٹ کیمرے سے لی گئی تصاویر کی تاریخیں درست کرتا ہے
+ur: نئے PDF پری سیٹس: “PDF کی صفائی” مصنف، تبصرے، منسلکات اور اسکرپٹس ہٹاتی ہے، “PDF کو تصویری بنائیں” صفحات کو تصویروں میں بدلتا ہے
+ur: تصاویر کو دائرے میں کاٹیں، اور PDF پر دستخط میں تصویر سے لیے گئے دستخط کے رنگ برقرار رکھیں
+ur: درستیاں: اسپریڈشیٹ کی تصاویر PDF اور Word میں آتی ہیں، Word کے چھپے پیراگراف سے فالتو “1.” نہیں، لاک شدہ PDF سے Word
+-->
+
+**New from Filee** (changes up to 24 December).
+
+### New tools and features
+
+- **Shift dates.** A new tool in the palette's Edit tab, for photos taken with a camera set to the wrong time: move
+  every photo's dates by an amount (forward or back, in days, hours, minutes and seconds), set the first photo's time
+  and move the others with it, or change the time zone only. It changes the date taken, digitised and modified
+  together, can write the time zone, and with **Replace the original** can set the file's dates on disk too. GPS dates
+  stay as they are. The window lists every photo with its date now and after, and says why any are left as they are.
+  Needs ExifTool, which the window offers.
+- **Clean up PDF.** A new built-in preset, in the library and the palette, takes out what a PDF holds that isn't drawn
+  on its pages: author, title and other document information, attachments, scripts and other actions, links,
+  comments, form values and earlier saved versions. Halodrop reads the copy back, and if any of it is still there,
+  nothing is written. Cleaning breaks a digital signature, so Halodrop asks before it cleans a signed PDF; watch
+  folders and the command line refuse one. It doesn't cover hidden layers or text hidden on the page itself.
+- **Rasterize PDF.** A new preset that turns every page into one picture and saves them as a PDF of the same page
+  sizes, so nothing on it can be selected or copied. Raise the DPI in the preset for sharper pages. The file is usually
+  larger.
+- **Crop to a circle.** **Circle** in Crop's toolbar, next to Perspective, keeps the frame square and draws it as a
+  circle. The saved picture is transparent outside it, with a smooth edge. A format that can't keep transparency, such
+  as JPG, is saved as PNG instead, and the window says so first. For pictures only, not PDF pages.
+- **A photographed signature can keep its colours.** In the **Sign PDF** window, **Keep the picture's colours** leaves
+  a signature or stamp as it was photographed instead of drawing it in one ink colour.
+
+### Fixes
+
+- **Pictures on a spreadsheet come along to PDF and Word.** An XLSX that held only a picture, or a picture pasted into
+  a shape, became a blank page. Its pictures now follow the table, at their size.
+- **No stray "1." lines from Word documents.** A numbered paragraph hidden in Word came out in the PDF as its number
+  alone. It is now left out, as Word does, and a page break in such a paragraph still breaks the page.
+- **Some locked PDFs convert to Word again.** A PDF locked with RC4 that opens without a password, with its objects
+  packed in object streams, stopped with "Unable to cast object of type OperatorToken".
+
 ## 0.28.0
 
 <!-- update
