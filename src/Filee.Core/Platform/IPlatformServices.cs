@@ -141,10 +141,29 @@ public interface IPlatformServices
     IReadOnlyList<InstalledApp> InstalledApps() => [];
 
     /// <summary>
+    /// Whether a keyboard shortcut can get a file manager's selection by copying it (<see cref="Settings.TriggerGesture.CopySelection"/>).
+    /// </summary>
+    bool SupportsCopySelection => false;
+
+    /// <summary>
+    /// The files selected in the foreground window, got by sending it Ctrl + C and restoring the clipboard; null when
+    /// that window isn't a file manager this is done for (then read the selection with <see cref="GetFileManagerSelection"/>).
+    /// </summary>
+    /// <param name="shortcutKey">The system's code of the shortcut's key: nothing is sent while it is held.</param>
+    /// <param name="sending">Called just before the keys are sent.</param>
+    Task<SelectionCopy?> CopyFileManagerSelectionAsync(int shortcutKey, Action sending) => Task.FromResult<SelectionCopy?>(null);
+
+    /// <summary>
     /// For the log when a shortcut found no selected files: the foreground window's class and process
     /// ("CabinetWClass / explorer"). Empty where the platform can't tell.
     /// </summary>
     string DescribeForegroundWindow() => "";
+
+    /// <summary>
+    /// For the log after a shortcut read the selection (#2432): how many items the file manager reported, how many
+    /// were kept as files, and where they were read. No paths. Empty where the platform doesn't tell.
+    /// </summary>
+    string DescribeLastSelection() => "";
 
     /// <summary>
     /// The user's Downloads folder, where files dragged from a browser are saved unless Settings says otherwise.
@@ -265,6 +284,60 @@ public sealed class StartupEntryNotKeptException(string message, string messageK
     /// <summary>Localization key for the message shown under the switch.</summary>
     public string MessageKey { get; } = messageKey;
 }
+
+/// <summary>How <see cref="IPlatformServices.CopyFileManagerSelectionAsync"/> ended.</summary>
+public enum SelectionCopyOutcome
+{
+    /// <summary>Files were copied.</summary>
+    Copied,
+
+    /// <summary>The copy held no existing file (text in a rename box, folders).</summary>
+    NoFiles,
+
+    /// <summary>The shortcut's keys stayed held.</summary>
+    KeysHeld,
+
+    /// <summary>Another window came to the front.</summary>
+    WindowChanged,
+
+    /// <summary>The clipboard couldn't be saved whole, so nothing was sent.</summary>
+    ClipboardNotSaved,
+
+    /// <summary>The system didn't take the keys.</summary>
+    NotSent,
+
+    /// <summary>The clipboard didn't change: nothing selected, or the window runs as administrator.</summary>
+    NothingCopied,
+
+    /// <summary>A copy was still running.</summary>
+    Busy,
+}
+
+/// <summary>What became of a copy that came after <see cref="SelectionCopyOutcome.NothingCopied"/> was reported.</summary>
+public enum LateCopy
+{
+    /// <summary>Nothing came while it was watched for, or a new copy ended the watch.</summary>
+    None,
+
+    /// <summary>The file manager's copy came and the clipboard was put back.</summary>
+    PutBack,
+
+    /// <summary>The clipboard changed and isn't known to hold the file manager's copy: left as it is.</summary>
+    Left,
+
+    /// <summary>The file manager's copy came and the clipboard couldn't be put back.</summary>
+    Failed,
+}
+
+/// <summary>What <see cref="IPlatformServices.CopyFileManagerSelectionAsync"/> did in <see cref="Process"/>.</summary>
+/// <param name="Detail">Why the clipboard couldn't be saved, for the log; never its contents.</param>
+/// <param name="Restored">
+/// False when the clipboard was changed and couldn't or shouldn't be put back; null when the keys were sent and
+/// nothing has come yet, so <see cref="Late"/> tells.
+/// </param>
+/// <param name="Late">With <see cref="SelectionCopyOutcome.NothingCopied"/>: the watch for a late copy. It never faults.</param>
+public sealed record SelectionCopy(IReadOnlyList<string> Files, SelectionCopyOutcome Outcome, string Process,
+    string Detail = "", bool? Restored = true, Task<LateCopy>? Late = null);
 
 /// <summary>
 /// What <see cref="IPlatformServices.ReadClipboard"/> found: <see cref="Files"/>, or else the bytes of a picture in

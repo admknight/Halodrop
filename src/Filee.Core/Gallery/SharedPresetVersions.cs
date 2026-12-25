@@ -88,6 +88,17 @@ internal static class SharedPresetVersions
         ["presets[].trace.limitPathCommands"] = "2.7.0",
         ["presets[].pdf.editableSlides"] = "2.7.0",
         ["presets[].media.readPictureSubtitles"] = "2.8.0",
+        ["presets[].model"] = Next,
+        ["presets[].model.meshQuality"] = Next,
+        // The logo watermark (#2093).
+        ["presets[].image.watermark"] = Next,
+        ["presets[].image.watermark.logo"] = Next,
+        ["presets[].image.watermark.logoName"] = Next,
+        ["presets[].image.watermark.position"] = Next,
+        ["presets[].image.watermark.size"] = Next,
+        ["presets[].image.watermark.margin"] = Next,
+        ["presets[].image.watermark.opacity"] = Next,
+        ["presets[].image.watermark.colour"] = Next,
     };
 
     /// <summary>Formats added after <see cref="First"/>, by id: a preset's target, or a donut's extension of theirs.</summary>
@@ -116,6 +127,7 @@ internal static class SharedPresetVersions
         ["smd"] = "2.6.0",
         ["wbk"] = "2.6.0",
         ["3ds"] = "2.6.0",
+        ["step"] = Next,
         ["ppsm"] = "2.6.0",
         ["omv"] = "2.6.0",
         ["msi"] = "2.6.0",
@@ -136,6 +148,7 @@ internal static class SharedPresetVersions
         ["fcp7xml"] = "2.7.0",
         ["mid"] = "2.7.0",
         ["musicxml"] = "2.7.0",
+        ["mxl"] = Next,
         ["drawio"] = "2.7.0",
         ["ilbm"] = "2.8.0",
         ["dna"] = "2.8.0",
@@ -143,6 +156,14 @@ internal static class SharedPresetVersions
         ["aseprite"] = "2.8.0",
         ["dwfx"] = "2.8.0",
         ["ttc"] = "2.8.0",
+        ["dpx"] = Next,
+        ["y4m"] = Next,
+        ["ivf"] = Next,
+        ["nut"] = Next,
+        ["ora"] = Next,
+        ["excalidraw"] = Next,
+        ["aup4"] = Next,
+        ["ris"] = Next,
     };
 
     /// <summary>
@@ -154,6 +175,7 @@ internal static class SharedPresetVersions
         ["dst"] = "2.8.0",
         ["jef"] = "2.8.0",
         ["pes"] = "2.8.0",
+        ["mid"] = Next,
     };
 
     /// <summary>The first Filee that reads <c>odd</c>, <c>even</c> and <c>reverse</c> in a page range (#2298).</summary>
@@ -172,6 +194,9 @@ internal static class SharedPresetVersions
         ["jsx"] = "2.7.0",
         ["trp"] = "2.7.0",
         ["tsx"] = "2.8.0",
+        ["vbs"] = Next,
+        ["patch"] = Next,
+        ["diff"] = Next,
     };
 
     /// <summary>Tools added to <see cref="SharedPresetRules.Tools"/> after <see cref="First"/>, by name.</summary>

@@ -25,7 +25,7 @@
             │   · E-mail · Signed files · Data · E-books · CAD · Fonts · Subtitles · 3D models   │
             │ Bundled: rhwp (HWP→PDF, HWP↔HWPX) · 7-Zip (archives) · Unhwp · Markdig             │
             │ Optional: FFmpeg · LibreOffice + H2Orestart · calibre · Ghostscript · Pandoc       │
-            │   · WeasyPrint                                                                     │
+            │   · WeasyPrint · Mayo (STEP to GLB)                                                │
             └────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -845,16 +845,35 @@ registers too (see "Files dragged from a web browser"). A click-mode donut opene
 focus within a second of opening (`ActivationGrace`): Filee becoming the active app can take focus away from it.
 
 A keyboard shortcut with `TriggerGesture.Clipboard` reads the clipboard instead of the selection
-(`IPlatformServices.ReadClipboard`, `MacOSClipboard`): copied files (file URLs, then `NSFilenamesPboardType`; copied
-files that are gone give nothing, not Finder's icon), else a picture (`PasteboardPaths.PictureTypes`, PNG first, TIFF
-last). With neither on the clipboard the shortcut does nothing — it never falls back to the file manager's selection,
-which for an Everywhere shortcut could sit in a Finder window in the background. A picture becomes a one-item `WebDrop`
-with `SaveOnlyConverted`, so it is saved into the browser-drop folder when it converts and only the result stays. The
-donut's jobs are started with `toClipboard`, and `ConversionService` puts their outputs back on the clipboard when they
-finish (`CopyToClipboard`: a file URL per item, a single picture also as itself; the log also carries how many files
-failed). No shortcut has `Clipboard` on by default and no settings migration adds one: the global hook can't hold the
-keys back, so a preset combination would also reach the app in front (Shift + Cmd + V is Paste and Match Style in most
-text fields). Whoever wants it turns the switch on in Settings → Shortcuts for a shortcut with keys of their own choosing.
+(`IPlatformServices.ReadClipboard`: `WindowsClipboard` and `MacOSClipboard`; Linux has none). On macOS: copied files
+(file URLs, then `NSFilenamesPboardType`), else a picture (`PasteboardPaths.PictureTypes`, PNG first, TIFF last). On
+Windows: copied files and folders (`CF_HDROP`), else the "PNG" format, else `CF_DIB` as a .bmp (`CF_DIBV5` when its
+alpha mask has something in it; a picture over 256 MB is left alone). Copied files that are gone give nothing, not the
+picture beside them. With neither on the clipboard the shortcut does nothing — it never falls back to the file manager's
+selection, which for an Everywhere shortcut could sit in a file manager window in the background. A picture becomes a
+one-item `WebDrop` with `SaveOnlyConverted`, so it is saved into the browser-drop folder when it converts and only the
+result stays. The donut's jobs are started with `toClipboard`, and `ConversionService` puts their outputs back on the
+clipboard when they finish (`CopyToClipboard`: the files, and a single picture of up to 64 MB also as itself — on
+Windows "PNG" for a .png and `CF_DIB` for a .bmp only, since the platform project has no image decoder; the log also
+carries how many files failed). No shortcut has `Clipboard` on by default and no settings migration adds one: the global
+hook can't hold the keys back, so a preset combination would also reach the app in front (Shift + Cmd + V is Paste and
+Match Style in most text fields). Whoever wants it turns the switch on in Settings → Shortcuts for a shortcut with keys
+of their own choosing.
+
+A keyboard shortcut with `TriggerGesture.CopySelection` (Windows, off by default, ignored with `Clipboard`) gets the
+selection of a file manager that can't be asked for it. Only when the window in front belongs to a known file manager
+process other than Explorer (`WindowsPlatformServices.IsCopyTarget`) is Ctrl + C sent; Explorer and the desktop are
+read as before, and no other window is ever sent keys (in a terminal Ctrl + C stops the running program).
+`SelectionCopier` waits up to about a second for the modifiers and the shortcut's key to be let go, saves every
+clipboard format (global memory up to 256 MB, enhanced metafiles; what Windows synthesizes and OLE's bookkeeping are
+left out), sends the keys, waits for the clipboard sequence number to change, reads `CF_HDROP` and puts the clipboard
+back, unless something else was copied meanwhile. A copy that hasn't come after about a second ends the call with
+`NothingCopied`; the snapshot is kept and the number watched for about 2 s more (no longer: a copy the user makes there
+by hand would be undone too), and the clipboard is put back only if its owner is then the file manager
+(`SelectionCopy.Late`, logged). The next copy ends that watch before it saves the clipboard. If any format can't be
+copied, nothing is sent. The restored content
+is marked so clipboard history doesn't list it again. The files open the donut or Clean as a selection does, and the
+global hook ignores the injected Ctrl + C (`TriggerService.ExpectSentCopy`).
 
 The donut, the toast and the notices are transparent windows. On Windows Filee keeps Avalonia's rendering defaults
 (ANGLE on Direct3D 11 composed through WinUI composition, then DirectComposition, then the window's redirection

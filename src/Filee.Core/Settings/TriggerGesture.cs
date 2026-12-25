@@ -86,10 +86,18 @@ public sealed class TriggerGesture
     /// <see cref="TriggerKind.KeyChord"/> only, where the platform has a clipboard (<c>SupportsClipboard</c>): the
     /// donut opens for the files on the clipboard, else the picture on it (a screenshot), and the results are put back
     /// on the clipboard. With neither on it, the shortcut does nothing. Off unless the user turns it on for a shortcut
-    /// of their own choosing: the hook can't hold the keys back, so a preset combination (Shift + Cmd + V is Paste and
-    /// Match Style in most text fields) would also reach the app in front.
+    /// of their own choosing: the keys are not held back, so a preset combination (Shift + Cmd + V is Paste and Match
+    /// Style in most text fields) would also reach the app in front.
     /// </summary>
     public bool Clipboard { get; set; }
+
+    /// <summary>
+    /// <see cref="TriggerKind.KeyChord"/> only, on Windows (<c>SupportsCopySelection</c>), ignored when
+    /// <see cref="Clipboard"/> is on: in a known file manager other than Explorer, whose selection can't be read, the
+    /// shortcut sends Ctrl + C, takes the copied files and puts the clipboard back. No other window is ever sent keys
+    /// (Ctrl + C stops the program running in a terminal). Off unless the user turns it on.
+    /// </summary>
+    public bool CopySelection { get; set; }
 
     /// <summary>
     /// <see cref="TriggerKind.KeyChord"/> only: the shortcut opens "Clean" on the files (or, with <see cref="Clipboard"/>,

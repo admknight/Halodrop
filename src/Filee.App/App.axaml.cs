@@ -86,6 +86,19 @@ public partial class App : Application
             store.ApplyTemplate(Filee.Core.Morph.LayoutTemplates.MorphDefault(), "");
             log.LogInformation("New install: the Halodrop default layout is in place");
         }
+        // Watermark logos (#2093) are read from this data folder's copies. Copies no preset or history entry names (a
+        // logo replaced, a preset deleted) are removed now, before anything converts: a conversion running when a
+        // logo was replaced still read the old one. Only the app removes them, so an unsaved choice in its preset
+        // editor is never taken from under it by a command-line run.
+        store.UseWatermarkLogos();
+        try
+        {
+            store.RemoveUnusedWatermarkLogos();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            log.LogWarning(ex, "Could not tidy the watermark logos; unused ones stay until the next start");
+        }
         // Before anything downloads: the proxy from Settings, read for each request so a change there applies at once.
         ProxySetting.Use(() => store.Settings.Proxy);
         if (!string.IsNullOrWhiteSpace(store.Settings.Proxy))
@@ -153,11 +166,30 @@ public partial class App : Application
                     }
                     return;
                 }
-                var files = OperatingSystem.IsMacOS()
-                    ? await Task.Run(platform.GetFileManagerSelection) : platform.GetFileManagerSelection();
+                // A file manager whose selection can't be read copies it instead, where the shortcut is set to (#2504).
+                var copy = e.Gesture is { Kind: TriggerKind.KeyChord, CopySelection: true } && platform.SupportsCopySelection
+                    ? await platform.CopyFileManagerSelectionAsync(e.KeyCode, triggers.ExpectSentCopy) : null;
+                var files = copy?.Files ?? (OperatingSystem.IsMacOS()
+                    ? await Task.Run(platform.GetFileManagerSelection) : platform.GetFileManagerSelection());
+                if (copy is not null)
+                {
+                    log.LogInformation("The selection shortcut copied from {Process}: {Outcome}, {Count} file(s){Detail}{Restored}",
+                        copy.Process, copy.Outcome, copy.Files.Count, copy.Detail.Length > 0 ? $" ({copy.Detail})" : "",
+                        copy.Restored switch
+                        {
+                            false => "; the clipboard was not put back",
+                            null => "; watching for a late copy",
+                            _ => "",
+                        });
+                    if (copy.Late is { } late)
+                        _ = LogLateCopyAsync(late, copy.Process, log);
+                }
+                // How many selected items Explorer gave and how many were files, without paths (#2432).
+                else if (platform.DescribeLastSelection() is { Length: > 0 } read)
+                    log.LogInformation("The selection shortcut: {Read}", read);
                 // Morph change: Explorer's Gallery and Home, and VS Code, keep their selection to themselves; their
                 // own copy command gives it (the clipboard is put back as it was).
-                if (files.Count == 0 && !store.Settings.Paused)
+                if (copy is null && files.Count == 0 && !store.Settings.Paused)
                 {
                     files = await platform.ReadSelectionByCopyingAsync();
                     if (files.Count > 0)
@@ -168,7 +200,7 @@ public partial class App : Application
                     AppHost.Get<WindowService>().ShowCleanWindow(files, CleanToolOf(store), new PixelPoint(e.X, e.Y));
                 else if (files.Count > 0 && !store.Settings.Paused)
                     radial.ShowForFiles(e.X, e.Y, files, backFace: OpensBack(e));
-                else if (files.Count == 0 && Throttle.TryEnter("empty-selection", out var held))
+                else if (copy is null && files.Count == 0 && Throttle.TryEnter("empty-selection", out var held))
                     log.LogInformation("The selection shortcut found no selected files in {Window}{Elevation}{Held}",
                         platform.DescribeForegroundWindow() is { Length: > 0 } window ? window : "the foreground window",
                         Program.Elevation.ShellCannotReachFilee ? " (Halodrop runs as administrator and can't read Explorer)" : "",
@@ -313,6 +345,20 @@ public partial class App : Application
 
     /// <summary>The gesture is set to open the donut on its back face.</summary>
     private static bool OpensBack(GestureEventArgs e) => e.Gesture is { Face: DonutFace.Back };
+
+    /// <summary>Says in the log what became of a copy that came after the shortcut had given up on it.</summary>
+    private static async Task LogLateCopyAsync(Task<LateCopy> late, string process, ILogger log)
+    {
+        var message = await late switch
+        {
+            LateCopy.PutBack => "A late copy from {Process} came: the clipboard was put back",
+            LateCopy.Left => "The clipboard changed late and isn't known to be {Process}'s copy: left as it is",
+            LateCopy.Failed => "A late copy from {Process}: the clipboard could not be put back",
+            _ => null,
+        };
+        if (message is not null)
+            log.LogInformation(message, process);
+    }
 
     /// <summary>The "Clean" tool as saved in the library, or the built-in one.</summary>
     internal static Preset CleanToolOf(UserDataStore store) =>
@@ -645,9 +691,11 @@ public partial class App : Application
         if (radial.TryAddFiles(files))
             return;
         var (x, y) = AppHost.Get<TriggerService>().LastCursor;
-        if (x == 0 && y == 0 && AppHost.Get<WindowService>().Main is { } main)
+        // (0,0): Filee hasn't seen the pointer, as under XWayland with files from a native Wayland file manager.
+        var cursorKnown = (x, y) != (0, 0);
+        if (!cursorKnown && AppHost.Get<WindowService>().Main is { } main)
             (x, y) = (main.Position.X + 200, main.Position.Y + 200);
-        radial.ShowForFiles(x, y, files, forAnotherProcess: true);
+        radial.ShowForFiles(x, y, files, forAnotherProcess: true, cursorKnown: cursorKnown);
     }
 
     /// <summary>The selection a launch for one file may be part of. Only Windows' menu entry starts one process per file.</summary>

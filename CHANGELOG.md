@@ -15,6 +15,75 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.30.0
+
+<!-- update
+level: recommended
+en: New formats: MusicXML sheet music to MIDI, Audacity projects to audio, STEP models, Excalidraw drawings, RIS references to tables, OpenRaster, DPX, Y4M, IVF and NUT
+en: Picture presets can put your logo on every picture as a watermark
+en: Windows: a shortcut converts what you copied, and the selection shortcut works in other file managers
+en: Compress PDF makes vector drawings and more kinds of pictures smaller
+en: Fixes: every selected file is taken, layered TIFFs become one picture, PDF tables and CMYK colours kept, conversions no longer hang
+ur: نئے فارمیٹ: MusicXML شیٹ میوزک سے MIDI، Audacity پروجیکٹس سے آڈیو، STEP ماڈلز، Excalidraw ڈرائنگز، RIS حوالہ جات سے ٹیبل، OpenRaster، DPX، Y4M، IVF اور NUT
+ur: تصویری پری سیٹس ہر تصویر پر آپ کا لوگو واٹر مارک کے طور پر لگا سکتے ہیں
+ur: Windows: ایک شارٹ کٹ کاپی کی گئی چیز تبدیل کرتا ہے، اور انتخاب والا شارٹ کٹ دوسرے فائل مینیجرز میں بھی چلتا ہے
+ur: “PDF چھوٹی کریں” ویکٹر ڈرائنگز اور مزید قسم کی تصاویر کو چھوٹا کرتا ہے
+ur: درستیاں: ہر منتخب فائل لی جاتی ہے، تہوں والی TIFF ایک تصویر بنتی ہے، PDF ٹیبل اور CMYK رنگ برقرار، تبدیلیاں اب نہیں رکتیں
+-->
+
+**New from Filee** (changes up to 25 December).
+
+### New formats
+
+- **Sheet music to MIDI.** MusicXML (`.musicxml`) and compressed MXL (`.mxl`) scores, as MuseScore and other notation
+  programs save them, become a `.mid` file. Repeats and numbered endings are played out, and transposing instruments
+  sound at the right pitch. Unpitched percussion, D.C. and D.S. jumps, dynamics and instrument sounds aren't in the
+  MIDI, and the result says so. Add "MIDI" to the halo in Settings; it belongs to the Pro audio field.
+- **Audacity projects to audio.** Drop an `.aup4` or `.aup3` and get MP3, M4A, FLAC, WAV or another audio format
+  without opening Audacity. Clips, volume, envelopes, pan, mute and solo are mixed down. Realtime effects aren't
+  applied and stretched clips are left out, and the result says so.
+- **STEP models (`.step`, `.stp`)** convert to STL, 3MF, OBJ, PLY, GLB, glTF, a picture or PDF. Install Mayo in
+  Settings → Engines (Windows x64, Windows 11 on ARM, Linux x64 and ARM64), or choose **Use my copy…**. A preset's
+  **Mesh quality** sets how closely curves are followed. A STEP file that refers to other files is refused.
+- **Excalidraw drawings (`.excalidraw`)** convert to SVG, PDF, PNG and the other vector targets, with clean strokes
+  in place of the hand-drawn look. Unknown elements and damaged pictures are left out with a notice.
+- **References (`.ris`)** from Zotero, EndNote and library databases become a CSV or Excel table, one row per
+  reference.
+- **OpenRaster art (`.ora`)** from Krita, MyPaint or GIMP opens as its merged picture.
+- **DPX pictures** open and save like any other picture; **Y4M, IVF and NUT** videos are read and written.
+- **Patches (`.patch`, `.diff`) and VBScript (`.vbs`)** convert like text. Scripts are never run.
+
+### New tools and features
+
+- **Logo watermark for pictures.** Picture presets have a **Watermark** card: choose a PNG, WebP or SVG logo, its
+  place (nine spots), size, margin, opacity and colour. **Automatic** makes a white, grey or black logo white or
+  black, whichever stands out where it lands. Halodrop keeps its own copy of the logo, so the preset works from the
+  halo, watch folders and the command line. A preset shared in the gallery comes without the logo.
+- **Convert what you copied, on Windows too.** Copy files (or a screenshot), press a shortcut with **Convert what's on
+  the clipboard** turned on, and the halo opens with them. The results go back on the clipboard. Turn it on in
+  Settings → Shortcuts.
+- **The selection shortcut works in other file managers** (Windows). Turn on **Copy the selection in other file
+  managers** in Settings → Shortcuts: in RustyFiles, Files, Total Commander and others Halodrop knows, the shortcut
+  copies the selected files and puts your clipboard back. Off by default.
+- **Compress PDF makes more PDFs smaller.** Vector drawings are stored with fewer decimals (a 12.4 MB brochure
+  became 8.9 MB with no visible change), and colour JPEGs that look gray, doubly packed JPEGs, CMYK photos, palette
+  pictures and JPEG 2000 pictures are now shrunk too, each only when the result is smaller. CMYK photos stay CMYK.
+
+### Fixes
+
+- **The selection shortcut takes every selected file.** In File Explorer, the shortcut could deselect the focused
+  file, so the halo opened with one file fewer.
+- **Conversions no longer stop until Halodrop is restarted** when the history file couldn't be saved just as a
+  conversion ended (a virus scanner holding it, a full disk).
+- **A layered TIFF from Photoshop becomes one picture**, not one picture or PDF page per layer.
+- **PDF to Word:** tables with emoji or text too long for a cell stay tables, and forms keep their look (coloured
+  words, field rows, signature lines).
+- **Word text with a phonetic guide** (such as furigana) no longer goes missing.
+- **PDF colours:** pictures with a nearly white first palette colour keep their colours after compressing, merging or
+  rotating, and CMYK ink values of print PDFs stay as they are in CMYK JPG and TIFF.
+- **Linux (Hyprland):** the first halo after Halodrop starts opens at the cursor, not in the corner of the screen.
+- **File managers with a version in their file name** (such as `arke-0.13.2`) are recognised for the shortcuts.
+
 ## 0.29.0
 
 <!-- update

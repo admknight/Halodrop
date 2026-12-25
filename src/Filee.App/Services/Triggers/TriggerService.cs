@@ -62,7 +62,11 @@ public sealed class TriggerService : IDisposable
         };
         _detector.DragEnded += (x, y) => Post(() => DragEnded?.Invoke(this, new GestureEventArgs(null, x, y)));
         _detector.HoldTriggered += (g, x, y) => Post(() => SelectionGesture?.Invoke(this, new GestureEventArgs(g, x, y)));
-        _detector.KeyChordTriggered += (g, x, y) => Post(() => SelectionGesture?.Invoke(this, new GestureEventArgs(g, x, y)));
+        _detector.KeyChordTriggered += (g, x, y) =>
+        {
+            var key = _keyDownCode; // this runs inside the key's own event
+            Post(() => SelectionGesture?.Invoke(this, new GestureEventArgs(g, x, y) { KeyCode = key }));
+        };
         _detector.ClickTriggered += (g, x, y) => Post(() => ClickTriggered?.Invoke(this, new GestureEventArgs(g, x, y)));
         _detector.HoldTimerRequested += (token, ms) =>
             _ = Task.Delay(ms).ContinueWith(_ => _detector.HoldElapsed(token), TaskScheduler.Default);
@@ -90,13 +94,14 @@ public sealed class TriggerService : IDisposable
     private volatile string? _flipKey = DonutSettings.DefaultFlipKey;
     private volatile bool _flipWheel = true;
     private bool _flipKeyDown; // hook thread only
+    private int _keyDownCode; // the system's code of the last key down (hook thread only)
 
     /// <summary>
     /// On while the drag-mode donut shows files: the flip key (Tab unless set otherwise) and the mouse wheel are
     /// reported (<see cref="FlipKeyPressed"/>, once per press, not for the repeats of a held key;
     /// <see cref="FlipWheelTurned"/>). During an OS drag the donut's window has no keyboard focus, so they reach Filee
-    /// only through the hook. Nothing is swallowed: the hook only listens (it runs on its own thread and can't hold an
-    /// event back), Explorer and Finder ignore Tab during a drag, and with the donut closed neither is looked at.
+    /// only through the hook. Neither is swallowed (only the donut's own shortcut is, <see cref="HoldsBack"/>): Explorer
+    /// and Finder ignore Tab during a drag, and with the donut closed neither is looked at.
     /// </summary>
     public bool WatchFlipKey
     {
@@ -200,6 +205,8 @@ public sealed class TriggerService : IDisposable
         {
             // Background threads: a hook that fails to stop can never keep Filee running after it quits.
             _hook = _createHook();
+            if (OperatingSystem.IsWindows())
+                _hook.HoldBack = HoldsBack;
             _hook.HookEnabled += (_, _) => { _log.LogInformation("Global input hook started"); NotifyStatus(); };
             _hook.HookDisabled += (_, _) => { _log.LogInformation("Global input hook stopped"); NotifyStatus(); };
             _hook.MousePressed += (_, e) =>
@@ -224,10 +231,17 @@ public sealed class TriggerService : IDisposable
             _hook.MouseMovedRelative += (_, e) => OnRelativeMove(e);
             _hook.KeyPressed += (_, e) =>
             {
+                if (IsSentCopyKey(e.Data.KeyCode, e.IsEventSimulated))
+                    return;
+                _keyDownCode = e.Data.RawCode;
                 OnKey(e.Data.KeyCode, down: true);
                 _detector.KeyDown(KeyName(e.Data.KeyCode), Map(e.RawEvent.Mask));
             };
-            _hook.KeyReleased += (_, e) => OnKey(e.Data.KeyCode, down: false);
+            _hook.KeyReleased += (_, e) =>
+            {
+                if (!IsSentCopyKey(e.Data.KeyCode, e.IsEventSimulated))
+                    OnKey(e.Data.KeyCode, down: false);
+            };
             _hook.MouseWheel += (_, e) => OnWheel(e.Data);
             // Own the actual Run thread. SharpHook's RunAsync task completes BEFORE its finally
             // clears the native callback, so awaiting that task alone is not a safe restart barrier.
@@ -357,6 +371,20 @@ public sealed class TriggerService : IDisposable
         _detector.MouseMove(_estX, _estY, MoveModifiers(e.RawEvent.Mask), HeldButton(e.RawEvent.Mask));
     }
 
+    /// <summary>
+    /// Whether a key press stays with Filee instead of also reaching the file manager in front: Space with Ctrl held
+    /// (Ctrl + Alt + Space, the default shortcut) when it opens the donut there. Explorer takes Ctrl + Space as
+    /// "select or deselect the focused file", so the donut opened with one file fewer than was selected (#2509).
+    /// Runs on the OS hook thread; every other key is answered at once.
+    /// </summary>
+    internal bool HoldsBack(KeyCode code, EventMask mask)
+    {
+        if (code != KeyCode.VcSpace || !mask.HasCtrl())
+            return false;
+        var (gesture, x, y) = _detector.ChordFor(KeyName(code), Map(mask));
+        return gesture is not null && (_platform.GetForegroundWindow()?.IsFileManager ?? _platform.IsFileManagerAt(x, y));
+    }
+
     internal bool InScope(TriggerGesture gesture, int x, int y)
     {
         // A keyboard shortcut goes to the window in front, wherever the pointer is (over the taskbar, say: #450).
@@ -371,6 +399,25 @@ public sealed class TriggerService : IDisposable
                // A picture or link dragged out of a web page opens the donut like a file.
                || gesture.Kind == TriggerKind.Drag && WebBrowsers.IsBrowser(process);
     }
+
+    /// <summary>How long after Filee sends Ctrl + C the hook takes injected presses of those keys for Filee's.</summary>
+    private const long SentCopyMilliseconds = 1000;
+
+    private long _sentCopyUntil;
+
+    /// <summary>
+    /// Filee is about to send Ctrl + C (<see cref="TriggerGesture.CopySelection"/>): the hook sees those keys too, and
+    /// they must not fire a shortcut set to Ctrl + C or flip a donut.
+    /// </summary>
+    internal void ExpectSentCopy() => Interlocked.Exchange(ref _sentCopyUntil, Environment.TickCount64 + SentCopyMilliseconds);
+
+    /// <summary>
+    /// A key event of the Ctrl + C Filee just sent. Only injected ones: the user's keys always count, and so do other
+    /// programs' injected keys (remappers, remote desktops) the rest of the time.
+    /// </summary>
+    internal bool IsSentCopyKey(KeyCode code, bool simulated) =>
+        simulated && code is KeyCode.VcLeftControl or KeyCode.VcC
+        && Environment.TickCount64 < Interlocked.Read(ref _sentCopyUntil);
 
     private static void Post(Action action) => Dispatcher.UIThread.Post(action);
 
@@ -508,4 +555,7 @@ public sealed class GestureEventArgs(TriggerGesture? gesture, int x, int y) : Ev
     public TriggerGesture? Gesture { get; } = gesture;
     public int X { get; } = x;
     public int Y { get; } = y;
+
+    /// <summary>For a keyboard shortcut, the system's code of its key (Windows: the virtual key); else 0.</summary>
+    public int KeyCode { get; init; }
 }

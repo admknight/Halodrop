@@ -60,7 +60,8 @@ public static class AppHost
             EngineRegistry.FindTiffMerger(sp.GetRequiredService<IReadOnlyList<IConverter>>()),
             EngineRegistry.FindMediaJoiner(sp.GetRequiredService<IReadOnlyList<IConverter>>()),
             sp.GetRequiredService<IPlatformServices>().MoveToTrash,
-            sp.GetRequiredService<ImageMemoryGate>())
+            sp.GetRequiredService<ImageMemoryGate>(),
+            sp.GetRequiredService<UserDataStore>())
         {
             // Morph change: engines inside Morph's process run in worker processes, so one that crashes can't close Morph.
             StepRunner = sp.GetRequiredService<EngineIsolation>().Runner,
