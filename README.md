@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,14,18&height=185&section=header&text=Halodrop&fontSize=62&fontColor=ffffff&animation=twinkling&fontAlignY=35&desc=Drag%2C%20drop%2C%20converted.&descSize=18&descAlignY=57" width="100%" alt="Halodrop: Drag, drop, converted.">
 
-<img src="src/Filee.App/Assets/Icons/morph.png" width="96" alt="Halodrop icon">
+<img src="src/Filee.App/Assets/Icons/halodrop.png" width="96" alt="Halodrop icon">
 
 **Your files. Your format. Right at your cursor.**
 

@@ -6,7 +6,7 @@
         x:Class="Filee.App.Views.PdfSignWindow"
         x:DataType="vm:PdfSignViewModel"
         Title="{DynamicResource pdf_sign.title}"
-        Icon="avares://Halodrop/Assets/Icons/morph.ico"
+        Icon="avares://Halodrop/Assets/Icons/halodrop.ico"
         Width="1080" Height="740" MinWidth="820" MinHeight="560"
         Opened="OnOpened"
         WindowStartupLocation="CenterScreen">

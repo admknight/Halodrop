@@ -795,7 +795,7 @@ public class UpdateServiceTests
         {
             AddFileEntry(writer, "Halodrop-1.0.0-linux-x64/Halodrop", "#!/bin/sh\necho app\n");
             AddFileEntry(writer, "Halodrop-1.0.0-linux-x64/install.sh", "#!/bin/sh\necho installer\n");
-            AddFileEntry(writer, "Halodrop-1.0.0-linux-x64/morph.png", "fake png data");
+            AddFileEntry(writer, "Halodrop-1.0.0-linux-x64/halodrop.png", "fake png data");
         });
         File.WriteAllBytes(archiveFile, tarBytes);
 
@@ -937,7 +937,7 @@ public class UpdateServiceTests
 
         var tarBytes = CreateTarGz(writer =>
         {
-            AddFileEntry(writer, "Halodrop-1.0.0/morph.png", "png data");
+            AddFileEntry(writer, "Halodrop-1.0.0/halodrop.png", "png data");
         });
         File.WriteAllBytes(archiveFile, tarBytes);
 
@@ -951,7 +951,7 @@ public class UpdateServiceTests
         {
             AddFileEntry(writer, "Halodrop-9.9.9-linux-x64/Halodrop", "#!/bin/sh\nexit 0\n");
             AddFileEntry(writer, "Halodrop-9.9.9-linux-x64/install.sh", "#!/bin/sh\nexit 0\n");
-            AddFileEntry(writer, "Halodrop-9.9.9-linux-x64/morph.png", "png data");
+            AddFileEntry(writer, "Halodrop-9.9.9-linux-x64/halodrop.png", "png data");
         });
         var hash = Sha256(tarBytes);
         var network = new FakeUnixRelease(tarBytes, hash, "Halodrop-9.9.9-linux-x64.tar.gz", "9.9.9");
@@ -1048,7 +1048,7 @@ public class UpdateServiceTests
         {
             AddFileEntry(writer, "Halodrop-9.9.9-linux-x64/Halodrop", "#!/bin/sh\nexit 0\n");
             AddFileEntry(writer, "Halodrop-9.9.9-linux-x64/install.sh", "#!/bin/sh\nexit 0\n");
-            AddFileEntry(writer, "Halodrop-9.9.9-linux-x64/morph.png", "png data");
+            AddFileEntry(writer, "Halodrop-9.9.9-linux-x64/halodrop.png", "png data");
         });
         var hash = Sha256(tarBytes);
         var network = new FakeUnixRelease(tarBytes, hash, "Halodrop-9.9.9-linux-x64.tar.gz", "9.9.9");

@@ -27,6 +27,9 @@ tree.
 The scripts keep type and resource names (`Filee.App.…`), Filee's website (`filee.sh`) and comments. A new text key
 or stored id that contains "filee" must keep its name (the branding test lists keys that no longer exist).
 
+The app's icons are `Assets/Icons/halodrop*`, so Filee's `filee.png` and `filee.ico` come out of the rename as files
+that exist; `MorphBrandingTests` fails when an icon the code or an installer names isn't there.
+
 ### Files Halodrop leaves out
 
 A merge may bring these back (as a "deleted by us" conflict); keep them deleted:
@@ -50,7 +53,7 @@ to Halodrop's own deck and record it with `WhatsNewMedia` (it renders the clips 
 ### Before anything goes to main
 
 1. `build/morph/check-before-push.sh` must end with "ALL CHECKS PASSED" (build, format, tests that still quote a
-   changed text, Core and CLI tests; `--full` adds the app's UI tests). Failures that only happen in a Linux sandbox
+   changed text, Core and CLI tests, `MorphBrandingTests` for names and missing icons; `--full` adds the app's UI tests). Failures that only happen in a Linux sandbox
    are listed in `sandbox-known-failures.txt`.
 2. `git push origin HEAD:check/<topic>` runs the full CI on Windows. Only when it passes: `git push origin HEAD:main`,
    then delete the check branch.

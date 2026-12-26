@@ -7,7 +7,7 @@ What people see, the program's files and its folders say Halodrop. Kept on purpo
   - build metadata keys read by the app (MorphRelease, MorphExpected*, MorphUpdatePublicKey, MorphSetupPublish)
   - stored ids (morph-default, template.morph_default, morph-example-group, morph_token...)
   - the Explorer menu package's identity (Morph.ExplorerMenu, CN=Morph: its family name is a hash of them),
-    MorphExplorerMenu.dll/.msix, MorphCdr, the icon files (morph.ico/.png/.svg), the portable marker morph.portable,
+    MorphExplorerMenu.dll/.msix, MorphCdr, the portable marker morph.portable,
     Linux and macOS ids (morph.desktop, app.morph), temporary-file suffixes (.morph-…)
 
 Usage: python3 build/morph/rename_to_halodrop.py

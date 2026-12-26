@@ -104,8 +104,8 @@ public sealed class TrayService(UserDataStore store, ILocalizer loc, IPlatformSe
             return;
         _templateIcon = template;
         using var stream = AssetLoader.Open(new Uri(template
-            ? "avares://Halodrop/Assets/Icons/morph-menubar.png"
-            : "avares://Halodrop/Assets/Icons/morph.ico"));
+            ? "avares://Halodrop/Assets/Icons/halodrop-menubar.png"
+            : "avares://Halodrop/Assets/Icons/halodrop.ico"));
         // Icon first: Avalonia marks the image already in the menu bar as a template, not the next one.
         _tray.Icon = new WindowIcon(stream);
         MacOSProperties.SetIsTemplateIcon(_tray, template);

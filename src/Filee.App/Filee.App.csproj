@@ -9,7 +9,7 @@
     <!-- Morph change: LibraryImport (the wallpaper call in FileActions) generates unsafe marshalling code. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>Assets\Icons\morph.ico</ApplicationIcon>
+    <ApplicationIcon>Assets\Icons\halodrop.ico</ApplicationIcon>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
   </PropertyGroup>

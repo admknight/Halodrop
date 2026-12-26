@@ -6,7 +6,7 @@
              x:Class="Filee.App.Views.UpdateProgressPanel">
   <Border Classes="card" Margin="16" Padding="20">
     <DockPanel>
-      <Image DockPanel.Dock="Left" Source="avares://Halodrop/Assets/Icons/morph.png" Width="44" Height="44"
+      <Image DockPanel.Dock="Left" Source="avares://Halodrop/Assets/Icons/halodrop.png" Width="44" Height="44"
              VerticalAlignment="Top" Margin="0,0,16,0" />
       <StackPanel Spacing="10">
         <StackPanel Spacing="3">

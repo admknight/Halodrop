@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Halodrop: the checks before anything goes to main. Two stages:
 #
-#   1. Here:  build/morph/check-before-push.sh          build, format, tests quoting changed texts, Core + CLI tests
+#   1. Here:  build/morph/check-before-push.sh          build, format, tests quoting changed texts, Core + CLI
+#                                                       tests, names and icons left over from a merge
 #             build/morph/check-before-push.sh --full   also the app's UI tests (about an hour on 2 cores)
 #   2. On GitHub, on Windows: push the commit to a check/<topic> branch (git push origin HEAD:check/<topic>), wait
 #      for its CI run (build, installer, every test project, 4 UI parts) to pass, and only then
@@ -65,6 +66,12 @@ for p in $projects; do
   done <"$log/$name.failed"
   grep -qE "Passed!|Failed!" "$log/$name.txt" || fail "$name did not finish"
 done
+
+step "Names and icons (MorphBrandingTests)"
+dotnet test tests/Filee.App.Tests/Filee.App.Tests.csproj -c Release --no-build -nologo \
+  --filter "FullyQualifiedName~MorphBrandingTests" >"$log/branding.txt" 2>&1
+if grep -q "Passed!" "$log/branding.txt"; then grep "Passed!" "$log/branding.txt" | tail -1
+else grep -vE "^\s*(at |$)" "$log/branding.txt" | tail -30; fail "MorphBrandingTests"; fi
 
 echo
 if [ "$problems" -eq 0 ]; then echo "ALL CHECKS PASSED (now push to check/<topic> and wait for its CI before main)"; else echo "$problems PROBLEM(S): do not push (logs in $log)"; exit 1; fi

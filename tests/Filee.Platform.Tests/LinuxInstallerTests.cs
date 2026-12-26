@@ -751,7 +751,7 @@ exec ""$REAL_MV"" ""$@""
         Directory.CreateDirectory(dir);
         var filee = Path.Combine(dir, "Halodrop");
         var cli = Path.Combine(dir, "halodrop-cli");
-        var icon = Path.Combine(dir, "morph.png");
+        var icon = Path.Combine(dir, "halodrop.png");
         var ver = Path.Combine(dir, "version.txt");
         var script = Path.Combine(dir, "install.sh");
 

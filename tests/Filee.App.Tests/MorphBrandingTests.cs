@@ -102,6 +102,44 @@ public sealed partial class MorphBrandingTests
         Assert.Empty(found);
     }
 
+    // Halodrop change: a picture that isn't there only fails when its window opens, never in the build. A Filee merge
+    // brings such names back in (Filee's icons are filee.*, Halodrop's halodrop.*).
+    [Fact]
+    public void Every_icon_the_code_and_the_installers_name_exists()
+    {
+        var root = RepositoryRoot();
+        var app = Path.Combine(root, "src", "Filee.App");
+        var missing = new List<string>();
+        var named = 0;
+        foreach (var file in Directory.EnumerateFiles(Path.Combine(root, "src"), "*.*", SearchOption.AllDirectories)
+                     .Where(f => (f.EndsWith(".cs", StringComparison.Ordinal) || f.EndsWith(".axaml", StringComparison.Ordinal))
+                                 && !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal)
+                                 && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.Ordinal)))
+        {
+            // Setup's icons are links to the app's (Filee.Setup.csproj), so both are looked up in the app's folder.
+            foreach (Match match in IconUri().Matches(File.ReadAllText(file)))
+            {
+                named++;
+                if (!File.Exists(Path.Combine(app, match.Groups[1].Value)))
+                    missing.Add($"{Path.GetRelativePath(root, file)}: {match.Value}");
+            }
+        }
+        Assert.Empty(missing);
+        Assert.True(named > 0, "No icon found in the code: the pattern no longer matches.");
+
+        // The Linux launcher and the macOS app name their icon in a file of their own; build-portable.ps1 must ship it so.
+        var build = File.ReadAllText(Path.Combine(root, "build", "build-portable.ps1"));
+        var linux = Regex.Match(File.ReadAllText(Path.Combine(root, "installer", "linux", "install.sh")), @"Icon=.*""([\w.-]+\.png)""");
+        var macos = Regex.Match(File.ReadAllText(Path.Combine(root, "installer", "macos", "Info.plist")),
+            @"<key>CFBundleIconFile</key>\s*<string>([^<]+)</string>");
+        Assert.True(linux.Success && macos.Success, "The icon's name was not found in install.sh or Info.plist.");
+        Assert.Contains($"Assets/Icons/{linux.Groups[1].Value}')", build, StringComparison.Ordinal);
+        Assert.Contains($"'{macos.Groups[1].Value}'", build, StringComparison.Ordinal);
+    }
+
+    [GeneratedRegex(@"avares://Halodrop(?:\.Setup)?/(Assets/[\w./-]+\.(?:png|ico|svg|jpg|webp))")]
+    private static partial Regex IconUri();
+
     [Fact]
     public void Updates_and_links_point_at_Morph_not_Filee()
     {

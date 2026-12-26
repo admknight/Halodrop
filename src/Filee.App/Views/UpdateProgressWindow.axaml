@@ -5,7 +5,7 @@
         xmlns:views="using:Filee.App.Views"
         x:Class="Filee.App.Views.UpdateProgressWindow"
         Title="Halodrop"
-        Icon="avares://Halodrop/Assets/Icons/morph.ico"
+        Icon="avares://Halodrop/Assets/Icons/halodrop.ico"
         Width="440"
         SizeToContent="Height"
         CanResize="False"
