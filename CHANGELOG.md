@@ -15,6 +15,40 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.31.0
+
+<!-- update
+level: recommended
+en: Electronic invoices (XRechnung, Peppol: UBL and CII .xml) become a table of their lines or a page to read
+en: The update progress shows on a card over the main window
+en: macOS 27.3: the permission texts name the right setting
+ur: الیکٹرانک انوائسز (XRechnung، Peppol: UBL اور CII ‏.xml) ان کی لائنوں کا ٹیبل یا پڑھنے کے لیے صفحہ بنتی ہیں
+ur: اپ ڈیٹ کی پیش رفت مرکزی ونڈو کے اوپر ایک کارڈ پر دکھتی ہے
+ur: macOS 27.3: اجازت والی تحریریں درست سیٹنگ کا نام لیتی ہیں
+-->
+
+**New from Filee** (changes up to 25 December, later in the day).
+
+### New formats
+
+- **Electronic invoices.** The XML invoices companies in the EU send (XRechnung, Peppol BIS: UBL `Invoice` and
+  `CreditNote`, and CII `CrossIndustryInvoice`, `.xml`) convert to CSV and Excel, one row per invoice line, or to a
+  page to read as PDF, Word, HTML or TXT (seller and buyer, dates, items, VAT, totals, payment, notes; the page is in
+  English). Amounts are written as the file has them; nothing is recalculated or checked, and a signature is
+  mentioned but not verified. The XML stays the actual invoice.
+
+### New tools and features
+
+- **Update progress on a card.** While the main window is open, the update's download and install progress shows on a
+  card over it, like the export and import questions. Close, Esc or a click outside closes the card and the update
+  goes on. With Halodrop in the tray or minimized, the progress window shows as before.
+
+### Fixes
+
+- **macOS 27.3: the right permission.** Apple moved the permission that shortcuts and dragging with ⌥ Option need;
+  the texts now name **System & App Protection Override** alongside Accessibility, and the button opens System
+  Settings.
+
 ## 0.30.0
 
 <!-- update
