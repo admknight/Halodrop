@@ -15,6 +15,42 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.32.0
+
+<!-- update
+level: recommended
+en: New formats: YouTube captions (.sbv) to SRT and VTT, camera preview videos (.lrv) open like MP4
+en: Mac: key hints name Mac keys (⌘Z, ⇧⌘Z, ⌥↑), and a drag gesture with ⌘ warns that it can't work
+en: Fixes: Urdu PDFs keep the spaces between words, reduced copies and masks in a TIFF are no longer pages, nested lists stay indented in TXT
+ur: نئے فارمیٹ: YouTube کیپشنز (‎.sbv‎) سے SRT اور VTT، کیمرے کی پیش نظارہ ویڈیوز (‎.lrv‎) MP4 کی طرح کھلتی ہیں
+ur: Mac: کلیدوں کے اشارے Mac کی کلیدوں کے نام لیتے ہیں (⌘Z، ⇧⌘Z، ⌥↑)، اور ⌘ والا گھسیٹنے کا اشارہ بتاتا ہے کہ یہ کام نہیں کرے گا
+ur: درستیاں: اردو PDFs میں الفاظ کے درمیان وقفے برقرار رہتے ہیں، TIFF کے اندر چھوٹی نقلیں اور ماسک اب صفحات نہیں بنتے، TXT میں اندرونی فہرستیں حاشیے کے ساتھ رہتی ہیں
+-->
+
+**New from Filee** (changes up to 29 December).
+
+### New formats
+
+- **YouTube captions (`.sbv`)** convert to SRT, VTT and the other subtitle formats.
+- **Camera previews (`.lrv`).** The small videos GoPro and Insta360 cameras save next to each recording open like MP4.
+
+### Mac
+
+- **Key hints go by Mac names.** The key hints of Hide, Clip, Annotate, Metadata, Merge, the Home list, the **Halo
+  toolbar** page's profile order and the PDF page editor, the Undo and Redo tips of Hide, Clip and Annotate, and Clip's
+  Remove silence tip name the keys a Mac uses, such as ⌘Z, ⇧⌘Z and ⌥↑, in every language. On every system, Backspace
+  now removes the selected file in Merge and in the Home list too.
+- **A warning when a drag gesture uses ⌘.** Finder hands over a file dragged with ⌘ held in a way Halodrop can't take
+  yet, so the halo opens but letting go converts nothing. On the **Shortcuts** page a drag gesture with ⌘ now says so
+  and suggests ⌥ Option in its place; the gesture itself is left as it is.
+
+### Fixes
+
+- **Urdu PDFs keep the spaces between words** in Word and text output, even where the words touch in the PDF.
+- **Smaller copies inside a TIFF are no longer pages.** Reduced copies of a map (GDAL), previews and transparency masks
+  each became one more picture or PDF page, and Crop and Pixelate / blur refused the file. Only the pages are read now.
+- **Nested lists stay indented** when Markdown becomes TXT.
+
 ## 0.31.0
 
 <!-- update
