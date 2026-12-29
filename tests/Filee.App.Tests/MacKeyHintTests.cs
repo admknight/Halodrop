@@ -19,9 +19,15 @@ public sealed partial class MacKeyHintTests
     /// <summary>The line of a switch only Windows shows (<c>SupportsCopySelection</c>).</summary>
     private const string WindowsOnly = "triggers.copy_selection_note";
 
+    /// <summary>
+    /// Halodrop change: Halodrop's own line that only Windows shows (FileActions.PrintAsync: the file opened in its app
+    /// because no app prints it by itself; macOS and Linux print through lp and never show it).
+    /// </summary>
+    private const string HalodropWindowsOnly = "action.print_open";
+
     /// <summary>English lines with a Ctrl or Alt shortcut, less those a Mac never shows.</summary>
     private static List<string> KeyHints() =>
-        Languages.Load("en").Where(e => !e.Key.EndsWith("_macos", StringComparison.Ordinal) && !e.Key.StartsWith("triggers.linux_", StringComparison.Ordinal) && e.Key != WindowsOnly
+        Languages.Load("en").Where(e => !e.Key.EndsWith("_macos", StringComparison.Ordinal) && !e.Key.StartsWith("triggers.linux_", StringComparison.Ordinal) && e.Key != WindowsOnly && e.Key != HalodropWindowsOnly
                               && WindowsKeys().IsMatch(e.Value))
             .Select(e => e.Key).ToList();
 
