@@ -20,6 +20,7 @@ internal static class Help
                      "\"needsEngines\" the engines each of those needs, keyed by target (install them with 'halodrop engines').\n",
         "presets" => Presets,
         "engines" => Engines,
+        "agent" => Agent,
         _ => General,
     };
 
@@ -36,6 +37,7 @@ internal static class Help
           halodrop engines [--json]
           halodrop engines (install | remove) <engine> [--json]
           halodrop engines download <engine> -o <folder> [--json]
+          halodrop agent [--json]
           halodrop help [<command>]
           halodrop version
 
@@ -47,6 +49,7 @@ internal static class Help
           halodrop watch {ExampleFolder("Inbox")} --to pdf --move-originals
           halodrop engines install pandoc
 
+        AI agents: run 'halodrop agent' to print the guide for using Halodrop from an agent.
         Presets and engines are the ones in the Halodrop app. Exit codes: 0 nothing failed (skipped
         files included), 1 some failed or were cancelled, 2 wrong arguments or a missing input, 3 nothing to
         convert.
@@ -58,6 +61,21 @@ internal static class Help
         """;
 
     private static string ExampleFolder(string name) => OperatingSystem.IsWindows() ? $@"D:\{name}" : $"~/{name}";
+
+    // Halodrop change: no path to the guide's file, skills/filee/SKILL.md (its folder keeps Filee's name for merges).
+    private const string Agent = """
+        Usage: halodrop agent [--json] [--quiet]
+
+        Prints the guide that teaches AI agents how to use 'halodrop': what commands to run, what
+        JSON results mean, how to handle missing engines, and what to avoid. The guide is built
+        into the command so it works in any install.
+        Save it as SKILL.md to give an agent the guide.
+
+        Options:
+              --json             Print {"skill": "..."} as one JSON document
+              --quiet            Print nothing
+
+        """;
 
     private const string Presets = """
         Usage: halodrop presets [--json]

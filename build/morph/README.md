@@ -44,6 +44,10 @@ A merge may bring these back (as a "deleted by us" conflict); keep them deleted:
 New keys Halodrop adds to every language (`guide.*`, `resume.*`, `error.engine_crashed`, `theme.style.Futuristic`…) are in
 all 24 files; when Filee adds a language, copy them from `en.json` and translate them too.
 
+`skills/filee/SKILL.md` is the guide `halodrop agent` prints (built into the CLI). The rename scripts don't cover it:
+after a merge that changes it, rename Filee, `filee`, `filee-cli.exe`, `cli\filee.cmd` and filee.sh by hand
+(`AgentCommandTests` checks the command name).
+
 ### Filee's "What's new" slides
 
 Filee's decks (`Assets/WhatsNew/2.x`) stay in the tree so merges stay small, but the app loads only decks whose

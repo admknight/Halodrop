@@ -15,6 +15,76 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.33.0
+
+<!-- update
+level: recommended
+en: New: 52 embroidery formats, cover art for MP3, M4A and FLAC, picture + audio to video, DVD subtitles (.idx), call recordings (.gsm), BibTeX and Tekla reports
+en: PDF: booklets, header and footer on every page, fronts and backs from a one-sided scanner, and a Pages as pictures compression level
+en: Phone HDR videos keep their colours as H.264, GIF or WebP; Clean scan straightens a page photographed at an angle
+en: Fixes: Urdu and Nastaleeq PDFs read in the right order and much cleaner, Excel rounding, CSV with semicolons, full PDF pages in Word, fewer wrong missing-font warnings
+ur: نیا: کڑھائی کے 52 فارمیٹ، MP3، M4A اور FLAC کی کور تصویر، تصویر + آڈیو سے ویڈیو، DVD سب ٹائٹلز (‎.idx‎)، کال ریکارڈنگز (‎.gsm‎)، BibTeX اور Tekla رپورٹس
+ur: PDF: کتابچے، ہر صفحے پر ہیڈر اور فوٹر، ایک طرفہ اسکینر سے سامنے اور پیچھے کے صفحات، اور صفحات بطور تصاویر والا کمپریشن
+ur: فون کی HDR ویڈیوز H.264، GIF یا WebP میں اپنے رنگ رکھتی ہیں؛ صاف اسکین ترچھی کھینچی گئی تصویر میں صفحہ سیدھا کرتا ہے
+ur: درستیاں: اردو اور نستعلیق PDFs درست ترتیب میں اور کہیں صاف پڑھی جاتی ہیں، Excel جیسی گولائی، سیمی کولن والی CSV، Word میں بھرے ہوئے PDF صفحات، فونٹ غائب ہونے کی کم غلط وارننگز
+-->
+
+**New from Filee** (changes up to 30 December).
+
+### New formats and tools
+
+- **Embroidery designs convert between 52 machine formats.** On top of DST, JEF and PES, Halodrop now reads and writes
+  49 more, including DSB, DSZ, EXP, HUS, PEC, SEW, TBF, U01, VP3, VP4 and XXX. A new installation has an **Embroidery**
+  folder on the Embroidery halo with nine popular targets; in an existing one, add it from the palette.
+- **Cover art** adds, replaces or removes the cover picture of MP3, M4A and FLAC songs, one song or a whole album at
+  once, without touching tags, lyrics, chapters or the sound. It's on the back of the audio halo in a new installation;
+  in an existing one, add it from the palette's Edit tab.
+- **Picture + audio to video**: drop one picture and one audio file on the new preset and get a video as long as the
+  sound.
+- **DVD rips' subtitles (`.idx` with `.sub`)** are read with text recognition and become SRT, ASS, VTT and the other
+  subtitle formats.
+- **Call recordings in GSM (`.gsm`)** convert to MP3, WAV, M4A and other audio.
+- **BibTeX references (`.bib`)** become a table (CSV, Excel), one row per reference.
+- **Tekla Structures reports (`.xsr`)** convert like text, to TXT, PDF, Word and the rest.
+- **`halodrop agent`** prints a short guide to the command line for AI agents and scripts.
+
+### PDF
+
+- **Booklets**: in a **Pages per sheet** preset, the page order **Booklet** lays out the pages so that the sheets,
+  printed on both sides and folded, read in order.
+- **Header and footer on every page**, with `{page}`, `{pages}`, `{date}` and `{file}` filled in.
+- **Fronts and backs from a one-sided scanner**: a switch in **Merge PDF** puts the two scans together in page order.
+- **Compress PDF: Pages as pictures** turns each page into one picture at 100 dpi, for brochures and drawings the other
+  levels hardly shrink. Text can't be selected afterwards.
+
+### Pictures, video and 3D
+
+- **Phone HDR videos keep their colours** as H.264, WebM, GIF or WebP instead of looking grey. **Your existing presets
+  change too**: they turn HDR into SDR where the format can't keep it, which takes longer. **Video colour** in a video
+  preset can also make every video SDR, or keep HDR. Needs an FFmpeg with zscale (Halodrop's download has it).
+- **Clean scan finds the page** in a photo taken at an angle and straightens it; **Crop → Perspective** has an
+  **Auto** button that puts the corners on the page.
+- **3D files in inches, centimetres or metres**: a 3D preset has **Unitless files are in** for STL, OBJ, PLY and 3DS.
+- **A disc icon** for slices (search `iso`, `disc`, `cd` or `dvd` in the icon picker).
+
+### Fixes
+
+- **Urdu PDFs read in the right order**, and **Nastaleeq PDFs** (Urdu, Persian, Arabic) come out with far fewer stray
+  symbols and scattered letters in Word and text.
+- **Numbers in Excel files are rounded as Excel shows them** (2.5 becomes 3), and formats that hide zeros or negatives
+  hide them.
+- **CSV files with semicolons and decimal commas** (`1,5;2,5`) open right.
+- **A full PDF page keeps to one page in Word more often**, PDF forms with open tables and stamps come closer, and text
+  keeps its order around tall letters.
+- **Fewer wrong missing-font warnings** on Windows for fonts such as Arial Narrow.
+- **Markdown**: callouts (`> [!NOTE]`, `> [!WARNING]` …) stand out in HTML, and task list items have no extra bullet.
+- **Cut a clip**: the preview keeps the sound in place after a gap.
+- **NUT keeps the source's pixel format** (10-bit, 4:2:2, transparency).
+- **Mac: Convert with Halodrop** from Finder's menu opens the halo at the pointer, not in the corner of the screen.
+- **Watch folders** treat a file's companion files (such as the `.sub` next to an `.idx`) as part of it, and move them
+  to the originals folder with it.
+- **Vietnamese**: more natural texts.
+
 ## 0.32.0
 
 <!-- update
