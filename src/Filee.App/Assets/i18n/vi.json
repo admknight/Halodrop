@@ -1914,7 +1914,6 @@
   "engines.guidance.windows": "Halodrop không có bản tải xuống {0} cho máy tính này.\nHãy chọn “Dùng bản của tôi…” và chọn một bản đã cài.",
   "engines.guidance.linux.whisper": "Cài hoặc tự biên dịch whisper.cpp, đặt whisper-cli và một mô hình ggml-*.bin (ví dụ ggml-base.bin) vào cùng một thư mục, rồi chọn “Dùng bản của tôi…” và chọn thư mục đó.",
   "engines.guidance.windows.mayo": "Halodrop không có bản tải Mayo cho hệ thống này. Trong Cài đặt → Bộ xử lý, chọn “Dùng bản của tôi…”, rồi chọn chương trình mayo-conv.exe.",
-  "engines.guidance.windows": "Halodrop không có bản tải xuống {0} cho máy tính này.\nHãy chọn “Dùng bản của tôi…” và chọn một bản đã cài.",
   "engines.use_own_app_folder": "Chọn thư mục chứa {0}.app",
   "engines.progress_detail": "{0}/{1} · {2}/s · {3}",
   "engines.eta.estimating": "đang ước tính thời gian còn lại…",
