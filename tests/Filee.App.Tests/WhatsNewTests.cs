@@ -623,7 +623,13 @@ public class WhatsNewTests
         var entries = Changelog.Parse(text);
         Assert.Contains(entries, e => e.Version == new Version(0, 8, 0));
         // Filee's history below Halodrop's ("## Filee …") is not Halodrop's to show.
-        Assert.All(entries, e => Assert.True(e.Version < new Version(1, 0, 0), $"{e.Version} is Filee's"));
+        // Told apart by that heading, not by number: Halodrop's own 1.x versions share theirs with Filee's old ones.
+        var filee = text.IndexOf("\n## Filee ", StringComparison.Ordinal);
+        Assert.True(filee > 0);
+        Assert.Contains("\n## 1.12.0", text[filee..], StringComparison.Ordinal);
+        var own = text[..filee].Split('\n').Where(l => l.StartsWith("## ", StringComparison.Ordinal)).Select(l => l[3..].Trim());
+        Assert.Equal(own, entries.Select(e => e.DisplayVersion));
+        Assert.Equal(new Version(0, 7, 0), entries[^1].Version);
         Assert.Equal(entries.OrderByDescending(e => e.Version).Select(e => e.Version), entries.Select(e => e.Version));
         Assert.All(entries, e => Assert.NotEmpty(e.Blocks));
         // The hidden block is read for its summaries and never shown as text.
