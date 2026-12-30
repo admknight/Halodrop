@@ -715,6 +715,11 @@ public class PaletteChipTipViewTests
         Assert.False(ToolTip.GetIsOpen(next));
 
         var chip = view.Chip("test-tip-docx");
+        // Scrolled to and pointed at, as for a real double-click: the chip is far down the palette, and the tip of a chip out
+        // of view is pushed back into the window, where the pointer left by the drag may be on it (which closes it).
+        chip.BringIntoView();
+        RenderTests.Pump();
+        view.Window.MouseMove(view.Center(chip));
         View.Open(chip);
         chip.RaiseEvent(new TappedEventArgs(InputElement.DoubleTappedEvent, null!));
         Assert.False(ToolTip.GetIsOpen(chip));
