@@ -19,12 +19,39 @@ change, a language may repeat; a language without lines shows the English ones):
 
 <!-- update
 level: optional
+en: Halodrop 1.0
 en: New: Check for updates in the tray menu, without opening Halodrop
+ur: Halodrop 1.0
 ur: نیا: ٹرے مینو میں "اپ ڈیٹس جانچیں"، ایپ کھولے بغیر
 -->
 
+Halodrop reaches 1.0. Hold Ctrl, drag files, and the halo opens at your cursor: let go on a choice and the new file
+appears next to the original, which is never changed. Conversions run on your own computer, with no account and no
+telemetry.
+
+This version adds one thing to 0.33.0; the number marks how far Halodrop has come since 0.7.0, when it was still called
+Morph. Your settings, presets and halos carry over.
+
+### New
+
 - **Check for updates in the tray menu**: right-click the Halodrop icon and choose **Check for updates**. Halodrop says
   whether you have the latest version, or offers the new one, without opening its window.
+
+### Since 0.7.0
+
+- **The halo**: up to 16 slices on each side, front and back, with templates and a feature tour.
+- **PDF**: sign, clean up, flatten, rasterize, booklets, headers and footers, and editable slides from a PDF.
+- **Pictures**: develop camera RAW with a live preview, hide personal details before sharing, crop to a circle, and add a
+  logo watermark.
+- **Video and sound**: DVDs straight from the drive, picture subtitles to text, HAP video, and cover art for songs.
+- **Formats**: embroidery designs, 3D models (STEP), maps (GeoPackage), sheet music, mind maps, electronic invoices and
+  many more.
+- **Updates** install by themselves while Halodrop isn't in use, and "What's new" lists what each one changed.
+
+### Good to know
+
+- Halodrop is released for Windows 10 and 11 on x64 PCs. The Windows files aren't code-signed yet, so SmartScreen may warn
+  the first time you run Setup ("More info" → "Run anyway").
 
 ## 0.33.0
 

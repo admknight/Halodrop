@@ -12,7 +12,7 @@
 [![Platform: Linux](https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-2376d1.svg)](#editions)
 [![Platform: macOS](https://img.shields.io/badge/macOS-13%2B-2376d1.svg)](#editions)
 [![Languages](https://img.shields.io/badge/languages-25%20incl.%20Urdu-43A7FF)](#make-it-yours)
-[![Status: 0.8.0](https://img.shields.io/badge/status-0.8.0-43A7FF)](#editions)
+[![Version: 1.0.0](https://img.shields.io/badge/version-1.0.0-43A7FF)](https://github.com/admknight/Halodrop/releases/latest)
 
 [**Windows builds**](https://github.com/admknight/Halodrop/actions/workflows/ci.yml) · [**Features**](#features-at-a-glance) · [**Real screenshots**](#real-app-screenshots) · [**Documentation**](docs/ARCHITECTURE.md) · [**Security**](SECURITY.md) · [**Issues**](https://github.com/admknight/Halodrop/issues)
 
@@ -31,7 +31,7 @@ The name says how it works: a halo of actions appears around your pointer, and y
 was called **Morph** up to version 0.7.0.
 
 > [!IMPORTANT]
-> **Current status: 0.8.0, Windows x64 first.** Releases are on the [Releases page](https://github.com/admknight/Halodrop/releases).
+> **Current version: 1.0.0, for Windows x64.** Releases are on the [Releases page](https://github.com/admknight/Halodrop/releases).
 > Windows x64 is built and tested on GitHub for every change; Linux, macOS and Windows ARM64 follow once Windows is
 > stable. The Windows builds are **unsigned**, so Windows SmartScreen warns on first start ("More info → Run anyway").
 

@@ -15,7 +15,7 @@ The command is `halodrop` on every OS. If the shell can't find it, Halodrop may 
 halodrop version
 ```
 
-It prints something like `halodrop 0.33.0` and exits with 0. If the command doesn't exist and you can't find the install, tell the user to download Halodrop from https://github.com/admknight/Halodrop/releases and stop.
+It prints something like `halodrop 1.0.0` and exits with 0. If the command doesn't exist and you can't find the install, tell the user to download Halodrop from https://github.com/admknight/Halodrop/releases and stop.
 
 ## 2. Check the conversion first
 
