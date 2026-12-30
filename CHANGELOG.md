@@ -15,6 +15,17 @@ change, a language may repeat; a language without lines shows the English ones):
 - `recommended`: bug fixes. The card shows once per version.
 - `optional`: new features only. No card, the sidebar button only.
 
+## 0.34.0
+
+<!-- update
+level: optional
+en: New: Check for updates in the tray menu, without opening Halodrop
+ur: نیا: ٹرے مینو میں "اپ ڈیٹس جانچیں"، ایپ کھولے بغیر
+-->
+
+- **Check for updates in the tray menu**: right-click the Halodrop icon and choose **Check for updates**. Halodrop says
+  whether you have the latest version, or offers the new one, without opening its window.
+
 ## 0.33.0
 
 <!-- update

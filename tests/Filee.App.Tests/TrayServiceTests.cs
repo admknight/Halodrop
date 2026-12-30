@@ -1,11 +1,13 @@
 // Tray visibility follows ShowMenuBarIcon on every platform; the template icon and tooltip stay macOS-only.
 
+using System.Net;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Filee.App.Services;
 using Filee.Core.Localization;
 using Filee.Core.Settings;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Filee.App.Tests;
 
@@ -184,6 +186,82 @@ public sealed class TrayServiceTests
         finally
         {
             Directory.Delete(directory, true);
+        }
+    }
+
+    [AvaloniaTheory]
+    [InlineData("v0.0.1", "general.update_none", null)]
+    [InlineData(null, "update.check_failed", null)]
+    [InlineData("v99.0.0", null, "99.0.0")]
+    public async Task Check_for_updates_always_answers_without_the_main_window(string? tag, string? message, string? card)
+    {
+        TestServices.EnsureInitialized("en");
+        var loc = AppHost.Get<ILocalizer>();
+        var directory = Directory.CreateTempSubdirectory("halodrop-tray-check-").FullName;
+        try
+        {
+            var store = new UserDataStore(directory);
+            store.Load();
+            store.Settings.SkippedUpdateVersion = "99.0.0"; // skipped before: asking for it still shows it
+            var release = new Release(tag);
+            var updates = new UpdateService(NullLogger<UpdateService>.Instance, release);
+            var messages = new List<string>();
+            var cards = new List<string>();
+            var service = new TrayService(store, loc, new IconPlatform(), AppHost.Get<WindowService>(), updates)
+            {
+                ShowMessage = text =>
+                {
+                    messages.Add(text);
+                    return Task.CompletedTask;
+                },
+                ShowNotice = (version, _, _) => cards.Add(version),
+            };
+            try
+            {
+                service.Create(Application.Current!);
+                var items = Assert.Single(TrayIcon.GetIcons(Application.Current!)!).Menu!.Items;
+                var check = Assert.IsType<NativeMenuItem>(items[2]);
+                Assert.Equal(loc["tray.check_updates"], check.Header);
+
+                var running = service.CheckForUpdatesAsync();
+                Assert.Equal(loc["tray.checking"], check.Header);
+                Assert.False(check.IsEnabled);
+                await service.CheckForUpdatesAsync(); // a second click while it runs does nothing
+                release.Answer.SetResult();
+                await running;
+
+                Assert.Equal(loc["tray.check_updates"], check.Header);
+                Assert.True(check.IsEnabled);
+                Assert.Equal(message is null ? [] : [loc.Format(message, UpdateService.CurrentVersion)], messages);
+                Assert.Equal(card is null ? [] : [card], cards);
+                Assert.Equal(card is not null, items.OfType<NativeMenuItem>().Any(i => i.Header == loc.Format("tray.update", "99.0.0")));
+            }
+            finally
+            {
+                service.Dispose();
+            }
+        }
+        finally
+        {
+            Directory.Delete(directory, true);
+        }
+    }
+
+    /// <summary>GitHub's latest release once <see cref="Answer"/> is set; no network without a tag.</summary>
+    private sealed class Release(string? tag) : HttpMessageHandler
+    {
+        public TaskCompletionSource Answer { get; } = new();
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            await Answer.Task;
+            if (tag is null)
+                throw new HttpRequestException("no network");
+            var release = $$"""{"tag_name":"{{tag}}","body":"","assets":[]}""";
+            return new(HttpStatusCode.OK)
+            {
+                Content = new StringContent(request.RequestUri!.AbsolutePath.EndsWith("/latest", StringComparison.Ordinal) ? release : $"[{release}]"),
+            };
         }
     }
 }

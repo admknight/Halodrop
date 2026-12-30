@@ -1,4 +1,4 @@
-// System tray icon: open settings, pause gestures, install a new version, quit.
+// System tray icon: open settings, pause gestures, check for and install a new version, quit.
 
 using Avalonia;
 using Avalonia.Controls;
@@ -14,8 +14,16 @@ public sealed class TrayService(UserDataStore store, ILocalizer loc, IPlatformSe
     UpdateService updates)
 {
     private TrayIcon? _tray;
-    private NativeMenuItem? _open, _pause, _quit, _update;
+    private NativeMenuItem? _open, _pause, _quit, _update, _check;
     private bool? _templateIcon;
+    private bool _checking;
+
+    /// <summary>How "Check for updates" says there is nothing new, or that it couldn't check (a test listens in).</summary>
+    internal Func<string, Task> ShowMessage { get; init; } = message => windows.MessageAsync(null, message);
+
+    /// <summary>How "Check for updates" shows the version it found (a test listens in).</summary>
+    internal Action<string, Action, Action> ShowNotice { get; init; } =
+        (version, later, skip) => windows.ShowUpdateNotice(version, later, skip);
 
     public void Create(Application app)
     {
@@ -31,6 +39,8 @@ public sealed class TrayService(UserDataStore store, ILocalizer loc, IPlatformSe
         _quit.Click += (_, _) => (app.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();
         _update = new NativeMenuItem();
         _update.Click += async (_, _) => await windows.StartUpdateAsync(updates);
+        _check = new NativeMenuItem();
+        _check.Click += async (_, _) => await CheckForUpdatesAsync();
 
         _tray = new TrayIcon
         {
@@ -39,6 +49,8 @@ public sealed class TrayService(UserDataStore store, ILocalizer loc, IPlatformSe
             Menu = new NativeMenu { Items = { _open, _pause, new NativeMenuItemSeparator(), _quit } },
             IsVisible = store.Settings.ShowMenuBarIcon,
         };
+        if (UpdateService.HasReleaseRepository)
+            _tray.Menu.Items.Insert(2, _check);
         ApplyIcon();
         _tray.Clicked += (_, _) => windows.ShowMain();
         TrayIcon.SetIcons(app, [_tray]);
@@ -74,8 +86,72 @@ public sealed class TrayService(UserDataStore store, ILocalizer loc, IPlatformSe
         }
         _open!.Header = loc["tray.open"];
         _pause!.Header = store.Settings.Paused ? loc["tray.resume"] : loc["tray.pause"];
+        _check!.Header = _checking ? loc["tray.checking"] : loc["tray.check_updates"];
         _quit!.Header = loc["tray.quit"];
         _tray.ToolTipText = ToolTip();
+    }
+
+    /// <summary>
+    /// "Check for updates": asks now and always answers, without opening the main window. A newer version shows its card
+    /// even after Skip or for an optional update, since the user asked; otherwise a message says that this is the latest
+    /// version, or that the check didn't get through.
+    /// </summary>
+    internal async Task CheckForUpdatesAsync()
+    {
+        if (updates.IsBusy)
+        {
+            windows.ShowUpdateProgress(updates);
+            return;
+        }
+        if (!_check!.IsEnabled)
+            return;
+        _check.IsEnabled = false; // until the answer is closed, so clicks don't pile up messages
+        try
+        {
+            bool answered;
+            _checking = true;
+            Refresh();
+            try
+            {
+                // Not announced: UpdateFound would apply the card's rules and could show a second card.
+                answered = await updates.RefreshAsync(announce: false);
+            }
+            finally
+            {
+                _checking = false;
+                Refresh();
+            }
+            // An update that started meanwhile (from the sidebar, or while idle) has its own progress window.
+            if (updates.IsBusy)
+                return;
+            if (!answered)
+                await ShowMessage(loc["update.check_failed"]);
+            else if (updates.LatestVersion is { } version)
+                ShowCard(version);
+            else
+                await ShowMessage(loc.Format("general.update_none", UpdateService.CurrentVersion));
+        }
+        finally
+        {
+            _check.IsEnabled = true;
+        }
+    }
+
+    private void ShowCard(string version)
+    {
+        UpdateNoticeRules.Shown(store.Settings, version);
+        store.SaveSettings();
+        ShowNotice(version,
+            () =>
+            {
+                UpdateNoticeRules.Later(store.Settings, version, updates.Level, DateTimeOffset.UtcNow);
+                store.SaveSettings();
+            },
+            () =>
+            {
+                UpdateNoticeRules.Skip(store.Settings, version);
+                store.SaveSettings();
+            });
     }
 
     /// <summary>
