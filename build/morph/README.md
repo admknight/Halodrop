@@ -38,6 +38,9 @@ A merge may bring these back (as a "deleted by us" conflict); keep them deleted:
 - `tests/Filee.App.Tests/UpdateServiceMirrorTests.cs` – Filee's download mirror, which Halodrop never uses
   (`MorphUpdateMirrorTests` checks that instead).
 - `.github/dependabot.yml` – weekly dependency pull requests. Halodrop gets newer packages with Filee's merges.
+- Filee's sponsors (`Assets/Sponsors/sponsors.json` entries and their logos, the README's sponsor block, the
+  CHANGELOG and THIRD-PARTY-NOTICES lines about them, such as OneMira): they support Filee, not Halodrop. Keep
+  Halodrop's `sponsors.json` and take only the code.
 
 ### Text Halodrop adds
 

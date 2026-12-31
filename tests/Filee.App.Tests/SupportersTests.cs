@@ -69,6 +69,29 @@ public class SupportersTests
     }
 
     [AvaloniaFact]
+    public void A_sponsor_who_gave_a_device_is_marked_as_one()
+    {
+        TestServices.EnsureInitialized("en");
+        var view = new SupportersView();
+        view.Show(Supporters.Parse("""{ "sponsors": [ { "name": "Acme", "gave": "device" }, { "name": "Globex" } ], "backers": [] }"""), _ => null);
+
+        var items = Assert.IsAssignableFrom<IEnumerable<SupporterItem>>(view.Logos.ItemsSource).ToList();
+        Assert.True(items[0].GaveDevice);
+        Assert.False(items[1].GaveDevice);
+    }
+
+    [AvaloniaFact]
+    public void The_bundled_logos_open()
+    {
+        TestServices.EnsureInitialized("en");
+        var view = new SupportersView();
+
+        Assert.Equal(!Supporters.Bundled.IsEmpty, view.IsVisible);
+        var items = Assert.IsAssignableFrom<IEnumerable<SupporterItem>>(view.Logos.ItemsSource).ToList();
+        Assert.All(items.Zip(Supporters.Bundled.Sponsors), x => Assert.Equal(x.Second.Logo is not null, x.First.Logo is not null));
+    }
+
+    [AvaloniaFact]
     public void In_the_dark_theme_a_logo_without_a_dark_version_keeps_a_light_tile()
     {
         TestServices.EnsureInitialized("en");
